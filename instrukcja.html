@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dungeon Hack – instrukcja gry</title>
+<meta name="description" content="Pełna instrukcja Dungeon Hack: sterowanie, mapa, walka, głód, trucizna, przedmioty, magia, sklepy i potwory.">
+<link rel="alternate" hreflang="pl" href="instrukcja.html">
+<link rel="alternate" hreflang="en" href="manual.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* Kolory jak w grze (app/.../ui/Palette.kt). */
+  :root {
+    --bg: #0a0e0c;
+    --panel: #141a17;
+    --border: #2e3833;
+    --text: #d9e2dc;
+    --dim: #7d8983;
+    --accent: #e3a54f;
+    --white: #f1f4f2;
+    --gray: #8d9892;
+    --dark-gray: #4f5b55;
+    --red: #ff6b5e;
+    --yellow: #f3c84b;
+    --blue: #71a8ff;
+    --magenta: #e083ff;
+    --cyan: #5fd6d6;
+    --brown: #d29a4e;
+    --green: #7ad37a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  header { position: relative; border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 8px; }
+  .lang {
+    position: absolute; top: 0; right: 0; font-size: 13px; text-decoration: none; color: var(--dim);
+    border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px;
+  }
+  .lang:hover { color: var(--accent); border-color: var(--accent); }
+  .logo { font-size: clamp(28px, 7vw, 44px); font-weight: 700; letter-spacing: 1px; margin: 0; }
+  .logo .at { color: var(--white); }
+  .tagline { color: var(--dim); margin: 6px 0 0; }
+  nav { margin: 24px 0 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav a {
+    text-decoration: none; color: var(--text); background: var(--panel);
+    border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; font-size: 14px;
+  }
+  nav a:hover { border-color: var(--accent); color: var(--accent); }
+  h2 {
+    font-size: 20px; color: var(--accent); margin: 48px 0 12px;
+    padding-top: 12px; border-top: 1px solid var(--border);
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  h3 { font-size: 16px; margin: 28px 0 8px; color: var(--white); }
+  p, li { color: var(--text); }
+  .dim { color: var(--dim); }
+  .tip {
+    background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    border-radius: 6px; padding: 10px 14px; margin: 16px 0;
+  }
+  kbd {
+    font: inherit; font-size: 13px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 4px; padding: 0 6px; white-space: nowrap;
+  }
+  .btn { color: var(--white); font-weight: 500; white-space: nowrap; }
+  .table-wrap { overflow-x: auto; margin: 12px 0; border: 1px solid var(--border); border-radius: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--panel); color: var(--dim); font-weight: 500; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  td.num { text-align: right; white-space: nowrap; }
+  .g { font-weight: 700; display: inline-block; min-width: 1.2em; text-align: center; }
+  .legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 16px; margin: 12px 0; padding: 0; list-style: none; }
+  .legend li { display: flex; gap: 10px; align-items: baseline; }
+  .screen {
+    background: #000; border: 1px solid var(--border); border-radius: 6px;
+    padding: 12px 14px; overflow-x: auto; line-height: 1.25; font-size: 15px; margin: 16px 0;
+  }
+  .screen pre { margin: 0; font: inherit; }
+  .c-white { color: var(--white); } .c-gray { color: var(--gray); } .c-dgray { color: var(--dark-gray); }
+  .c-red { color: var(--red); } .c-yellow { color: var(--yellow); } .c-blue { color: var(--blue); }
+  .c-magenta { color: var(--magenta); } .c-cyan { color: var(--cyan); } .c-brown { color: var(--brown); }
+  .c-green { color: var(--green); }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--dim); font-size: 13px; }
+  @media (max-width: 520px) {
+    body { font-size: 15px; }
+    th, td { padding: 6px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <a class="lang" href="manual.html" hreflang="en" lang="en">English</a>
+  <h1 class="logo"><span class="at">@</span> Dungeon Hack</h1>
+  <p class="tagline">Instrukcja gry: wszystko, co warto wiedzieć, zanim zejdziesz do lochu.</p>
+  <nav aria-label="Spis treści">
+    <a href="#cel">Cel</a>
+    <a href="#start">Początek</a>
+    <a href="#sterowanie">Sterowanie</a>
+    <a href="#ekran">Ekran</a>
+    <a href="#mapa">Mapa</a>
+    <a href="#walka">Walka</a>
+    <a href="#zdrowie">Zdrowie</a>
+    <a href="#glod">Głód</a>
+    <a href="#trucizna">Trucizna</a>
+    <a href="#ekwipunek">Broń i pancerz</a>
+    <a href="#magia">Magia</a>
+    <a href="#klatwy">Klątwy</a>
+    <a href="#sklepy">Sklepy</a>
+    <a href="#potwory">Potwory</a>
+    <a href="#lupy">Łupy</a>
+    <a href="#trudnosc">Trudność</a>
+    <a href="#zapis">Zapis</a>
+    <a href="#osiagniecia">Osiągnięcia</a>
+    <a href="#porady">Porady</a>
+  </nav>
+</header>
+
+<section id="cel">
+  <h2>Cel gry</h2>
+  <p>Dungeon Hack to roguelike w klasycznym stylu: świat jest narysowany znakami, a ty jesteś <span class="g c-white">@</span>. Twoim zadaniem jest zejść jak najgłębiej do lochu i przeżyć. Gra toczy się w turach: nic się nie dzieje, dopóki ty się nie ruszysz, więc zawsze masz czas do namysłu.</p>
+  <p>Śmierć jest ostateczna. Giniesz, gdy potwór odbierze ci ostatni punkt życia albo gdy umrzesz z głodu. Wtedy zaczynasz nową wyprawę od nowa, z nowym lochem.</p>
+</section>
+
+<section id="start">
+  <h2>Początek wyprawy</h2>
+  <p>Po uruchomieniu gry widzisz <strong>ekran startowy</strong>. Możesz tam kontynuować trwającą wyprawę, zacząć nową – stukając kartę poziomu trudności – albo przejrzeć <a href="#osiagniecia">osiągnięcia</a> i skróconą instrukcję. Nowa wyprawa zastępuje bieżącą, więc gra najpierw o to zapyta.</p>
+  <p>Zaczynasz w <strong>mieście</strong> (poziom 0) z 20 punktami życia, 40 sztukami złota, czterema racjami żywności i sztyletem w plecaku.</p>
+  <div class="tip"><strong>Sztylet nie jest założony.</strong> Otwórz <span class="btn">Plecak</span> i wybierz <span class="btn">Załóż</span>, zanim zejdziesz na dół – inaczej walczysz pięściami.</div>
+  <p>Miasto jest bezpieczne i w całości oświetlone. Są w nim trzy sklepy, oznaczone cyframi <span class="g c-brown">1</span> <span class="g c-blue">2</span> <span class="g c-magenta">3</span>, oraz schody w dół <span class="g c-white">&gt;</span>. W mieście głodniejesz dwa razy wolniej niż w lochu.</p>
+  <p>Każdy poziom lochu powstaje przy pierwszym zejściu i potem już się nie zmienia: zabite potwory nie wracają, a upuszczone rzeczy czekają tam, gdzie je zostawiłeś. Schody w górę <span class="g c-white">&lt;</span> prowadzą zawsze na schody, którymi zszedłeś, więc możesz wracać do miasta na zakupy.</p>
+</section>
+
+<section id="sterowanie">
+  <h2>Sterowanie</h2>
+  <h3>Ekran dotykowy</h3>
+  <ul>
+    <li><strong>Krzyżak 3×3</strong> – krok o jedno pole w jednym z ośmiu kierunków (także po skosie). Przytrzymaj strzałkę, żeby iść dalej; marsz zatrzyma się sam, gdy cokolwiek się wydarzy (potwór, przedmiot, drzwi, komunikat).</li>
+    <li><strong>Środek krzyżaka</strong> <span class="g">·</span> – czekasz jedną turę. Podczas celowania pokazuje <span class="g">×</span> i anuluje strzał.</li>
+    <li><strong>Stuknięcie w mapę</strong> – jeden krok w stronę stukniętego miejsca.</li>
+    <li><span class="btn">ATAK</span> – uderzasz potwora, który stoi obok; gdy jest ich kilku, bijesz najsłabszego. Wejście w potwora krzyżakiem też jest atakiem.</li>
+    <li><span class="btn">STRZAŁ</span> – tak zmienia się przycisk ataku, gdy trzymasz łuk, a nikogo nie ma obok. Po naciśnięciu wybierz kierunek na krzyżaku.</li>
+    <li><strong>Przycisk kontekstowy</strong> obok ataku: <span class="btn">&gt; Zejdź</span> / <span class="btn">&lt; Wejdź</span> na schodach albo <span class="btn">Sklep</span> w wejściu do sklepu. W innych miejscach jest wygaszony.</li>
+    <li><span class="btn">Plecak</span> – zwykłe przedmioty: broń, pancerze, mikstury, jedzenie. <span class="btn">Magia</span> – zwoje, pierścienie i różdżki. <span class="btn">Opcje</span> – język, czcionka, zapis, powrót do menu głównego i skrócona pomoc. Przycisk Wstecz w grze też wraca do menu głównego.</li>
+  </ul>
+  <p>Zamknięte drzwi <span class="g c-brown">+</span> otwierasz, wchodząc w nie; otwarcie zajmuje turę, a otwarte drzwi <span class="g c-brown">'</span> zostają otwarte.</p>
+
+  <h3>Klawiatura</h3>
+  <p class="dim">Działa z klawiaturą podłączoną do telefonu albo w emulatorze.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Akcja</th><th>Klawisze</th></tr>
+    <tr><td>Ruch</td><td><kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd>, klawiatura numeryczna <kbd>1</kbd>–<kbd>9</kbd>, albo <kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd> <kbd>y</kbd> <kbd>u</kbd> <kbd>b</kbd> <kbd>n</kbd> (jak w klasycznych roguelike'ach)</td></tr>
+    <tr><td>Czekaj / anuluj celowanie</td><td><kbd>5</kbd> na klawiaturze numerycznej albo <kbd>.</kbd></td></tr>
+    <tr><td>Atak / strzał</td><td><kbd>A</kbd></td></tr>
+    <tr><td>Schody</td><td><kbd>D</kbd></td></tr>
+  </table></div>
+</section>
+
+<section id="ekran">
+  <h2>Co widać na ekranie</h2>
+  <ul>
+    <li><strong>Komunikaty</strong> u góry: co się właśnie stało. Po zejściu na nowy poziom pojawia się też krótki opis miejsca.</li>
+    <li><strong>Pasek stanu</strong>: punkty życia <span class="btn">PŻ</span>, sytość <span class="btn">Syt.</span> (gdy zaczniesz głodować – czerwone <span class="btn c-red">GŁÓD!</span> z licznikiem tur), złoto, numer tury, poziom oraz zatrucie, jeśli cię dotyczy.</li>
+    <li><strong>Mapa</strong>: kamera trzyma cię na środku. Pola, które już widziałeś, zostają na mapie, ale poza zasięgiem wzroku są przygaszone i nie widać na nich potworów.</li>
+  </ul>
+  <p>W lochu widzisz na 6 pól, o ile nic nie zasłania widoku. Ściany, skała, zamknięte drzwi i drzewa zasłaniają. Duże potwory i bossów dostrzeżesz już z 8 pól.</p>
+</section>
+
+<section id="mapa">
+  <h2>Mapa i znaki</h2>
+  <div class="screen" aria-hidden="true"><pre><span class="c-gray">#########</span>         <span class="c-gray">#######</span>
+<span class="c-gray">#</span><span class="c-dgray">.....</span><span class="c-yellow">$</span><span class="c-dgray">.</span><span class="c-gray">#</span>         <span class="c-gray">#</span><span class="c-dgray">.....</span><span class="c-gray">#</span>
+<span class="c-gray">#</span><span class="c-dgray">.</span><span class="c-white">@</span><span class="c-dgray">.....</span><span class="c-brown">'</span><span class="c-dgray">.........</span><span class="c-brown">+</span><span class="c-dgray">..</span><span class="c-magenta">s</span><span class="c-dgray">..</span><span class="c-gray">#</span>
+<span class="c-gray">#</span><span class="c-dgray">..</span><span class="c-cyan">)</span><span class="c-dgray">....</span><span class="c-gray">#</span>         <span class="c-gray">#</span><span class="c-dgray">.</span><span class="c-blue">!</span><span class="c-dgray">.</span><span class="c-white">&gt;</span><span class="c-dgray">.</span><span class="c-gray">#</span>
+<span class="c-gray">#########</span>         <span class="c-gray">#######</span></pre></div>
+
+  <h3>Teren</h3>
+  <ul class="legend">
+    <li><span class="g c-white">@</span> ty</li>
+    <li><span class="g c-gray">#</span> ściana</li>
+    <li><span class="g c-dgray">.</span> podłoga</li>
+    <li><span class="g c-brown">+</span> zamknięte drzwi</li>
+    <li><span class="g c-brown">'</span> otwarte drzwi</li>
+    <li><span class="g c-white">&gt;</span> schody w dół</li>
+    <li><span class="g c-white">&lt;</span> schody w górę</li>
+    <li><span class="g c-green">#</span> drzewo (w mieście)</li>
+    <li><span class="g c-brown">1</span> zbrojmistrz</li>
+    <li><span class="g c-blue">2</span> alchemik</li>
+    <li><span class="g c-magenta">3</span> sklep magiczny</li>
+  </ul>
+
+  <h3>Przedmioty</h3>
+  <ul class="legend">
+    <li><span class="g c-gray">)</span> sztylet</li>
+    <li><span class="g c-cyan">)</span> miecz</li>
+    <li><span class="g c-brown">)</span> maczuga</li>
+    <li><span class="g c-yellow">)</span> łuk</li>
+    <li><span class="g c-gray">[</span> skórzana zbroja</li>
+    <li><span class="g c-white">[</span> kolczuga</li>
+    <li><span class="g c-cyan">[</span> zbroja płytowa</li>
+    <li><span class="g c-brown">[</span> tarcza</li>
+    <li><span class="g c-blue">!</span> mikstura</li>
+    <li><span class="g c-white">?</span> zwój</li>
+    <li><span class="g c-yellow">=</span> pierścień</li>
+    <li><span class="g c-magenta">/</span> różdżka</li>
+    <li><span class="g c-red">%</span> mięso</li>
+    <li><span class="g c-brown">%</span> racja żywności</li>
+    <li><span class="g c-yellow">$</span> złoto</li>
+  </ul>
+  <p>Przedmioty podnosisz, wchodząc na nie. Plecak mieści 25 rzeczy, licząc też te założone; gdy jest pełny, przedmiot zostaje na ziemi, a w sklepie nic nie kupisz. Złoto miejsca nie zajmuje i trafia od razu do sakiewki. Litery to potwory – ich pełna lista jest w części <a href="#potwory">Potwory</a>.</p>
+</section>
+
+<section id="walka">
+  <h2>Walka</h2>
+  <p>Walka wręcz to rzut na trafienie, a potem rzut na obrażenia.</p>
+  <ul>
+    <li><strong>Twoja celność</strong>: 80%, mniej o karę za ciężką zbroję (kolczuga −5, zbroja płytowa −10 punktów procentowych).</li>
+    <li><strong>Twoje obrażenia</strong>: zakres założonej broni plus jej premia. Bez broni (albo z łukiem w walce wręcz) bijesz pięściami za 1–3.</li>
+    <li><strong>Celność potwora</strong>: 70%, mniej 5 punktów procentowych za każdy punkt twojej obrony. Obrona to suma zbroi i tarczy (z ich premiami) oraz pierścienia ochrony.</li>
+    <li><strong>Obrażenia potwora</strong> zależą od jego rodzaju i poziomu trudności.</li>
+  </ul>
+  <p>Głodowanie i zatrucie osłabiają cię: mnożą twoje obrażenia, obronę i celność (patrz <a href="#glod">Głód</a> i <a href="#trucizna">Trucizna</a>).</p>
+
+  <h3>Strzelanie</h3>
+  <p>Łuk i różdżka pocisku strzelają po prostej w jednym z ośmiu kierunków, na odległość do 5 pól. Pocisk trafia pierwszego potwora na swojej drodze; ściany i zamknięte drzwi go zatrzymują.</p>
+  <ul>
+    <li><strong>Łuk</strong>: strzała trafia z twoją zwykłą celnością i zadaje 2–5 obrażeń (plus premia łuku). Strzał zajmuje turę, także chybiony. Strzał nie zużywa strzał – łuk ich nie potrzebuje.</li>
+    <li><strong>Różdżka pocisku</strong>: trafia zawsze, gdy na linii jest potwór, i zadaje 4–8 obrażeń. Każdy strzał zużywa jeden ładunek; pustej różdżki nie da się użyć.</li>
+  </ul>
+
+  <h3>Ostrzeżenia</h3>
+  <p>Gdy po zejściu słyszysz <em>ciężkie, dudniące kroki</em>, na poziomie jest duży potwór. <em>Przerażający ryk</em> oznacza bossa – Króla Trolli, który co trzeci poziom (3, 6, 9…) pilnuje schodów w dół. Dźwięki słychać tylko wtedy, gdy taki potwór jeszcze żyje.</p>
+</section>
+
+<section id="zdrowie">
+  <h2>Zdrowie</h2>
+  <p>Masz 20 punktów życia. Co 8 tur odzyskujesz jeden punkt (co 3 tury z pierścieniem regeneracji), ale nie wtedy, gdy głodujesz. Szybciej wyleczą cię mikstury: leczenia (+8 PŻ) i pełnego leczenia (do pełna).</p>
+</section>
+
+<section id="glod">
+  <h2>Głód</h2>
+  <p>Każda tura zużywa jedną jednostkę sytości. Pełny żołądek starcza na 120, 65 albo 40 tur, zależnie od poziomu trudności. W mieście, a także z założonym pierścieniem sytości, żołądek pracuje tylko co drugą turę.</p>
+  <ul>
+    <li>Gdy zostanie 10 tur, zaburczy ci w brzuchu.</li>
+    <li>Przy zerze zaczyna się <strong>głodowanie</strong>: twoje obrażenia, obrona i celność spadają o połowę, życie przestaje wracać, a ty masz <strong>5 tur</strong>, żeby coś zjeść. Potem umierasz z głodu.</li>
+    <li>Każde jedzenie – mięso, racja albo mikstura sytości – napełnia żołądek do pełna i kończy głodowanie.</li>
+  </ul>
+  <p>Na każdym poziomie lochu leży co najmniej jedna porcja jedzenia. Zwierzęta często zostawiają mięso, a racje są zawsze w sprzedaży u alchemika.</p>
+</section>
+
+<section id="trucizna">
+  <h2>Trucizna</h2>
+  <p>Pająki <span class="g c-magenta">s</span> i węże <span class="g c-green">S</span> są jadowite: każde ich trafienie ma 2% szansy, że cię zatruje.</p>
+  <ul>
+    <li>Każde zatrucie mnoży twoje obrażenia, obronę i celność przez 0,8. Zatrucia się kumulują, najwyżej 3 razy (wtedy zostaje ci około połowy sił).</li>
+    <li>Zatrucie mija samo po 20 turach od ostatniego ukąszenia.</li>
+    <li>Od razu leczą je: <strong>mikstura antidotum</strong>, <strong>zwój oczyszczenia</strong> i <strong>pierścień antidotum</strong>. Pierścień dodatkowo chroni przed nowymi zatruciami, dopóki go nosisz.</li>
+  </ul>
+</section>
+
+<section id="ekwipunek">
+  <h2>Broń i pancerz</h2>
+  <p>Możesz mieć założone naraz: jedną broń, jedną zbroję, tarczę i pierścień. Założenie rzeczy na zajęte miejsce zdejmuje poprzednią. Łuk jest dwuręczny: założenie łuku zdejmuje tarczę, a założenie tarczy zdejmuje łuk.</p>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Broń</th><th>Obrażenia</th><th>Uwagi</th><th class="num">Cena</th></tr>
+    <tr><td><span class="g c-gray">)</span></td><td>sztylet</td><td>2–4</td><td></td><td class="num">20</td></tr>
+    <tr><td><span class="g c-cyan">)</span></td><td>miecz</td><td>3–5</td><td></td><td class="num">40</td></tr>
+    <tr><td><span class="g c-brown">)</span></td><td>maczuga</td><td>2–6</td><td>nierówne ciosy</td><td class="num">35</td></tr>
+    <tr><td><span class="g c-yellow">)</span></td><td>łuk</td><td>2–5</td><td>strzela na 5 pól; dwuręczny; wręcz jak pięści</td><td class="num">45</td></tr>
+  </table></div>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Pancerz</th><th>Obrona</th><th>Uwagi</th><th class="num">Cena</th></tr>
+    <tr><td><span class="g c-gray">[</span></td><td>skórzana zbroja</td><td>2</td><td></td><td class="num">50</td></tr>
+    <tr><td><span class="g c-white">[</span></td><td>kolczuga</td><td>4</td><td>celność −5; w lochu od poziomu 2</td><td class="num">100</td></tr>
+    <tr><td><span class="g c-cyan">[</span></td><td>zbroja płytowa</td><td>6</td><td>celność −10; w lochu od poziomu 4</td><td class="num">180</td></tr>
+    <tr><td><span class="g c-brown">[</span></td><td>tarcza</td><td>1</td><td>nie razem z łukiem</td><td class="num">30</td></tr>
+  </table></div>
+  <p>Broń i pancerz znalezione w lochu mogą mieć <strong>premię</strong>: +1 albo +2 (do obu końców zakresu obrażeń albo do obrony). Każdy punkt premii podnosi cenę o 15 zł. Rzeczy przeklęte mają premię ujemną – patrz <a href="#klatwy">Klątwy</a>.</p>
+</section>
+
+<section id="magia">
+  <h2>Magia</h2>
+  <p>Mikstury znajdziesz w <span class="btn">Plecaku</span>, a zwoje, pierścienie i różdżki w menu <span class="btn">Magia</span>. Wypita mikstura i przeczytany zwój znikają. Działa także przedmiot nierozpoznany – tylko nie wiesz z góry, co zrobi.</p>
+
+  <h3>Mikstury <span class="g c-blue">!</span></h3>
+  <div class="table-wrap"><table>
+    <tr><th>Mikstura</th><th>Działanie</th><th class="num">Cena</th></tr>
+    <tr><td>leczenia</td><td>+8 punktów życia</td><td class="num">15</td></tr>
+    <tr><td>pełnego leczenia</td><td>leczy do pełna</td><td class="num">40</td></tr>
+    <tr><td>antidotum</td><td>usuwa zatrucie</td><td class="num">20</td></tr>
+    <tr><td>sytości</td><td>pełny żołądek, jak po uczcie</td><td class="num">15</td></tr>
+  </table></div>
+
+  <h3>Zwoje <span class="g c-white">?</span></h3>
+  <div class="table-wrap"><table>
+    <tr><th>Zwój</th><th>Działanie</th><th class="num">Cena</th></tr>
+    <tr><td>teleportacji</td><td>przenosi cię w losowe wolne miejsce poziomu</td><td class="num">25</td></tr>
+    <tr><td>identyfikacji</td><td>rozpoznaje wszystkie rzeczy w plecaku, razem z klątwami</td><td class="num">30</td></tr>
+    <tr><td>oczyszczenia</td><td>usuwa zatrucie</td><td class="num">20</td></tr>
+    <tr><td>mapowania</td><td>odkrywa plan całego poziomu</td><td class="num">35</td></tr>
+    <tr><td>zdjęcia klątwy</td><td>zdejmuje klątwy ze wszystkich rzeczy w plecaku</td><td class="num">40</td></tr>
+  </table></div>
+  <p class="dim">Antidotum i zwój oczyszczenia użyte bez zatrucia przepadają bez efektu.</p>
+
+  <h3>Pierścienie <span class="g c-yellow">=</span></h3>
+  <p>Pierścień działa, dopóki jest założony. Przeklęty pierścień nie działa, a do tego odbiera punkty obrony.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Pierścień</th><th>Działanie</th><th class="num">Cena</th></tr>
+    <tr><td>ochrony</td><td>+1 do obrony</td><td class="num">90</td></tr>
+    <tr><td>antidotum</td><td>od razu leczy zatrucie i chroni przed nowym</td><td class="num">80</td></tr>
+    <tr><td>regeneracji</td><td>punkt życia co 3 tury zamiast co 8</td><td class="num">120</td></tr>
+    <tr><td>sytości</td><td>głodniejesz dwa razy wolniej</td><td class="num">100</td></tr>
+  </table></div>
+
+  <h3>Różdżki <span class="g c-magenta">/</span></h3>
+  <p><strong>Różdżka pocisku</strong> wystrzeliwuje magiczny pocisk na 5 pól (4–8 obrażeń, zawsze trafia pierwszego potwora na linii). Wybierz <span class="btn">Strzel</span> w menu Magia, a potem kierunek na krzyżaku. Różdżka ma ograniczoną liczbę ładunków; w sklepie kosztuje 30 zł plus 20 zł za każdy ładunek.</p>
+</section>
+
+<section id="klatwy">
+  <h2>Identyfikacja i klątwy</h2>
+  <p>Rzeczy znalezione w lochu są <strong>nierozpoznane</strong>: widzisz tylko „magiczny miecz” albo „magiczna mikstura”, bez premii i działania. Rozpoznasz je:</p>
+  <ul>
+    <li>zwojem identyfikacji (rozpoznaje cały plecak naraz),</li>
+    <li>sprzedając w sklepie – sklep rozpoznaje towar po zakupie i odstawia go na półkę.</li>
+  </ul>
+  <p>Towar kupiony w sklepie jest zawsze rozpoznany i nigdy nie jest przeklęty. Złoto i jedzenie są zawsze tym, czym się wydają.</p>
+
+  <h3>Klątwy</h3>
+  <p>Mniej więcej co trzecia znaleziona rzecz do założenia – broń, zbroja, tarcza albo pierścień – jest <strong>przeklęta</strong>. Przeklęta rzecz ma ujemną premię (broń i pancerz −1 do −3, pierścień −1 albo −2). Nie widać tego, dopóki jej nie założysz albo nie zidentyfikujesz.</p>
+  <p>Gdy założysz przeklętą rzecz, poczujesz chłód – klątwa się ujawnia. Od tej chwili nie możesz tej rzeczy zdjąć, zamienić na inną, upuścić ani sprzedać. Uwalnia cię dopiero <strong>zwój zdjęcia klątwy</strong>, który zdejmuje klątwy ze wszystkich rzeczy w plecaku.</p>
+  <p>Nieprzeklęta broń i pancerz z lochu mają premię 0 (połowa przypadków), +1 (ok. 1/3) albo +2 (pozostałe).</p>
+  <div class="tip">Zanim założysz coś znalezionego, warto mieć w plecaku zwój zdjęcia klątwy albo najpierw przeczytać zwój identyfikacji.</div>
+</section>
+
+<section id="sklepy">
+  <h2>Sklepy w mieście</h2>
+  <p>Wejdź na cyfrę sklepu, żeby otworzyć jego okno; przycisk <span class="btn">Sklep</span> otwiera je ponownie. Handel nie zużywa tury.</p>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Sklep</th><th>Sprzedaje i skupuje</th></tr>
+    <tr><td><span class="g c-brown">1</span></td><td>Zbrojmistrz</td><td>broń, zbroje i tarcze</td></tr>
+    <tr><td><span class="g c-blue">2</span></td><td>Alchemik</td><td>mikstury, zwoje i racje żywności; skupuje też mięso (po 2 zł)</td></tr>
+    <tr><td><span class="g c-magenta">3</span></td><td>Sklep magiczny</td><td>pierścienie i różdżki</td></tr>
+  </table></div>
+  <ul>
+    <li>Każdy sklep skupuje tylko swoje rodzaje towarów i płaci <strong>połowę ceny</strong>.</li>
+    <li>Sprzedane rzeczy trafiają na półkę i można je potem odkupić. Towar zostaje w sklepie między wizytami.</li>
+    <li>W sprzedaży jest zawsze co najmniej mikstura leczenia, zwój identyfikacji i zwój zdjęcia klątwy – resztę towaru sklep losuje na początku gry.</li>
+    <li>Racja żywności kosztuje 10 zł, mięso jest warte 4 zł.</li>
+  </ul>
+</section>
+
+<section id="potwory">
+  <h2>Potwory</h2>
+  <p>Potwory śpią, dopóki cię nie zauważą. Każdy widzi na określoną odległość i tylko tam, gdzie nic nie zasłania widoku. Kiedy cię dostrzeże, idzie do ciebie; gdy znikniesz mu z oczu, idzie tam, gdzie widział cię ostatnio, i tam odpuszcza. Ogar to tropiciel: idzie śladem twojego zapachu nawet wtedy, gdy cię nie widzi, ale co trzecią turę traci krok.</p>
+  <p>Na poziomie jest 4 + numer poziomu potworów (najwyżej 12), w tym najwyżej jeden duży. W pokoju, do którego schodzisz, nie ma potworów – masz chwilę, żeby się rozejrzeć.</p>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Potwór</th><th class="num">PŻ</th><th>Obrażenia</th><th class="num">Od poz.</th><th class="num">Wzrok</th><th>Uwagi</th></tr>
+    <tr><td><span class="g c-brown">r</span></td><td>szczur</td><td class="num">4</td><td>1–2</td><td class="num">1</td><td class="num">2</td><td>zwierzę</td></tr>
+    <tr><td><span class="g c-gray">b</span></td><td>nietoperz</td><td class="num">3</td><td>1–2</td><td class="num">1</td><td class="num">3</td><td>zwierzę</td></tr>
+    <tr><td><span class="g c-magenta">s</span></td><td>pająk</td><td class="num">6</td><td>1–3</td><td class="num">1</td><td class="num">2</td><td>zwierzę, jadowity</td></tr>
+    <tr><td><span class="g c-green">g</span></td><td>goblin</td><td class="num">5</td><td>1–3</td><td class="num">1</td><td class="num">3</td><td>humanoid</td></tr>
+    <tr><td><span class="g c-green">k</span></td><td>kobold</td><td class="num">7</td><td>1–4</td><td class="num">1</td><td class="num">3</td><td>humanoid</td></tr>
+    <tr><td><span class="g c-green">S</span></td><td>wąż</td><td class="num">8</td><td>2–4</td><td class="num">2</td><td class="num">2</td><td>zwierzę, jadowity</td></tr>
+    <tr><td><span class="g c-white">d</span></td><td>ogar</td><td class="num">9</td><td>2–4</td><td class="num">2</td><td class="num">3</td><td>zwierzę, tropi po zapachu</td></tr>
+    <tr><td><span class="g c-brown">O</span></td><td>ogr</td><td class="num">22</td><td>3–8</td><td class="num">2</td><td class="num">3</td><td>humanoid, duży</td></tr>
+    <tr><td><span class="g c-brown">q</span></td><td>niedźwiedź</td><td class="num">18</td><td>3–6</td><td class="num">3</td><td class="num">3</td><td>zwierzę</td></tr>
+    <tr><td><span class="g c-yellow">o</span></td><td>ork</td><td class="num">11</td><td>2–5</td><td class="num">3</td><td class="num">5</td><td>humanoid</td></tr>
+    <tr><td><span class="g c-cyan">p</span></td><td>bandyta</td><td class="num">12</td><td>2–5</td><td class="num">3</td><td class="num">5</td><td>humanoid</td></tr>
+    <tr><td><span class="g c-red">T</span></td><td>Król Trolli</td><td class="num">40</td><td>4–10</td><td class="num">3</td><td class="num">5</td><td>boss: co trzeci poziom pilnuje schodów w dół</td></tr>
+  </table></div>
+  <p class="dim">Punkty życia i obrażenia podane dla poziomu Normalnego; poziom trudności je skaluje (patrz <a href="#trudnosc">Trudność</a>).</p>
+</section>
+
+<section id="lupy">
+  <h2>Łupy</h2>
+  <ul>
+    <li><strong>Zwierzęta</strong> zostawiają mięso w 7 przypadkach na 10.</li>
+    <li><strong>Humanoidy</strong> zostawiają czasem przedmiot: zwykłą rzecz (broń, pancerz, rację albo złoto – mniej więcej co czwarty), miksturę leczenia (rzadko) albo magiczny zwój, pierścień czy różdżkę (bardzo rzadko). Im głębiej, tym więcej złota.</li>
+    <li>Na każdym poziomie lochu leży też kilka przedmiotów; lepsze pancerze pojawiają się dopiero głębiej.</li>
+  </ul>
+  <p>Łupy są nierozpoznane, tak jak wszystko, co znajdziesz w lochu.</p>
+</section>
+
+<section id="trudnosc">
+  <h2>Poziom trudności</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Poziom</th><th>Pełny żołądek starcza na</th><th>Życie i obrażenia potworów</th></tr>
+    <tr><td>Łatwy</td><td>120 tur</td><td>×0,5</td></tr>
+    <tr><td>Normalny</td><td>65 tur</td><td>×1</td></tr>
+    <tr><td>Trudny</td><td>40 tur</td><td>×1,3</td></tr>
+  </table></div>
+  <p>Poziom trudności wybierasz na ekranie startowym, stukając jedną z trzech kart przy nowej wyprawie. Gra zapamiętuje ostatni wybór; bieżąca wyprawa toczy się do końca na swoim poziomie.</p>
+</section>
+
+<section id="zapis">
+  <h2>Zapis gry</h2>
+  <ul>
+    <li>Gra zapisuje się sama, gdy wychodzisz z aplikacji, i przy następnym uruchomieniu wraca dokładnie do tego miejsca.</li>
+    <li>W <span class="btn">Opcjach</span> możesz też zapisać i wczytać grę ręcznie. Jest jedno miejsce zapisu.</li>
+    <li>Martwego bohatera się nie zapisuje.</li>
+  </ul>
+</section>
+
+<section id="osiagniecia">
+  <h2>Osiągnięcia</h2>
+  <p>W grze jest 50 osiągnięć w sześciu grupach: zejście, walka, przetrwanie, przedmioty i magia, handel oraz wyprawy. Część zdobywasz od razu (pierwsza krew, pierwszy zakup), część wymaga wielu wypraw (500 zabitych potworów), a kilka – nietypowej gry (zejść na poziom 3, nikogo nie zabijając). Za zdobyte osiągnięcie na górze ekranu pojawia się baner.</p>
+  <p>Postęp liczy się przez wszystkie wyprawy i nie przepada po śmierci. Pełną listę, razem z licznikami („37/50”), znajdziesz na ekranie startowym pod przyciskiem <span class="btn">Osiągnięcia</span>.</p>
+</section>
+
+<section id="porady">
+  <h2>Porady na początek</h2>
+  <ul>
+    <li>Załóż sztylet, zanim zejdziesz do lochu. Za resztę złota najlepiej kupić miksturę leczenia albo skórzaną zbroję, gdy będzie cię na nią stać.</li>
+    <li>Pilnuj paska sytości. Mięso po zwierzętach zjadaj, gdy zaczyna burczeć w brzuchu, a jedną rację trzymaj zawsze w zapasie.</li>
+    <li>Walcz w korytarzach i drzwiach: tam podejdzie do ciebie najwyżej jeden albo dwóch przeciwników naraz.</li>
+    <li>Gdy jest źle, wycofaj się schodami. Potwory nie chodzą za tobą między poziomami.</li>
+    <li>Przed założeniem znalezionej rzeczy przeczytaj zwój identyfikacji albo miej pod ręką zwój zdjęcia klątwy.</li>
+    <li>Po usłyszeniu ryku przygotuj się na Króla Trolli przy schodach w dół: pełne życie, najlepszy pancerz i mikstury leczenia.</li>
+  </ul>
+</section>
+
+<footer>
+  Dungeon Hack · instrukcja gry · stan na październik 2026. Liczby odpowiadają bieżącej wersji gry i mogą się zmienić w kolejnych aktualizacjach.
+</footer>
+
+</div>
+</body>
+</html>

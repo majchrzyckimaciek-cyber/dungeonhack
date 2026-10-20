@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dungeon Hack</title>
+<meta name="description" content="Dungeon Hack – klasyczny roguelike w ASCII na Androida. Instrukcja gry i polityka prywatności. / A classic ASCII roguelike for Android.">
+<style>
+  /* Kolory jak w grze (app/.../ui/Palette.kt); bez zewnętrznych czcionek. */
+  :root {
+    --bg: #0a0e0c;
+    --panel: #141a17;
+    --border: #2e3833;
+    --text: #d9e2dc;
+    --dim: #7d8983;
+    --accent: #e3a54f;
+    --white: #f1f4f2;
+    --gray: #8d9892;
+    --dark-gray: #4f5b55;
+    --red: #ff6b5e;
+    --yellow: #f3c84b;
+    --brown: #d29a4e;
+    --cyan: #5fd6d6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 ui-monospace, "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  h1 { color: var(--accent); font-size: clamp(30px, 8vw, 46px); letter-spacing: 3px; margin: 0; }
+  .tagline { color: var(--dim); margin: 6px 0 24px; }
+  .art {
+    background: #000; border: 1px solid var(--border); border-radius: 6px;
+    padding: 12px 14px; overflow-x: auto; line-height: 1.2; font-size: 14px; margin: 0 0 28px;
+  }
+  .art pre { margin: 0; font: inherit; }
+  .w { color: var(--white); } .g { color: var(--gray); } .d { color: var(--dark-gray); }
+  .r { color: var(--red); } .y { color: var(--yellow); } .b { color: var(--brown); } .c { color: var(--cyan); }
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .links a {
+    display: block; text-decoration: none; color: var(--text); background: var(--panel);
+    border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px;
+  }
+  .links a:hover { border-color: var(--accent); }
+  .links strong { display: block; color: var(--accent); font-weight: 500; }
+  .links span { color: var(--dim); font-size: 14px; }
+  footer { margin-top: 40px; color: var(--dim); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>DUNGEON HACK</h1>
+  <p class="tagline">Klasyczny roguelike w ASCII na Androida · A classic ASCII roguelike for Android</p>
+
+  <div class="art" aria-hidden="true"><pre><span class="d">   .        .              .    .</span>
+<span class="g">                      v</span>
+<span class="r">  )</span>                  <span class="g">________</span>
+<span class="y"> (*)</span>     <span class="b">___</span>        <span class="g">/########\</span>
+<span class="b">  |</span>    <span class="b">_|___|_</span>     <span class="g">/##/    \##\</span>
+<span class="b">  |</span>     <span class="w">(o o)</span>     <span class="g">|##|      |##|</span>
+<span class="w">  \____/ \_/ \</span>    <span class="g">|##|</span> <span class="r">o  o</span> <span class="g">|##|</span>
+       <span class="c">|  =  |</span> <span class="w">\</span>  <span class="g">|##|      |##|</span>
+       <span class="c">|_____|</span>  <span class="y">+</span> <span class="g">|##|</span>  <span class="w">&gt;</span>   <span class="g">|##|</span>
+        <span class="b">|   |</span>   <span class="g">|</span> <span class="g">|##|      |##|</span>
+       <span class="b">_|   |_</span>    <span class="g">|##|</span><span class="d">______</span><span class="g">|##|</span>
+<span class="d">~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></pre></div>
+
+  <div class="links">
+    <a href="instrukcja.html"><strong>Instrukcja gry</strong><span>Polski</span></a>
+    <a href="manual.html" hreflang="en" lang="en"><strong>Game manual</strong><span>English</span></a>
+    <a href="privacy.html"><strong>Polityka prywatności</strong><span>Privacy policy · PL / EN</span></a>
+  </div>
+
+  <footer>Kontakt / Contact: <a href="mailto:majchrzycki.maciek@gmail.com">majchrzycki.maciek@gmail.com</a></footer>
+</div>
+</body>
+</html>

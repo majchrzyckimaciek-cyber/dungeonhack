@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dungeon Hack – game manual</title>
+<meta name="description" content="The full Dungeon Hack manual: controls, map, combat, hunger, poison, items, magic, shops and monsters.">
+<link rel="alternate" hreflang="pl" href="instrukcja.html">
+<link rel="alternate" hreflang="en" href="manual.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* Colors as in the game (app/.../ui/Palette.kt). */
+  :root {
+    --bg: #0a0e0c;
+    --panel: #141a17;
+    --border: #2e3833;
+    --text: #d9e2dc;
+    --dim: #7d8983;
+    --accent: #e3a54f;
+    --white: #f1f4f2;
+    --gray: #8d9892;
+    --dark-gray: #4f5b55;
+    --red: #ff6b5e;
+    --yellow: #f3c84b;
+    --blue: #71a8ff;
+    --magenta: #e083ff;
+    --cyan: #5fd6d6;
+    --brown: #d29a4e;
+    --green: #7ad37a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  header { position: relative; border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 8px; }
+  .lang {
+    position: absolute; top: 0; right: 0; font-size: 13px; text-decoration: none; color: var(--dim);
+    border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px;
+  }
+  .lang:hover { color: var(--accent); border-color: var(--accent); }
+  .logo { font-size: clamp(28px, 7vw, 44px); font-weight: 700; letter-spacing: 1px; margin: 0; }
+  .logo .at { color: var(--white); }
+  .tagline { color: var(--dim); margin: 6px 0 0; }
+  nav { margin: 24px 0 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav a {
+    text-decoration: none; color: var(--text); background: var(--panel);
+    border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; font-size: 14px;
+  }
+  nav a:hover { border-color: var(--accent); color: var(--accent); }
+  h2 {
+    font-size: 20px; color: var(--accent); margin: 48px 0 12px;
+    padding-top: 12px; border-top: 1px solid var(--border);
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  h3 { font-size: 16px; margin: 28px 0 8px; color: var(--white); }
+  p, li { color: var(--text); }
+  .dim { color: var(--dim); }
+  .tip {
+    background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    border-radius: 6px; padding: 10px 14px; margin: 16px 0;
+  }
+  kbd {
+    font: inherit; font-size: 13px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 4px; padding: 0 6px; white-space: nowrap;
+  }
+  .btn { color: var(--white); font-weight: 500; white-space: nowrap; }
+  .table-wrap { overflow-x: auto; margin: 12px 0; border: 1px solid var(--border); border-radius: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--panel); color: var(--dim); font-weight: 500; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  td.num { text-align: right; white-space: nowrap; }
+  .g { font-weight: 700; display: inline-block; min-width: 1.2em; text-align: center; }
+  .legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 16px; margin: 12px 0; padding: 0; list-style: none; }
+  .legend li { display: flex; gap: 10px; align-items: baseline; }
+  .screen {
+    background: #000; border: 1px solid var(--border); border-radius: 6px;
+    padding: 12px 14px; overflow-x: auto; line-height: 1.25; font-size: 15px; margin: 16px 0;
+  }
+  .screen pre { margin: 0; font: inherit; }
+  .c-white { color: var(--white); } .c-gray { color: var(--gray); } .c-dgray { color: var(--dark-gray); }
+  .c-red { color: var(--red); } .c-yellow { color: var(--yellow); } .c-blue { color: var(--blue); }
+  .c-magenta { color: var(--magenta); } .c-cyan { color: var(--cyan); } .c-brown { color: var(--brown); }
+  .c-green { color: var(--green); }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--dim); font-size: 13px; }
+  @media (max-width: 520px) {
+    body { font-size: 15px; }
+    th, td { padding: 6px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <a class="lang" href="instrukcja.html" hreflang="pl" lang="pl">Polski</a>
+  <h1 class="logo"><span class="at">@</span> Dungeon Hack</h1>
+  <p class="tagline">Game manual: everything worth knowing before you go down into the dungeon.</p>
+  <nav aria-label="Contents">
+    <a href="#goal">Goal</a>
+    <a href="#start">Getting started</a>
+    <a href="#controls">Controls</a>
+    <a href="#screen">Screen</a>
+    <a href="#map">Map</a>
+    <a href="#combat">Combat</a>
+    <a href="#health">Health</a>
+    <a href="#hunger">Hunger</a>
+    <a href="#poison">Poison</a>
+    <a href="#equipment">Weapons &amp; armor</a>
+    <a href="#magic">Magic</a>
+    <a href="#curses">Curses</a>
+    <a href="#shops">Shops</a>
+    <a href="#monsters">Monsters</a>
+    <a href="#loot">Loot</a>
+    <a href="#difficulty">Difficulty</a>
+    <a href="#saving">Saving</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#tips">Tips</a>
+  </nav>
+</header>
+
+<section id="goal">
+  <h2>Goal</h2>
+  <p>Dungeon Hack is a classic-style roguelike: the world is drawn with characters and you are the <span class="g c-white">@</span>. Your task is to descend as deep into the dungeon as you can and survive. The game is turn-based: nothing happens until you move, so you always have time to think.</p>
+  <p>Death is permanent. You die when a monster takes your last hit point or when you starve. Then you start a new expedition from scratch, in a new dungeon.</p>
+</section>
+
+<section id="start">
+  <h2>Getting started</h2>
+  <p>When you launch the game you see the <strong>start screen</strong>. From there you can continue your current expedition, start a new one – by tapping a difficulty card – or browse your <a href="#achievements">achievements</a> and the short help. A new expedition replaces the current one, so the game asks first.</p>
+  <p>You start in <strong>town</strong> (level 0) with 20 hit points, 40 gold, four food rations and a dagger in your backpack.</p>
+  <div class="tip"><strong>The dagger is not equipped.</strong> Open the <span class="btn">Backpack</span> and choose <span class="btn">Equip</span> before you go down – otherwise you fight with your fists.</div>
+  <p>The town is safe and fully lit. It has three shops, marked with the digits <span class="g c-brown">1</span> <span class="g c-blue">2</span> <span class="g c-magenta">3</span>, and stairs leading down <span class="g c-white">&gt;</span>. In town you get hungry half as fast as in the dungeon.</p>
+  <p>Each dungeon level is created the first time you go down and never changes after that: slain monsters don't come back, and dropped items wait where you left them. The stairs up <span class="g c-white">&lt;</span> always lead to the stairs you came down, so you can go back to town to shop.</p>
+</section>
+
+<section id="controls">
+  <h2>Controls</h2>
+  <h3>Touch screen</h3>
+  <ul>
+    <li><strong>3×3 d-pad</strong> – one step in any of eight directions (diagonals too). Hold an arrow to keep walking; you stop automatically as soon as anything happens (a monster, an item, a door, a message).</li>
+    <li><strong>Centre of the d-pad</strong> <span class="g">·</span> – wait one turn. While aiming it shows <span class="g">×</span> and cancels the shot.</li>
+    <li><strong>Tap the map</strong> – one step towards the tapped spot.</li>
+    <li><span class="btn">ATTACK</span> – hit a monster standing next to you; if there are several, you hit the weakest. Walking into a monster with the d-pad is also an attack.</li>
+    <li><span class="btn">SHOOT</span> – the attack button turns into this when you hold a bow and no one is next to you. After pressing it, pick a direction on the d-pad.</li>
+    <li><strong>Context button</strong> next to attack: <span class="btn">&gt; Descend</span> / <span class="btn">&lt; Ascend</span> on stairs, or <span class="btn">Shop</span> at a shop entrance. Elsewhere it is greyed out.</li>
+    <li><span class="btn">Backpack</span> – ordinary items: weapons, armor, potions, food. <span class="btn">Magic</span> – scrolls, rings and wands. <span class="btn">Options</span> – language, font, saving, back to the main menu and a short help. The Back button in the game also returns to the main menu.</li>
+  </ul>
+  <p>Open a closed door <span class="g c-brown">+</span> by walking into it; opening takes a turn, and an open door <span class="g c-brown">'</span> stays open.</p>
+
+  <h3>Keyboard</h3>
+  <p class="dim">Works with a keyboard connected to your phone or in an emulator.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Action</th><th>Keys</th></tr>
+    <tr><td>Move</td><td><kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd>, numeric keypad <kbd>1</kbd>–<kbd>9</kbd>, or <kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd> <kbd>y</kbd> <kbd>u</kbd> <kbd>b</kbd> <kbd>n</kbd> (as in classic roguelikes)</td></tr>
+    <tr><td>Wait / cancel aiming</td><td><kbd>5</kbd> on the numeric keypad or <kbd>.</kbd></td></tr>
+    <tr><td>Attack / shoot</td><td><kbd>A</kbd></td></tr>
+    <tr><td>Stairs</td><td><kbd>D</kbd></td></tr>
+  </table></div>
+</section>
+
+<section id="screen">
+  <h2>What's on the screen</h2>
+  <ul>
+    <li><strong>Messages</strong> at the top: what just happened. When you arrive on a new level, a short description of the place appears too.</li>
+    <li><strong>Status bar</strong>: hit points <span class="btn">HP</span>, food <span class="btn">Food</span> (once you start starving, a red <span class="btn c-red">STARVING</span> with a turn counter), gold, turn number, level, and poison when it affects you.</li>
+    <li><strong>Map</strong>: the camera keeps you in the centre. Squares you have already seen stay on the map, but out of sight they are dimmed and monsters on them are not shown.</li>
+  </ul>
+  <p>In the dungeon you see 6 squares, as long as nothing blocks the view. Walls, rock, closed doors and trees block it. Big monsters and bosses can be spotted from 8 squares away.</p>
+</section>
+
+<section id="map">
+  <h2>Map and symbols</h2>
+  <div class="screen" aria-hidden="true"><pre><span class="c-gray">#########</span>         <span class="c-gray">#######</span>
+<span class="c-gray">#</span><span class="c-dgray">.....</span><span class="c-yellow">$</span><span class="c-dgray">.</span><span class="c-gray">#</span>         <span class="c-gray">#</span><span class="c-dgray">.....</span><span class="c-gray">#</span>
+<span class="c-gray">#</span><span class="c-dgray">.</span><span class="c-white">@</span><span class="c-dgray">.....</span><span class="c-brown">'</span><span class="c-dgray">.........</span><span class="c-brown">+</span><span class="c-dgray">..</span><span class="c-magenta">s</span><span class="c-dgray">..</span><span class="c-gray">#</span>
+<span class="c-gray">#</span><span class="c-dgray">..</span><span class="c-cyan">)</span><span class="c-dgray">....</span><span class="c-gray">#</span>         <span class="c-gray">#</span><span class="c-dgray">.</span><span class="c-blue">!</span><span class="c-dgray">.</span><span class="c-white">&gt;</span><span class="c-dgray">.</span><span class="c-gray">#</span>
+<span class="c-gray">#########</span>         <span class="c-gray">#######</span></pre></div>
+
+  <h3>Terrain</h3>
+  <ul class="legend">
+    <li><span class="g c-white">@</span> you</li>
+    <li><span class="g c-gray">#</span> wall</li>
+    <li><span class="g c-dgray">.</span> floor</li>
+    <li><span class="g c-brown">+</span> closed door</li>
+    <li><span class="g c-brown">'</span> open door</li>
+    <li><span class="g c-white">&gt;</span> stairs down</li>
+    <li><span class="g c-white">&lt;</span> stairs up</li>
+    <li><span class="g c-green">#</span> tree (in town)</li>
+    <li><span class="g c-brown">1</span> armorer</li>
+    <li><span class="g c-blue">2</span> alchemist</li>
+    <li><span class="g c-magenta">3</span> magic shop</li>
+  </ul>
+
+  <h3>Items</h3>
+  <ul class="legend">
+    <li><span class="g c-gray">)</span> dagger</li>
+    <li><span class="g c-cyan">)</span> sword</li>
+    <li><span class="g c-brown">)</span> mace</li>
+    <li><span class="g c-yellow">)</span> bow</li>
+    <li><span class="g c-gray">[</span> leather armor</li>
+    <li><span class="g c-white">[</span> chain mail</li>
+    <li><span class="g c-cyan">[</span> plate armor</li>
+    <li><span class="g c-brown">[</span> shield</li>
+    <li><span class="g c-blue">!</span> potion</li>
+    <li><span class="g c-white">?</span> scroll</li>
+    <li><span class="g c-yellow">=</span> ring</li>
+    <li><span class="g c-magenta">/</span> wand</li>
+    <li><span class="g c-red">%</span> meat</li>
+    <li><span class="g c-brown">%</span> food ration</li>
+    <li><span class="g c-yellow">$</span> gold</li>
+  </ul>
+  <p>Pick items up by walking over them. Your backpack holds 25 items, including the ones you wear; when it is full, items stay on the ground and you can't buy anything in shops. Gold takes no space and goes straight into your purse. Letters are monsters – the full list is in <a href="#monsters">Monsters</a>.</p>
+</section>
+
+<section id="combat">
+  <h2>Combat</h2>
+  <p>A melee attack is a roll to hit, followed by a roll for damage.</p>
+  <ul>
+    <li><strong>Your accuracy</strong>: 80%, minus the penalty for heavy armor (chain mail −5, plate armor −10 percentage points).</li>
+    <li><strong>Your damage</strong>: the range of your equipped weapon plus its bonus. Without a weapon (or with a bow in melee) you punch for 1–3.</li>
+    <li><strong>A monster's accuracy</strong>: 70%, minus 5 percentage points for each point of your defense. Defense is the sum of your armor and shield (with their bonuses) and a ring of protection.</li>
+    <li><strong>A monster's damage</strong> depends on its kind and on the difficulty level.</li>
+  </ul>
+  <p>Starving and poison weaken you: they multiply your damage, defense and accuracy (see <a href="#hunger">Hunger</a> and <a href="#poison">Poison</a>).</p>
+
+  <h3>Shooting</h3>
+  <p>The bow and the wand of magic missile fire in a straight line in one of eight directions, up to 5 squares. The shot hits the first monster in its path; walls and closed doors stop it.</p>
+  <ul>
+    <li><strong>Bow</strong>: an arrow hits with your normal accuracy and deals 2–5 damage (plus the bow's bonus). A shot takes a turn, even when it misses. You don't need arrows – the bow never runs out.</li>
+    <li><strong>Wand of magic missile</strong>: always hits when there is a monster in line and deals 4–8 damage. Each shot uses one charge; an empty wand can't be used.</li>
+  </ul>
+
+  <h3>Warnings</h3>
+  <p>If you hear <em>heavy, thudding footsteps</em> on arrival, there is a big monster on the level. <em>A terrifying roar</em> means a boss – the Troll King, who guards the stairs down on every third level (3, 6, 9…). You only hear these sounds while such a monster is still alive.</p>
+</section>
+
+<section id="health">
+  <h2>Health</h2>
+  <p>You have 20 hit points. Every 8 turns you regain one point (every 3 turns with a ring of regeneration), but not while starving. Potions heal you faster: healing (+8 HP) and full healing (back to full).</p>
+</section>
+
+<section id="hunger">
+  <h2>Hunger</h2>
+  <p>Every turn uses up one unit of food. A full stomach lasts 120, 65 or 40 turns, depending on the difficulty level. In town, and while wearing a ring of sustenance, your stomach only works every other turn.</p>
+  <ul>
+    <li>When 10 turns are left, your stomach growls.</li>
+    <li>At zero you start <strong>starving</strong>: your damage, defense and accuracy are halved, your health stops coming back, and you have <strong>5 turns</strong> to eat something. After that you starve to death.</li>
+    <li>Any food – meat, a ration or a potion of satiety – fills your stomach completely and ends starvation.</li>
+  </ul>
+  <p>Every dungeon level has at least one piece of food lying around. Animals often leave meat behind, and the alchemist always has rations for sale.</p>
+</section>
+
+<section id="poison">
+  <h2>Poison</h2>
+  <p>Spiders <span class="g c-magenta">s</span> and snakes <span class="g c-green">S</span> are venomous: each of their hits has a 2% chance to poison you.</p>
+  <ul>
+    <li>Each dose of poison multiplies your damage, defense and accuracy by 0.8. Doses stack, up to 3 times (leaving you with about half your strength).</li>
+    <li>Poison wears off on its own 20 turns after the last bite.</li>
+    <li>It is cured at once by an <strong>antidote potion</strong>, a <strong>scroll of purification</strong> or a <strong>ring of antidote</strong>. The ring also protects you from new poison while you wear it.</li>
+  </ul>
+</section>
+
+<section id="equipment">
+  <h2>Weapons and armor</h2>
+  <p>You can wear one weapon, one suit of armor, a shield and a ring at the same time. Equipping something in an occupied slot takes off the previous item. The bow is two-handed: equipping a bow removes your shield, and equipping a shield removes your bow.</p>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Weapon</th><th>Damage</th><th>Notes</th><th class="num">Price</th></tr>
+    <tr><td><span class="g c-gray">)</span></td><td>dagger</td><td>2–4</td><td></td><td class="num">20</td></tr>
+    <tr><td><span class="g c-cyan">)</span></td><td>sword</td><td>3–5</td><td></td><td class="num">40</td></tr>
+    <tr><td><span class="g c-brown">)</span></td><td>mace</td><td>2–6</td><td>uneven blows</td><td class="num">35</td></tr>
+    <tr><td><span class="g c-yellow">)</span></td><td>bow</td><td>2–5</td><td>shoots 5 squares; two-handed; punches in melee</td><td class="num">45</td></tr>
+  </table></div>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Armor</th><th>Defense</th><th>Notes</th><th class="num">Price</th></tr>
+    <tr><td><span class="g c-gray">[</span></td><td>leather armor</td><td>2</td><td></td><td class="num">50</td></tr>
+    <tr><td><span class="g c-white">[</span></td><td>chain mail</td><td>4</td><td>accuracy −5; in the dungeon from level 2</td><td class="num">100</td></tr>
+    <tr><td><span class="g c-cyan">[</span></td><td>plate armor</td><td>6</td><td>accuracy −10; in the dungeon from level 4</td><td class="num">180</td></tr>
+    <tr><td><span class="g c-brown">[</span></td><td>shield</td><td>1</td><td>not together with a bow</td><td class="num">30</td></tr>
+  </table></div>
+  <p>Weapons and armor found in the dungeon may have a <strong>bonus</strong>: +1 or +2 (to both ends of the damage range, or to defense). Each bonus point raises the price by 15 gold. Cursed items have a negative bonus – see <a href="#curses">Curses</a>.</p>
+</section>
+
+<section id="magic">
+  <h2>Magic</h2>
+  <p>Potions are in your <span class="btn">Backpack</span>; scrolls, rings and wands are in the <span class="btn">Magic</span> menu. A potion you drink and a scroll you read are gone. Unidentified items work too – you just don't know in advance what they will do.</p>
+
+  <h3>Potions <span class="g c-blue">!</span></h3>
+  <div class="table-wrap"><table>
+    <tr><th>Potion</th><th>Effect</th><th class="num">Price</th></tr>
+    <tr><td>healing</td><td>+8 hit points</td><td class="num">15</td></tr>
+    <tr><td>full healing</td><td>heals you completely</td><td class="num">40</td></tr>
+    <tr><td>antidote</td><td>cures poison</td><td class="num">20</td></tr>
+    <tr><td>satiety</td><td>a full stomach, as if after a feast</td><td class="num">15</td></tr>
+  </table></div>
+
+  <h3>Scrolls <span class="g c-white">?</span></h3>
+  <div class="table-wrap"><table>
+    <tr><th>Scroll</th><th>Effect</th><th class="num">Price</th></tr>
+    <tr><td>teleportation</td><td>moves you to a random free spot on the level</td><td class="num">25</td></tr>
+    <tr><td>identify</td><td>identifies everything in your backpack, curses included</td><td class="num">30</td></tr>
+    <tr><td>purification</td><td>cures poison</td><td class="num">20</td></tr>
+    <tr><td>magic mapping</td><td>reveals the layout of the whole level</td><td class="num">35</td></tr>
+    <tr><td>remove curse</td><td>lifts the curses from everything in your backpack</td><td class="num">40</td></tr>
+  </table></div>
+  <p class="dim">An antidote or a scroll of purification used when you are not poisoned is wasted.</p>
+
+  <h3>Rings <span class="g c-yellow">=</span></h3>
+  <p>A ring works while you wear it. A cursed ring doesn't work and takes away defense points on top of that.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Ring</th><th>Effect</th><th class="num">Price</th></tr>
+    <tr><td>protection</td><td>+1 defense</td><td class="num">90</td></tr>
+    <tr><td>antidote</td><td>cures poison at once and protects you from new poison</td><td class="num">80</td></tr>
+    <tr><td>regeneration</td><td>a hit point every 3 turns instead of every 8</td><td class="num">120</td></tr>
+    <tr><td>sustenance</td><td>you get hungry half as fast</td><td class="num">100</td></tr>
+  </table></div>
+
+  <h3>Wands <span class="g c-magenta">/</span></h3>
+  <p>The <strong>wand of magic missile</strong> fires a magic missile up to 5 squares (4–8 damage, always hits the first monster in line). Choose <span class="btn">Fire</span> in the Magic menu, then a direction on the d-pad. A wand has a limited number of charges; in the shop it costs 30 gold plus 20 gold per charge.</p>
+</section>
+
+<section id="curses">
+  <h2>Identification and curses</h2>
+  <p>Items found in the dungeon are <strong>unidentified</strong>: you only see "magic sword" or "magic potion", without the bonus or effect. You can identify them:</p>
+  <ul>
+    <li>with a scroll of identify (identifies your whole backpack at once),</li>
+    <li>by selling them in a shop – the shop identifies the goods after buying them and puts them on the shelf.</li>
+  </ul>
+  <p>Goods bought in a shop are always identified and never cursed. Gold and food are always what they seem.</p>
+
+  <h3>Curses</h3>
+  <p>About one in three wearable items you find – a weapon, armor, a shield or a ring – is <strong>cursed</strong>. A cursed item has a negative bonus (weapons and armor −1 to −3, rings −1 or −2). You can't tell until you put it on or identify it.</p>
+  <p>When you put on a cursed item, a chill runs through you – the curse is revealed. From then on you cannot take it off, swap it for something else, drop it or sell it. Only a <strong>scroll of remove curse</strong> frees you; it lifts the curses from everything in your backpack.</p>
+  <p>Uncursed weapons and armor from the dungeon have a bonus of 0 (half the time), +1 (about 1/3) or +2 (the rest).</p>
+  <div class="tip">Before putting on something you found, it's worth having a scroll of remove curse in your backpack, or reading a scroll of identify first.</div>
+</section>
+
+<section id="shops">
+  <h2>Shops in town</h2>
+  <p>Step onto a shop's digit to open its window; the <span class="btn">Shop</span> button opens it again. Trading does not use a turn.</p>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Shop</th><th>Sells and buys</th></tr>
+    <tr><td><span class="g c-brown">1</span></td><td>Armorer</td><td>weapons, armor and shields</td></tr>
+    <tr><td><span class="g c-blue">2</span></td><td>Alchemist</td><td>potions, scrolls and food rations; also buys meat (2 gold each)</td></tr>
+    <tr><td><span class="g c-magenta">3</span></td><td>Magic shop</td><td>rings and wands</td></tr>
+  </table></div>
+  <ul>
+    <li>Each shop only buys its own kinds of goods and pays <strong>half the price</strong>.</li>
+    <li>Items you sell go on the shelf and can be bought back later. Stock stays in the shop between visits.</li>
+    <li>There is always at least a potion of healing, a scroll of identify and a scroll of remove curse for sale – the rest of the stock is chosen at random at the start of the game.</li>
+    <li>A food ration costs 10 gold; meat is worth 4 gold.</li>
+  </ul>
+</section>
+
+<section id="monsters">
+  <h2>Monsters</h2>
+  <p>Monsters stay put until they notice you. Each one sees a certain distance, and only where nothing blocks the view. Once it spots you, it comes at you; if you disappear from sight, it goes to where it last saw you and gives up there. The hound is a tracker: it follows your scent even when it can't see you, but loses a step every third turn.</p>
+  <p>A level has 4 + its level number monsters (at most 12), including at most one big one. The room you arrive in has no monsters – you get a moment to look around.</p>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Monster</th><th class="num">HP</th><th>Damage</th><th class="num">From lvl</th><th class="num">Sight</th><th>Notes</th></tr>
+    <tr><td><span class="g c-brown">r</span></td><td>rat</td><td class="num">4</td><td>1–2</td><td class="num">1</td><td class="num">2</td><td>animal</td></tr>
+    <tr><td><span class="g c-gray">b</span></td><td>bat</td><td class="num">3</td><td>1–2</td><td class="num">1</td><td class="num">3</td><td>animal</td></tr>
+    <tr><td><span class="g c-magenta">s</span></td><td>spider</td><td class="num">6</td><td>1–3</td><td class="num">1</td><td class="num">2</td><td>animal, venomous</td></tr>
+    <tr><td><span class="g c-green">g</span></td><td>goblin</td><td class="num">5</td><td>1–3</td><td class="num">1</td><td class="num">3</td><td>humanoid</td></tr>
+    <tr><td><span class="g c-green">k</span></td><td>kobold</td><td class="num">7</td><td>1–4</td><td class="num">1</td><td class="num">3</td><td>humanoid</td></tr>
+    <tr><td><span class="g c-green">S</span></td><td>snake</td><td class="num">8</td><td>2–4</td><td class="num">2</td><td class="num">2</td><td>animal, venomous</td></tr>
+    <tr><td><span class="g c-white">d</span></td><td>hound</td><td class="num">9</td><td>2–4</td><td class="num">2</td><td class="num">3</td><td>animal, tracks by scent</td></tr>
+    <tr><td><span class="g c-brown">O</span></td><td>ogre</td><td class="num">22</td><td>3–8</td><td class="num">2</td><td class="num">3</td><td>humanoid, big</td></tr>
+    <tr><td><span class="g c-brown">q</span></td><td>bear</td><td class="num">18</td><td>3–6</td><td class="num">3</td><td class="num">3</td><td>animal</td></tr>
+    <tr><td><span class="g c-yellow">o</span></td><td>orc</td><td class="num">11</td><td>2–5</td><td class="num">3</td><td class="num">5</td><td>humanoid</td></tr>
+    <tr><td><span class="g c-cyan">p</span></td><td>bandit</td><td class="num">12</td><td>2–5</td><td class="num">3</td><td class="num">5</td><td>humanoid</td></tr>
+    <tr><td><span class="g c-red">T</span></td><td>Troll King</td><td class="num">40</td><td>4–10</td><td class="num">3</td><td class="num">5</td><td>boss: guards the stairs down on every third level</td></tr>
+  </table></div>
+  <p class="dim">Hit points and damage are given for Normal difficulty; the difficulty level scales them (see <a href="#difficulty">Difficulty</a>).</p>
+</section>
+
+<section id="loot">
+  <h2>Loot</h2>
+  <ul>
+    <li><strong>Animals</strong> leave meat 7 times out of 10.</li>
+    <li><strong>Humanoids</strong> sometimes leave an item: an ordinary one (a weapon, armor, a ration or gold – roughly one in four), a potion of healing (rarely) or a magic scroll, ring or wand (very rarely). The deeper you go, the more gold.</li>
+    <li>Every dungeon level also has a few items lying around; better armor only shows up deeper down.</li>
+  </ul>
+  <p>Loot is unidentified, like everything else you find in the dungeon.</p>
+</section>
+
+<section id="difficulty">
+  <h2>Difficulty</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Level</th><th>A full stomach lasts</th><th>Monster health and damage</th></tr>
+    <tr><td>Easy</td><td>120 turns</td><td>×0.5</td></tr>
+    <tr><td>Normal</td><td>65 turns</td><td>×1</td></tr>
+    <tr><td>Hard</td><td>40 turns</td><td>×1.3</td></tr>
+  </table></div>
+  <p>Choose the difficulty on the start screen by tapping one of the three cards for a new expedition. The game remembers your last choice; the current expedition keeps its own difficulty to the end.</p>
+</section>
+
+<section id="saving">
+  <h2>Saving</h2>
+  <ul>
+    <li>The game saves itself when you leave the app and picks up exactly where you left off the next time you start it.</li>
+    <li>You can also save and load by hand in <span class="btn">Options</span>. There is one save slot.</li>
+    <li>A dead hero is not saved.</li>
+  </ul>
+</section>
+
+<section id="achievements">
+  <h2>Achievements</h2>
+  <p>There are 50 achievements in six groups: descent, combat, survival, items and magic, trade, and expeditions. Some come right away (first blood, first purchase), some take many expeditions (500 monsters slain), and a few need an unusual playstyle (reaching level 3 without killing anyone). A banner appears at the top of the screen when you unlock one.</p>
+  <p>Progress counts across all your expeditions and is kept when you die. The full list, with counters ("37/50"), is on the start screen under <span class="btn">Achievements</span>.</p>
+</section>
+
+<section id="tips">
+  <h2>Tips for beginners</h2>
+  <ul>
+    <li>Equip the dagger before you go down. Spend the rest of your gold on a potion of healing, or on leather armor once you can afford it.</li>
+    <li>Keep an eye on your food. Eat meat from animals when your stomach starts growling, and always keep one ration in reserve.</li>
+    <li>Fight in corridors and doorways: there, only one or two enemies can reach you at once.</li>
+    <li>When things go badly, retreat up the stairs. Monsters don't follow you between levels.</li>
+    <li>Before putting on something you found, read a scroll of identify or keep a scroll of remove curse handy.</li>
+    <li>When you hear the roar, get ready for the Troll King by the stairs down: full health, your best armor and healing potions.</li>
+  </ul>
+</section>
+
+<footer>
+  Dungeon Hack · game manual · as of October 2026. The numbers match the current version of the game and may change in future updates.
+</footer>
+
+</div>
+</body>
+</html>
