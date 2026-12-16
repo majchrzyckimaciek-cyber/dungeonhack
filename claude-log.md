@@ -10,3 +10,8 @@ w repozytorium gry `rogalik` (ADR-0007 tam); to repozytorium dostaje kopię.
   Strony dostają brakujące sekcje (postać, postęp, pułapki, obszary) i nową sekcję o skrzyniach i mimiku.
   `index.html` i `privacy.html` bez zmian.
 - Pliki: `instrukcja.html`, `manual.html`, `claude-log.md`.
+
+## 17-12-2026 ; 01:00 – Instrukcja: wędrowny handlarz
+
+- Zadanie: synchronizacja strony z `rogalik/docs` po dodaniu wędrownego handlarza (rogalik PR 4, ADR-0010 w rogalik).
+- Wykonane: skopiowane `instrukcja.html` i `manual.html` z `rogalik/docs` (sekcja „Wędrowny handlarz” / „Wandering merchant”, `@` w legendzie).
