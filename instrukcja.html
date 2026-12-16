@@ -107,17 +107,22 @@
   <nav aria-label="Spis treści">
     <a href="#cel">Cel</a>
     <a href="#start">Początek</a>
+    <a href="#postac">Postać</a>
     <a href="#sterowanie">Sterowanie</a>
     <a href="#ekran">Ekran</a>
     <a href="#mapa">Mapa</a>
     <a href="#walka">Walka</a>
     <a href="#zdrowie">Zdrowie</a>
+    <a href="#rozwoj">Rozwój</a>
     <a href="#glod">Głód</a>
     <a href="#trucizna">Trucizna</a>
     <a href="#ekwipunek">Broń i pancerz</a>
     <a href="#magia">Magia</a>
     <a href="#klatwy">Klątwy</a>
     <a href="#sklepy">Sklepy</a>
+    <a href="#pulapki">Pułapki</a>
+    <a href="#skrzynie">Skrzynie</a>
+    <a href="#obszary">Obszary</a>
     <a href="#potwory">Potwory</a>
     <a href="#lupy">Łupy</a>
     <a href="#trudnosc">Trudność</a>
@@ -129,17 +134,37 @@
 
 <section id="cel">
   <h2>Cel gry</h2>
-  <p>Dungeon Hack to roguelike w klasycznym stylu: świat jest narysowany znakami, a ty jesteś <span class="g c-white">@</span>. Twoim zadaniem jest zejść jak najgłębiej do lochu i przeżyć. Gra toczy się w turach: nic się nie dzieje, dopóki ty się nie ruszysz, więc zawsze masz czas do namysłu.</p>
+  <p>Dungeon Hack to roguelike w klasycznym stylu: świat jest narysowany znakami, a ty jesteś <span class="g c-white">@</span>. Twoim zadaniem jest zejść jak najgłębiej do lochu i przeżyć. Loch ma 500 poziomów, a na samym dnie czeka Władca Otchłani. Gra toczy się w turach: nic się nie dzieje, dopóki ty się nie ruszysz, więc zawsze masz czas do namysłu.</p>
   <p>Śmierć jest ostateczna. Giniesz, gdy potwór odbierze ci ostatni punkt życia albo gdy umrzesz z głodu. Wtedy zaczynasz nową wyprawę od nowa, z nowym lochem.</p>
 </section>
 
 <section id="start">
   <h2>Początek wyprawy</h2>
-  <p>Po uruchomieniu gry widzisz <strong>ekran startowy</strong>. Możesz tam kontynuować trwającą wyprawę, zacząć nową – stukając kartę poziomu trudności – albo przejrzeć <a href="#osiagniecia">osiągnięcia</a> i skróconą instrukcję. Nowa wyprawa zastępuje bieżącą, więc gra najpierw o to zapyta.</p>
+  <p>Po uruchomieniu gry widzisz <strong>ekran startowy</strong>. Możesz tam kontynuować trwającą wyprawę, zacząć nową – stukając kartę poziomu trudności, a potem tworząc <a href="#postac">postać</a> – albo przejrzeć <a href="#osiagniecia">osiągnięcia</a> i skróconą instrukcję. Nowa wyprawa zastępuje bieżącą, więc gra najpierw o to zapyta.</p>
   <p>Zaczynasz w <strong>mieście</strong> (poziom 0) z 20 punktami życia, 40 sztukami złota, czterema racjami żywności i sztyletem w plecaku.</p>
   <div class="tip"><strong>Sztylet nie jest założony.</strong> Otwórz <span class="btn">Plecak</span> i wybierz <span class="btn">Załóż</span>, zanim zejdziesz na dół – inaczej walczysz pięściami.</div>
   <p>Miasto jest bezpieczne i w całości oświetlone. Są w nim trzy sklepy, oznaczone cyframi <span class="g c-brown">1</span> <span class="g c-blue">2</span> <span class="g c-magenta">3</span>, oraz schody w dół <span class="g c-white">&gt;</span>. W mieście głodniejesz dwa razy wolniej niż w lochu.</p>
   <p>Każdy poziom lochu powstaje przy pierwszym zejściu i potem już się nie zmienia: zabite potwory nie wracają, a upuszczone rzeczy czekają tam, gdzie je zostawiłeś. Schody w górę <span class="g c-white">&lt;</span> prowadzą zawsze na schody, którymi zszedłeś, więc możesz wracać do miasta na zakupy.</p>
+</section>
+
+<section id="postac">
+  <h2>Postać</h2>
+  <p>Każdą nową wyprawę zaczynasz od wyboru profesji i rasy. Różnice są niewielkie, ale zmieniają styl gry. Ekran tworzenia postaci pokazuje statystyki na start.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Profesja</th><th>Premie</th><th>Na start</th></tr>
+    <tr><td><span class="g c-cyan">)</span> Wojownik</td><td>+2 obrony, +4 PŻ</td><td>tarcza, 8 toporków do rzucania</td></tr>
+    <tr><td><span class="g c-magenta">/</span> Mag</td><td>różdżki zadają 50% więcej obrażeń; −2 PŻ</td><td>różdżka pocisku (4 ładunki), mikstura leczenia, szata maga</td></tr>
+    <tr><td><span class="g c-yellow">)</span> Łotrzyk</td><td>łuk i broń do rzucania: +2 obrażeń i +10% celności; +10 do wykrywania pułapek i ukrytych drzwi</td><td>łuk, 8 shurikenów</td></tr>
+  </table></div>
+  <div class="table-wrap"><table>
+    <tr><th>Rasa</th><th>Premie</th></tr>
+    <tr><td><span class="g c-green">@</span> Elf</td><td>+5% celności, −2 PŻ</td></tr>
+    <tr><td><span class="g c-white">@</span> Człowiek</td><td>+10% doświadczenia za zabite potwory</td></tr>
+    <tr><td><span class="g c-brown">@</span> Krasnolud</td><td>+4 PŻ, +5 do wykrywania pułapek i ukrytych drzwi</td></tr>
+  </table></div>
+  <p>Wszyscy dostają też wspólne wyposażenie: cztery racje żywności i sztylet.</p>
+  <h3>Charakter</h3>
+  <p>Na koniec wybierasz <strong>charakter</strong>, jak w D&amp;D 5e: jedną z dziewięciu kombinacji osi prawo–chaos (praworządny, neutralny, chaotyczny) i dobro–zło (dobry, neutralny, zły). Tak jak w 5e charakter opisuje postać i nie zmienia jej statystyk.</p>
 </section>
 
 <section id="sterowanie">
@@ -210,6 +235,15 @@
     <li><span class="g c-white">[</span> kolczuga</li>
     <li><span class="g c-cyan">[</span> zbroja płytowa</li>
     <li><span class="g c-brown">[</span> tarcza</li>
+    <li><span class="g c-blue">[</span> hełm</li>
+    <li><span class="g c-yellow">[</span> diadem</li>
+    <li><span class="g c-red">[</span> rękawice</li>
+    <li><span class="g c-dgray">[</span> buty</li>
+    <li><span class="g c-green">[</span> płaszcz</li>
+    <li><span class="g c-magenta">[</span> szata maga</li>
+    <li><span class="g c-cyan">"</span> amulet</li>
+    <li><span class="g c-red">)</span> toporek do rzucania</li>
+    <li><span class="g c-white">)</span> shuriken</li>
     <li><span class="g c-blue">!</span> mikstura</li>
     <li><span class="g c-white">?</span> zwój</li>
     <li><span class="g c-yellow">=</span> pierścień</li>
@@ -217,6 +251,11 @@
     <li><span class="g c-red">%</span> mięso</li>
     <li><span class="g c-brown">%</span> racja żywności</li>
     <li><span class="g c-yellow">$</span> złoto</li>
+    <li><span class="g c-white">!</span> woda święcona</li>
+    <li><span class="g c-yellow">*</span> Święty Granat</li>
+    <li><span class="g c-brown">(</span> dodatkowy plecak</li>
+    <li><span class="g c-brown">~</span> skrzynia</li>
+    <li><span class="g c-cyan">^</span> pułapka (gdy wykryta)</li>
   </ul>
   <p>Przedmioty podnosisz, wchodząc na nie. Plecak mieści 25 rzeczy, licząc też te założone; gdy jest pełny, przedmiot zostaje na ziemi, a w sklepie nic nie kupisz. Złoto miejsca nie zajmuje i trafia od razu do sakiewki. Litery to potwory – ich pełna lista jest w części <a href="#potwory">Potwory</a>.</p>
 </section>
@@ -225,9 +264,9 @@
   <h2>Walka</h2>
   <p>Walka wręcz to rzut na trafienie, a potem rzut na obrażenia.</p>
   <ul>
-    <li><strong>Twoja celność</strong>: 80%, mniej o karę za ciężką zbroję (kolczuga −5, zbroja płytowa −10 punktów procentowych).</li>
-    <li><strong>Twoje obrażenia</strong>: zakres założonej broni plus jej premia. Bez broni (albo z łukiem w walce wręcz) bijesz pięściami za 1–3.</li>
-    <li><strong>Celność potwora</strong>: 70%, mniej 5 punktów procentowych za każdy punkt twojej obrony. Obrona to suma zbroi i tarczy (z ich premiami) oraz pierścienia ochrony.</li>
+    <li><strong>Twoja celność</strong>: 80%, mniej o karę za ciężką zbroję (kolczuga −5, zbroja płytowa −10 punktów procentowych), plus 1 punkt co 2 poziomy postaci; najwyżej 95%.</li>
+    <li><strong>Twoje obrażenia</strong>: zakres założonej broni plus jej premia i +1 co 2 poziomy postaci. Bez broni (albo z łukiem w walce wręcz) bijesz pięściami za 1–3.</li>
+    <li><strong>Celność potwora</strong>: 70% plus 1 punkt co 10 poziomów lochu, mniej 5 punktów procentowych za każdy punkt twojej obrony; zawsze między 5% a 95%. Obrona to suma zbroi i tarczy (z ich premiami), pierścienia ochrony i +1 co 5 poziomów postaci.</li>
     <li><strong>Obrażenia potwora</strong> zależą od jego rodzaju i poziomu trudności.</li>
   </ul>
   <p>Głodowanie i zatrucie osłabiają cię: mnożą twoje obrażenia, obronę i celność (patrz <a href="#glod">Głód</a> i <a href="#trucizna">Trucizna</a>).</p>
@@ -245,7 +284,18 @@
 
 <section id="zdrowie">
   <h2>Zdrowie</h2>
-  <p>Masz 20 punktów życia. Co 8 tur odzyskujesz jeden punkt (co 3 tury z pierścieniem regeneracji), ale nie wtedy, gdy głodujesz. Szybciej wyleczą cię mikstury: leczenia (+8 PŻ) i pełnego leczenia (do pełna).</p>
+  <p>Na początku masz 20 punktów życia, a każdy poziom postaci dodaje 6. Co 8 tur (co 3 z pierścieniem regeneracji) odzyskujesz 1/20 maksymalnego życia, co najmniej 1 punkt – ale nie wtedy, gdy głodujesz. Szybciej wyleczą cię mikstury: leczenia (40% życia, co najmniej 8 PŻ), pełnego leczenia i woda święcona (do pełna).</p>
+</section>
+
+<section id="rozwoj">
+  <h2>Rozwój postaci</h2>
+  <p>Za każdego zabitego potwora dostajesz tyle <strong>doświadczenia (PD)</strong>, ile miał punktów życia. Doświadczenie podnosi <strong>poziom postaci</strong>, najwyżej do 50. Pasek „Lv” pokazuje, ile brakuje do następnego.</p>
+  <ul>
+    <li>Każdy poziom: +6 do maksymalnego życia (i tyle samo leczy w chwili awansu).</li>
+    <li>Co 2 poziomy: +1 do obrażeń i +1 punkt procentowy celności.</li>
+    <li>Co 5 poziomów: +1 do obrony.</li>
+  </ul>
+  <p>Kolejne poziomy wymagają coraz więcej doświadczenia: poziom 2 to kilka szczurów, poziom 10 około 3000 PD, a poziom 50 osiągniesz dopiero głęboko w lochu.</p>
 </section>
 
 <section id="glod">
@@ -254,9 +304,24 @@
   <ul>
     <li>Gdy zostanie 10 tur, zaburczy ci w brzuchu.</li>
     <li>Przy zerze zaczyna się <strong>głodowanie</strong>: twoje obrażenia, obrona i celność spadają o połowę, życie przestaje wracać, a ty masz <strong>5 tur</strong>, żeby coś zjeść. Potem umierasz z głodu.</li>
-    <li>Każde jedzenie – mięso, racja albo mikstura sytości – napełnia żołądek do pełna i kończy głodowanie.</li>
+    <li>Jedzenie syci różnie (patrz tabela). Zapas nie przekroczy pełnego żołądka, a każdy posiłek kończy głodowanie. Mikstura sytości i woda święcona napełniają żołądek do pełna.</li>
   </ul>
-  <p>Na każdym poziomie lochu leży co najmniej jedna porcja jedzenia. Zwierzęta często zostawiają mięso, a racje są zawsze w sprzedaży u alchemika.</p>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Pokarm</th><th class="num">Sytość</th><th class="num">Zatrucie</th><th>Skąd</th></tr>
+    <tr><td><span class="g c-brown">%</span></td><td>racja żywności</td><td class="num">100%</td><td class="num">–</td><td>alchemik (10 zł), łupy, loch</td></tr>
+    <tr><td><span class="g c-red">%</span></td><td>surowe mięso</td><td class="num">50%</td><td class="num">8%</td><td>zwierzęta</td></tr>
+    <tr><td><span class="g c-yellow">%</span></td><td>chleb</td><td class="num">40%</td><td class="num">–</td><td>alchemik (6 zł), humanoidy</td></tr>
+    <tr><td><span class="g c-cyan">%</span></td><td>surowa ryba</td><td class="num">35%</td><td class="num">10%</td><td>zwierzęta</td></tr>
+    <tr><td><span class="g c-white">%</span></td><td>ser</td><td class="num">30%</td><td class="num">–</td><td>alchemik (5 zł), humanoidy</td></tr>
+    <tr><td><span class="g c-dgray">%</span></td><td>zepsute mięso</td><td class="num">25%</td><td class="num">60%</td><td>zwierzęta</td></tr>
+    <tr><td><span class="g c-magenta">%</span></td><td>grzyb z lochu</td><td class="num">20%</td><td class="num">35%</td><td>zwierzęta, humanoidy, loch</td></tr>
+    <tr><td><span class="g c-green">%</span></td><td>jabłko</td><td class="num">15%</td><td class="num">–</td><td>alchemik (2 zł), humanoidy</td></tr>
+    <tr><td><span class="g c-blue">%</span></td><td>tort czekoladowy</td><td class="num">1 punkt</td><td class="num">–</td><td>rzadko: humanoidy, loch</td></tr>
+  </table></div>
+  <p class="dim">Procent dotyczy pełnego żołądka na danym poziomie trudności (np. na Normalnym 50% to 32 tury). Zatrucie po jedzeniu działa jak ukąszenie jadowitego potwora; pierścień antidotum przed nim chroni. The cake is a lie.</p>
+  <ul>
+  </ul>
+  <p>Na każdym poziomie lochu leży co najmniej jedna porcja jedzenia. Zwierzęta często zostawiają coś do jedzenia, a alchemik zawsze ma racje.</p>
 </section>
 
 <section id="trucizna">
@@ -271,7 +336,7 @@
 
 <section id="ekwipunek">
   <h2>Broń i pancerz</h2>
-  <p>Możesz mieć założone naraz: jedną broń, jedną zbroję, tarczę i pierścień. Założenie rzeczy na zajęte miejsce zdejmuje poprzednią. Łuk jest dwuręczny: założenie łuku zdejmuje tarczę, a założenie tarczy zdejmuje łuk.</p>
+  <p>Możesz mieć założone naraz: broń, zbroję (albo szatę maga), tarczę, hełm (albo diadem), rękawice, buty, płaszcz, dwa pierścienie i amulet. Założenie rzeczy na zajęte miejsce zdejmuje poprzednią. Łuk jest dwuręczny: założenie łuku zdejmuje tarczę, a założenie tarczy zdejmuje łuk.</p>
   <div class="table-wrap"><table>
     <tr><th></th><th>Broń</th><th>Obrażenia</th><th>Uwagi</th><th class="num">Cena</th></tr>
     <tr><td><span class="g c-gray">)</span></td><td>sztylet</td><td>2–4</td><td></td><td class="num">20</td></tr>
@@ -286,7 +351,28 @@
     <tr><td><span class="g c-cyan">[</span></td><td>zbroja płytowa</td><td>6</td><td>celność −10; w lochu od poziomu 4</td><td class="num">180</td></tr>
     <tr><td><span class="g c-brown">[</span></td><td>tarcza</td><td>1</td><td>nie razem z łukiem</td><td class="num">30</td></tr>
   </table></div>
-  <p>Broń i pancerz znalezione w lochu mogą mieć <strong>premię</strong>: +1 albo +2 (do obu końców zakresu obrażeń albo do obrony). Każdy punkt premii podnosi cenę o 15 zł. Rzeczy przeklęte mają premię ujemną – patrz <a href="#klatwy">Klątwy</a>.</p>
+  <h3>Pozostały ekwipunek</h3>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Przedmiot</th><th>Miejsce</th><th>Działanie</th><th class="num">Cena</th></tr>
+    <tr><td><span class="g c-blue">[</span></td><td>hełm</td><td>głowa</td><td>+1 obrony</td><td class="num">25</td></tr>
+    <tr><td><span class="g c-yellow">[</span></td><td>diadem</td><td>głowa (zamiast hełmu)</td><td>różdżki +25% obrażeń</td><td class="num">70</td></tr>
+    <tr><td><span class="g c-red">[</span></td><td>rękawice</td><td>dłonie</td><td>+1 obrony, +5% celności</td><td class="num">25</td></tr>
+    <tr><td><span class="g c-dgray">[</span></td><td>buty</td><td>stopy</td><td>+1 obrony</td><td class="num">25</td></tr>
+    <tr><td><span class="g c-green">[</span></td><td>płaszcz</td><td>płaszcz</td><td>+1 obrony</td><td class="num">30</td></tr>
+    <tr><td><span class="g c-magenta">[</span></td><td>szata maga</td><td>ciało (zamiast zbroi)</td><td>+1 obrony, różdżki +25% obrażeń, bez kary do celności</td><td class="num">60</td></tr>
+    <tr><td><span class="g c-cyan">"</span></td><td>amulet</td><td>szyja</td><td>patrz <a href="#magia">Magia</a></td><td class="num">80–100</td></tr>
+  </table></div>
+  <p>Pierścienie możesz nosić dwa naraz (na obu dłoniach); trzeci zastępuje pierwszy. Diadem z szatą maga wzmacniają różdżki o 25% każde, a u maga dodatkowo działa jego premia.</p>
+
+  <h3>Broń do rzucania</h3>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Broń</th><th>Obrażenia</th><th>Zasięg</th><th class="num">Cena za sztukę</th></tr>
+    <tr><td><span class="g c-red">)</span></td><td>toporek do rzucania</td><td>3–6</td><td>3 pola</td><td class="num">4</td></tr>
+    <tr><td><span class="g c-white">)</span></td><td>shuriken</td><td>2–4</td><td>3 pola</td><td class="num">3</td></tr>
+  </table></div>
+  <p>Broń do rzucania leży w stosie (jedno miejsce w plecaku na wszystkie sztuki). Wybierz <span class="btn">Rzuć</span> w plecaku, a potem kierunek na krzyżaku. Trafienie liczy się jak strzał z łuku – łotrzyk ma tu tę samą premię – a obrażenia rosną z poziomem postaci. Rzucona sztuka spada przy celu albo przed przeszkodą i można ją podnieść z powrotem. Zbrojmistrz sprzedaje paczki po 10 sztuk.</p>
+
+  <p>Broń i pancerz znalezione w lochu mogą mieć <strong>premię</strong>: +1 albo +2 (do obu końców zakresu obrażeń albo do obrony), a głębiej jeszcze +1 za każde 50 poziomów. Rzeczy święte mają dodatkowe +2. Każdy punkt premii podnosi cenę o 15 zł. Rzeczy przeklęte mają premię ujemną – patrz <a href="#klatwy">Klątwy</a>.</p>
 </section>
 
 <section id="magia">
@@ -323,6 +409,28 @@
     <tr><td>sytości</td><td>głodniejesz dwa razy wolniej</td><td class="num">100</td></tr>
   </table></div>
 
+  <h3>Kategorie przedmiotów</h3>
+  <p>W plecaku przedmioty są pogrupowane: <strong>zwykłe</strong>, <strong>magiczne</strong> (nierozpoznane, z działaniem albo z premią), <strong>święte</strong>, <strong>przeklęte</strong> (gdy klątwa jest już znana) i <strong>specjalne</strong>.</p>
+
+  <h3>Rzeczy święte i specjalne</h3>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Przedmiot</th><th>Działanie</th><th class="num">Od poz.</th></tr>
+    <tr><td><span class="g c-white">!</span></td><td>woda święcona</td><td>leczy do pełna, syci i usuwa truciznę</td><td class="num">5</td></tr>
+    <tr><td><span class="g c-yellow">*</span></td><td>Święty Granat</td><td>rzucony (<span class="btn">Rzuć</span> w menu Magia, potem kierunek) leci do 5 pól i wybucha: każdy potwór w promieniu 2 pól dostaje 100 obrażeń (więcej głębiej); ciebie wybuch oszczędza</td><td class="num">10</td></tr>
+    <tr><td><span class="g">)</span> <span class="g">[</span></td><td>święta broń i pancerz</td><td>zawsze rozpoznane, nigdy przeklęte, premia wyższa o 2</td><td class="num">5</td></tr>
+    <tr><td><span class="g c-brown">(</span></td><td>dodatkowy plecak</td><td>po użyciu plecak mieści 20 rzeczy więcej</td><td class="num">3</td></tr>
+  </table></div>
+  <p>Wszystkie są rzadkie, a Święty Granat bardzo rzadki. Każdy pokonany boss zostawia wodę święconą albo – co czwarty – Święty Granat.</p>
+
+  <h3>Amulety <span class="g c-cyan">"</span></h3>
+  <div class="table-wrap"><table>
+    <tr><th>Amulet</th><th>Działanie</th><th class="num">Cena</th></tr>
+    <tr><td>witalności</td><td>+10 do maksymalnego życia</td><td class="num">100</td></tr>
+    <tr><td>osłony</td><td>+2 do obrony</td><td class="num">90</td></tr>
+    <tr><td>czujności</td><td>+10 do wykrywania pułapek i ukrytych drzwi</td><td class="num">80</td></tr>
+  </table></div>
+  <p class="dim">Amulety, jak pierścienie, bywają przeklęte: przeklęty nie działa i odbiera obronę.</p>
+
   <h3>Różdżki <span class="g c-magenta">/</span></h3>
   <p><strong>Różdżka pocisku</strong> wystrzeliwuje magiczny pocisk na 5 pól (4–8 obrażeń, zawsze trafia pierwszego potwora na linii). Wybierz <span class="btn">Strzel</span> w menu Magia, a potem kierunek na krzyżaku. Różdżka ma ograniczoną liczbę ładunków; w sklepie kosztuje 30 zł plus 20 zł za każdy ładunek.</p>
 </section>
@@ -349,15 +457,63 @@
   <div class="table-wrap"><table>
     <tr><th></th><th>Sklep</th><th>Sprzedaje i skupuje</th></tr>
     <tr><td><span class="g c-brown">1</span></td><td>Zbrojmistrz</td><td>broń, zbroje i tarcze</td></tr>
-    <tr><td><span class="g c-blue">2</span></td><td>Alchemik</td><td>mikstury, zwoje i racje żywności; skupuje też mięso (po 2 zł)</td></tr>
+    <tr><td><span class="g c-blue">2</span></td><td>Alchemik</td><td>mikstury, zwoje i jedzenie (racje, chleb, ser, jabłka); skupuje też surowe mięso i ryby</td></tr>
     <tr><td><span class="g c-magenta">3</span></td><td>Sklep magiczny</td><td>pierścienie i różdżki</td></tr>
   </table></div>
   <ul>
     <li>Każdy sklep skupuje tylko swoje rodzaje towarów i płaci <strong>połowę ceny</strong>.</li>
     <li>Sprzedane rzeczy trafiają na półkę i można je potem odkupić. Towar zostaje w sklepie między wizytami.</li>
     <li>W sprzedaży jest zawsze co najmniej mikstura leczenia, zwój identyfikacji i zwój zdjęcia klątwy – resztę towaru sklep losuje na początku gry.</li>
-    <li>Racja żywności kosztuje 10 zł, mięso jest warte 4 zł.</li>
+    <li>Racja żywności kosztuje 10 zł; ceny reszty jedzenia są w tabeli w części <a href="#glod">Głód</a>.</li>
   </ul>
+</section>
+
+<section id="pulapki">
+  <h2>Pułapki i ukryte drzwi</h2>
+  <p>Od poziomu 2 loch skrywa pułapki i ukryte drzwi. Niewykryta pułapka wygląda jak podłoga, a ukryte drzwi jak ściana.</p>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Pułapka</th><th>Działanie</th><th class="num">Od poz.</th></tr>
+    <tr><td><span class="g c-cyan">^</span></td><td>zatruta strzałka</td><td>2–4 obrażeń; szansa na zatrucie 25% za każdy poziom trudności</td><td class="num">2</td></tr>
+    <tr><td><span class="g c-brown">^</span></td><td>ukryty dół</td><td>3–6 obrażeń</td><td class="num">2</td></tr>
+    <tr><td><span class="g c-yellow">^</span></td><td>alarm</td><td>wszystkie potwory na poziomie ruszają w twoją stronę</td><td class="num">3</td></tr>
+    <tr><td><span class="g c-magenta">^</span></td><td>krąg teleportacji</td><td>przenosi cię w losowe miejsce poziomu</td><td class="num">5</td></tr>
+  </table></div>
+  <ul>
+    <li><strong>Poziomy trudności.</strong> Pułapki i ukryte drzwi mają 3 poziomy: prosty, sprytny i mistrzowski. Im wyższy, tym trudniej je zauważyć, a pułapka zadaje więcej obrażeń (×1; ×1,5; ×2). Głębiej trudniejsze są częstsze. Obrażenia rosną też z głębokością, tak jak siła potworów.</li>
+    <li><strong>Wykrywanie.</strong> Co turę masz szansę zauważyć każdą pułapkę i ukryte drzwi na polach obok siebie: 10% podstawy, plus premie łotrzyka (+10) i krasnoluda (+5), plus 1 za każde 5 poziomów postaci. Poziom trudności 2 obniża tę szansę do 2/3, a poziom 3 do 1/3.</li>
+    <li><strong>Szukanie.</strong> Czekanie (środek krzyżaka) przeszukuje okolicę dwa razy dokładniej.</li>
+    <li>Wykrytą pułapkę (<span class="g">^</span>) omijasz – na nią wchodzisz bez szkody. Znalezione ukryte drzwi stają się zwykłymi drzwiami.</li>
+    <li>Ukryte drzwi nigdy nie zamykają drogi do schodów w dół, ale mogą chować boczne pokoje z łupem.</li>
+  </ul>
+</section>
+
+<section id="skrzynie">
+  <h2>Skrzynie</h2>
+  <p>Na każdym poziomie lochu jest 35% szans na skrzynię <span class="g c-brown">~</span>. Stoi w którymś pokoju, nigdy w tym, do którego schodzisz. Skrzynię otwierasz, wchodząc na nią; w środku leży od 1 do 3 rzeczy takich jak te, które leżą na tym poziomie, i podnosisz je jak zwykłe przedmioty.</p>
+  <ul>
+    <li><strong>Skrzynia z pułapką (10%).</strong> Przy otwarciu odpala pułapkę z tej głębokości (na poziomie 1 zatrutą strzałkę albo dół). Pułapka może zabić, ale jeśli przeżyjesz, zawartość jest twoja. Z zewnątrz nie da się jej odróżnić od zwykłej.</li>
+    <li><strong>Mimik (1%).</strong> Wygląda dokładnie jak skrzynia. Gdy spróbujesz na nią wejść, otwiera paszczę i zamienia się w potwora <span class="g c-brown">m</span>, a ty zostajesz w miejscu. Jego siła rośnie z głębokością jak u innych potworów. Zabity mimik zostawia łup jak ze skrzyni. Mimik nie pojawia się w lochu inaczej i nie liczy się do osiągnięcia za potwora każdego rodzaju.</li>
+  </ul>
+</section>
+
+<section id="obszary">
+  <h2>Obszary lochu</h2>
+  <p>Loch ma 500 poziomów podzielonych na 10 obszarów po 50. Każdy obszar ma własne potwory i własnego bossa, który co trzeci poziom (i na samym dnie) pilnuje schodów w dół. Po wejściu do nowego obszaru gra wyświetla jego nazwę.</p>
+  <p>Co 10 poziomów potwory stają się silniejsze: ich życie i obrażenia rosną o 20% wartości bazowych na każde 10 poziomów (na poziomach 491–500 są prawie 11 razy silniejsze niż na 1–10), a celność o 1 punkt procentowy.</p>
+  <div class="table-wrap"><table>
+    <tr><th class="num">#</th><th>Obszar</th><th>Poziomy</th><th>Mieszkańcy</th><th>Boss</th></tr>
+    <tr><td class="num">1</td><td>Lochy</td><td>1–50</td><td>szczury, gobliny, orki, ogry</td><td><span class="g c-red">T</span> Król Trolli</td></tr>
+    <tr><td class="num">2</td><td>Zalane groty</td><td>51–100</td><td>kraby, pijawki, węgorze, żaboludy</td><td><span class="g c-green">H</span> Hydra</td></tr>
+    <tr><td class="num">3</td><td>Krypty</td><td>101–150</td><td>szkielety, zombie, ghule, mumie</td><td><span class="g c-magenta">L</span> Lisz</td></tr>
+    <tr><td class="num">4</td><td>Grzybowe głębiny</td><td>151–200</td><td>chrząszcze, grzybce, skolopendry</td><td><span class="g c-red">F</span> Matka Zarodników</td></tr>
+    <tr><td class="num">5</td><td>Kuźnie</td><td>201–250</td><td>krasnoludy, salamandry, golemy</td><td><span class="g c-red">H</span> Ognisty Olbrzym</td></tr>
+    <tr><td class="num">6</td><td>Lodowe korytarze</td><td>251–300</td><td>lodowe wilki, trolle, yeti</td><td><span class="g c-cyan">Q</span> Lodowa Królowa</td></tr>
+    <tr><td class="num">7</td><td>Pajęcze miasto</td><td>301–350</td><td>pająki, mroczne elfy, cienie</td><td><span class="g c-magenta">S</span> Królowa Pająków</td></tr>
+    <tr><td class="num">8</td><td>Piekielne ruiny</td><td>351–400</td><td>chochliki, piekielne ogary, biesy</td><td><span class="g c-magenta">&amp;</span> Arcydemon</td></tr>
+    <tr><td class="num">9</td><td>Smocze leże</td><td>401–450</td><td>smokowce, bazyliszki, wywerny</td><td><span class="g c-red">D</span> Czerwony Smok</td></tr>
+    <tr><td class="num">10</td><td>Otchłań</td><td>451–500</td><td>pomioty pustki, koszmary, widma</td><td><span class="g c-magenta">A</span> Władca Otchłani</td></tr>
+  </table></div>
+  <p>Na poziomie 500 nie ma schodów w dół – to dno lochu.</p>
 </section>
 
 <section id="potwory">
@@ -379,14 +535,16 @@
     <tr><td><span class="g c-cyan">p</span></td><td>bandyta</td><td class="num">12</td><td>2–5</td><td class="num">3</td><td class="num">5</td><td>humanoid</td></tr>
     <tr><td><span class="g c-red">T</span></td><td>Król Trolli</td><td class="num">40</td><td>4–10</td><td class="num">3</td><td class="num">5</td><td>boss: co trzeci poziom pilnuje schodów w dół</td></tr>
   </table></div>
-  <p class="dim">Punkty życia i obrażenia podane dla poziomu Normalnego; poziom trudności je skaluje (patrz <a href="#trudnosc">Trudność</a>).</p>
+  <p class="dim">Tabela pokazuje mieszkańców pierwszego obszaru (poziomy 1–50). Punkty życia i obrażenia są bazowe: głębokość mnoży je jak w części <a href="#obszary">Obszary lochu</a>, a poziom trudności dodatkowo skaluje (patrz <a href="#trudnosc">Trudność</a>).</p>
 </section>
 
 <section id="lupy">
   <h2>Łupy</h2>
   <ul>
-    <li><strong>Zwierzęta</strong> zostawiają mięso w 7 przypadkach na 10.</li>
-    <li><strong>Humanoidy</strong> zostawiają czasem przedmiot: zwykłą rzecz (broń, pancerz, rację albo złoto – mniej więcej co czwarty), miksturę leczenia (rzadko) albo magiczny zwój, pierścień czy różdżkę (bardzo rzadko). Im głębiej, tym więcej złota.</li>
+    <li><strong>Zwierzęta</strong> zostawiają jedzenie w 8 przypadkach na 10: najczęściej surowe mięso, czasem rybę, zepsute mięso albo grzyby.</li>
+    <li><strong>Humanoidy</strong> bez innego łupu w 4 przypadkach na 10 zostawiają prowiant: chleb, jabłko, ser, rację, grzyby, a rzadko tort czekoladowy.</li>
+    <li>Poza tym <strong>humanoidy</strong> zostawiają czasem przedmiot: zwykłą rzecz (broń, pancerz, rację albo złoto – mniej więcej co czwarty), miksturę leczenia (rzadko) albo magiczny zwój, pierścień czy różdżkę (bardzo rzadko). Im głębiej, tym więcej złota.</li>
+    <li><strong>Bossowie</strong> zawsze zostawiają coś świętego: wodę święconą albo Święty Granat.</li>
     <li>Na każdym poziomie lochu leży też kilka przedmiotów; lepsze pancerze pojawiają się dopiero głębiej.</li>
   </ul>
   <p>Łupy są nierozpoznane, tak jak wszystko, co znajdziesz w lochu.</p>
