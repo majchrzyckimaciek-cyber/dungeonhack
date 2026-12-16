@@ -107,17 +107,23 @@
   <nav aria-label="Contents">
     <a href="#goal">Goal</a>
     <a href="#start">Getting started</a>
+    <a href="#character">Character</a>
     <a href="#controls">Controls</a>
     <a href="#screen">Screen</a>
     <a href="#map">Map</a>
     <a href="#combat">Combat</a>
     <a href="#health">Health</a>
+    <a href="#progress">Progress</a>
     <a href="#hunger">Hunger</a>
     <a href="#poison">Poison</a>
     <a href="#equipment">Weapons &amp; armor</a>
     <a href="#magic">Magic</a>
     <a href="#curses">Curses</a>
     <a href="#shops">Shops</a>
+    <a href="#traps">Traps</a>
+    <a href="#chests">Chests</a>
+    <a href="#merchant">Merchant</a>
+    <a href="#regions">Regions</a>
     <a href="#monsters">Monsters</a>
     <a href="#loot">Loot</a>
     <a href="#difficulty">Difficulty</a>
@@ -129,17 +135,37 @@
 
 <section id="goal">
   <h2>Goal</h2>
-  <p>Dungeon Hack is a classic-style roguelike: the world is drawn with characters and you are the <span class="g c-white">@</span>. Your task is to descend as deep into the dungeon as you can and survive. The game is turn-based: nothing happens until you move, so you always have time to think.</p>
+  <p>Dungeon Hack is a classic-style roguelike: the world is drawn with characters and you are the <span class="g c-white">@</span>. Your task is to descend as deep into the dungeon as you can and survive. The dungeon has 500 levels, and the Abyss Lord waits at the very bottom. The game is turn-based: nothing happens until you move, so you always have time to think.</p>
   <p>Death is permanent. You die when a monster takes your last hit point or when you starve. Then you start a new expedition from scratch, in a new dungeon.</p>
 </section>
 
 <section id="start">
   <h2>Getting started</h2>
-  <p>When you launch the game you see the <strong>start screen</strong>. From there you can continue your current expedition, start a new one – by tapping a difficulty card – or browse your <a href="#achievements">achievements</a> and the short help. A new expedition replaces the current one, so the game asks first.</p>
+  <p>When you launch the game you see the <strong>start screen</strong>. From there you can continue your current expedition, start a new one – by tapping a difficulty card and then creating your <a href="#character">character</a> – or browse your <a href="#achievements">achievements</a> and the short help. A new expedition replaces the current one, so the game asks first.</p>
   <p>You start in <strong>town</strong> (level 0) with 20 hit points, 40 gold, four food rations and a dagger in your backpack.</p>
   <div class="tip"><strong>The dagger is not equipped.</strong> Open the <span class="btn">Backpack</span> and choose <span class="btn">Equip</span> before you go down – otherwise you fight with your fists.</div>
   <p>The town is safe and fully lit. It has three shops, marked with the digits <span class="g c-brown">1</span> <span class="g c-blue">2</span> <span class="g c-magenta">3</span>, and stairs leading down <span class="g c-white">&gt;</span>. In town you get hungry half as fast as in the dungeon.</p>
   <p>Each dungeon level is created the first time you go down and never changes after that: slain monsters don't come back, and dropped items wait where you left them. The stairs up <span class="g c-white">&lt;</span> always lead to the stairs you came down, so you can go back to town to shop.</p>
+</section>
+
+<section id="character">
+  <h2>Your character</h2>
+  <p>Every new expedition starts with choosing a class and a race. The differences are small, but they change how you play. The character creation screen shows your starting stats.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Class</th><th>Bonuses</th><th>Starts with</th></tr>
+    <tr><td><span class="g c-cyan">)</span> Warrior</td><td>+2 defense, +4 HP</td><td>shield, 8 throwing axes</td></tr>
+    <tr><td><span class="g c-magenta">/</span> Mage</td><td>wands deal 50% more damage; −2 HP</td><td>wand of magic missile (4 charges), healing potion, mage robe</td></tr>
+    <tr><td><span class="g c-yellow">)</span> Rogue</td><td>bow and throwing weapons: +2 damage and +10% accuracy; +10 to spotting traps and hidden doors</td><td>bow, 8 shuriken</td></tr>
+  </table></div>
+  <div class="table-wrap"><table>
+    <tr><th>Race</th><th>Bonuses</th></tr>
+    <tr><td><span class="g c-green">@</span> Elf</td><td>+5% accuracy, −2 HP</td></tr>
+    <tr><td><span class="g c-white">@</span> Human</td><td>+10% experience from kills</td></tr>
+    <tr><td><span class="g c-brown">@</span> Dwarf</td><td>+4 HP, +5 to spotting traps and hidden doors</td></tr>
+  </table></div>
+  <p>Everyone also gets the common kit: four food rations and a dagger.</p>
+  <h3>Alignment</h3>
+  <p>Finally you choose an <strong>alignment</strong>, as in D&amp;D 5e: one of nine combinations of law–chaos (lawful, neutral, chaotic) and good–evil (good, neutral, evil). As in 5e, alignment describes your character and doesn't change its stats.</p>
 </section>
 
 <section id="controls">
@@ -210,6 +236,15 @@
     <li><span class="g c-white">[</span> chain mail</li>
     <li><span class="g c-cyan">[</span> plate armor</li>
     <li><span class="g c-brown">[</span> shield</li>
+    <li><span class="g c-blue">[</span> helmet</li>
+    <li><span class="g c-yellow">[</span> diadem</li>
+    <li><span class="g c-red">[</span> gloves</li>
+    <li><span class="g c-dgray">[</span> boots</li>
+    <li><span class="g c-green">[</span> cloak</li>
+    <li><span class="g c-magenta">[</span> mage robe</li>
+    <li><span class="g c-cyan">"</span> amulet</li>
+    <li><span class="g c-red">)</span> throwing axe</li>
+    <li><span class="g c-white">)</span> shuriken</li>
     <li><span class="g c-blue">!</span> potion</li>
     <li><span class="g c-white">?</span> scroll</li>
     <li><span class="g c-yellow">=</span> ring</li>
@@ -217,6 +252,12 @@
     <li><span class="g c-red">%</span> meat</li>
     <li><span class="g c-brown">%</span> food ration</li>
     <li><span class="g c-yellow">$</span> gold</li>
+    <li><span class="g c-white">!</span> holy water</li>
+    <li><span class="g c-yellow">*</span> Holy Hand Grenade</li>
+    <li><span class="g c-brown">(</span> extra backpack</li>
+    <li><span class="g c-brown">~</span> chest</li>
+    <li><span class="g c-yellow">@</span> wandering merchant (yellow; you are white)</li>
+    <li><span class="g c-cyan">^</span> trap (once spotted)</li>
   </ul>
   <p>Pick items up by walking over them. Your backpack holds 25 items, including the ones you wear; when it is full, items stay on the ground and you can't buy anything in shops. Gold takes no space and goes straight into your purse. Letters are monsters – the full list is in <a href="#monsters">Monsters</a>.</p>
 </section>
@@ -225,9 +266,9 @@
   <h2>Combat</h2>
   <p>A melee attack is a roll to hit, followed by a roll for damage.</p>
   <ul>
-    <li><strong>Your accuracy</strong>: 80%, minus the penalty for heavy armor (chain mail −5, plate armor −10 percentage points).</li>
-    <li><strong>Your damage</strong>: the range of your equipped weapon plus its bonus. Without a weapon (or with a bow in melee) you punch for 1–3.</li>
-    <li><strong>A monster's accuracy</strong>: 70%, minus 5 percentage points for each point of your defense. Defense is the sum of your armor and shield (with their bonuses) and a ring of protection.</li>
+    <li><strong>Your accuracy</strong>: 80%, minus the penalty for heavy armor (chain mail −5, plate armor −10 percentage points), plus 1 point every 2 character levels; at most 95%.</li>
+    <li><strong>Your damage</strong>: the range of your equipped weapon plus its bonus, and +1 every 2 character levels. Without a weapon (or with a bow in melee) you punch for 1–3.</li>
+    <li><strong>A monster's accuracy</strong>: 70% plus 1 point every 10 dungeon levels, minus 5 percentage points for each point of your defense; always between 5% and 95%. Defense is the sum of your armor and shield (with their bonuses), a ring of protection, and +1 every 5 character levels.</li>
     <li><strong>A monster's damage</strong> depends on its kind and on the difficulty level.</li>
   </ul>
   <p>Starving and poison weaken you: they multiply your damage, defense and accuracy (see <a href="#hunger">Hunger</a> and <a href="#poison">Poison</a>).</p>
@@ -245,7 +286,18 @@
 
 <section id="health">
   <h2>Health</h2>
-  <p>You have 20 hit points. Every 8 turns you regain one point (every 3 turns with a ring of regeneration), but not while starving. Potions heal you faster: healing (+8 HP) and full healing (back to full).</p>
+  <p>You start with 20 hit points, and each character level adds 6. Every 8 turns (every 3 with a ring of regeneration) you regain 1/20 of your maximum health, at least 1 point – but not while starving. Potions heal you faster: healing (40% of your health, at least 8 HP), full healing and holy water (back to full).</p>
+</section>
+
+<section id="progress">
+  <h2>Character progress</h2>
+  <p>Every monster you kill gives you as much <strong>experience (XP)</strong> as it had hit points. Experience raises your <strong>character level</strong>, up to 50. The "Lv" bar shows how much is left to the next one.</p>
+  <ul>
+    <li>Every level: +6 maximum health (and it heals you by the same amount when you level up).</li>
+    <li>Every 2 levels: +1 damage and +1 percentage point of accuracy.</li>
+    <li>Every 5 levels: +1 defense.</li>
+  </ul>
+  <p>Each level needs more experience than the last: level 2 takes a few rats, level 10 about 3,000 XP, and you will only reach level 50 deep in the dungeon.</p>
 </section>
 
 <section id="hunger">
@@ -254,9 +306,24 @@
   <ul>
     <li>When 10 turns are left, your stomach growls.</li>
     <li>At zero you start <strong>starving</strong>: your damage, defense and accuracy are halved, your health stops coming back, and you have <strong>5 turns</strong> to eat something. After that you starve to death.</li>
-    <li>Any food – meat, a ration or a potion of satiety – fills your stomach completely and ends starvation.</li>
+    <li>Foods fill you differently (see the table). Food never goes above a full stomach, and any meal ends starvation. A potion of satiety and holy water fill you up completely.</li>
   </ul>
-  <p>Every dungeon level has at least one piece of food lying around. Animals often leave meat behind, and the alchemist always has rations for sale.</p>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Food</th><th class="num">Fills</th><th class="num">Poison</th><th>Where from</th></tr>
+    <tr><td><span class="g c-brown">%</span></td><td>food ration</td><td class="num">100%</td><td class="num">–</td><td>alchemist (10 gold), loot, dungeon</td></tr>
+    <tr><td><span class="g c-red">%</span></td><td>raw meat</td><td class="num">50%</td><td class="num">8%</td><td>animals</td></tr>
+    <tr><td><span class="g c-yellow">%</span></td><td>bread</td><td class="num">40%</td><td class="num">–</td><td>alchemist (6 gold), humanoids</td></tr>
+    <tr><td><span class="g c-cyan">%</span></td><td>raw fish</td><td class="num">35%</td><td class="num">10%</td><td>animals</td></tr>
+    <tr><td><span class="g c-white">%</span></td><td>cheese</td><td class="num">30%</td><td class="num">–</td><td>alchemist (5 gold), humanoids</td></tr>
+    <tr><td><span class="g c-dgray">%</span></td><td>rotten meat</td><td class="num">25%</td><td class="num">60%</td><td>animals</td></tr>
+    <tr><td><span class="g c-magenta">%</span></td><td>dungeon mushroom</td><td class="num">20%</td><td class="num">35%</td><td>animals, humanoids, dungeon</td></tr>
+    <tr><td><span class="g c-green">%</span></td><td>apple</td><td class="num">15%</td><td class="num">–</td><td>alchemist (2 gold), humanoids</td></tr>
+    <tr><td><span class="g c-blue">%</span></td><td>chocolate cake</td><td class="num">1 point</td><td class="num">–</td><td>rarely: humanoids, dungeon</td></tr>
+  </table></div>
+  <p class="dim">Percentages are of a full stomach on your difficulty level (on Normal, 50% is 32 turns). Food poisoning works like a venomous bite; a ring of antidote protects you from it. The cake is a lie.</p>
+  <ul>
+  </ul>
+  <p>Every dungeon level has at least one piece of food lying around. Animals often leave something to eat, and the alchemist always has rations.</p>
 </section>
 
 <section id="poison">
@@ -271,7 +338,7 @@
 
 <section id="equipment">
   <h2>Weapons and armor</h2>
-  <p>You can wear one weapon, one suit of armor, a shield and a ring at the same time. Equipping something in an occupied slot takes off the previous item. The bow is two-handed: equipping a bow removes your shield, and equipping a shield removes your bow.</p>
+  <p>You can wear at the same time: a weapon, armor (or a mage robe), a shield, a helmet (or a diadem), gloves, boots, a cloak, two rings and an amulet. Equipping something in an occupied slot takes off the previous item. The bow is two-handed: equipping a bow removes your shield, and equipping a shield removes your bow.</p>
   <div class="table-wrap"><table>
     <tr><th></th><th>Weapon</th><th>Damage</th><th>Notes</th><th class="num">Price</th></tr>
     <tr><td><span class="g c-gray">)</span></td><td>dagger</td><td>2–4</td><td></td><td class="num">20</td></tr>
@@ -286,7 +353,28 @@
     <tr><td><span class="g c-cyan">[</span></td><td>plate armor</td><td>6</td><td>accuracy −10; in the dungeon from level 4</td><td class="num">180</td></tr>
     <tr><td><span class="g c-brown">[</span></td><td>shield</td><td>1</td><td>not together with a bow</td><td class="num">30</td></tr>
   </table></div>
-  <p>Weapons and armor found in the dungeon may have a <strong>bonus</strong>: +1 or +2 (to both ends of the damage range, or to defense). Each bonus point raises the price by 15 gold. Cursed items have a negative bonus – see <a href="#curses">Curses</a>.</p>
+  <h3>More equipment</h3>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Item</th><th>Slot</th><th>Effect</th><th class="num">Price</th></tr>
+    <tr><td><span class="g c-blue">[</span></td><td>helmet</td><td>head</td><td>+1 defense</td><td class="num">25</td></tr>
+    <tr><td><span class="g c-yellow">[</span></td><td>diadem</td><td>head (instead of a helmet)</td><td>wands +25% damage</td><td class="num">70</td></tr>
+    <tr><td><span class="g c-red">[</span></td><td>gloves</td><td>hands</td><td>+1 defense, +5% accuracy</td><td class="num">25</td></tr>
+    <tr><td><span class="g c-dgray">[</span></td><td>boots</td><td>feet</td><td>+1 defense</td><td class="num">25</td></tr>
+    <tr><td><span class="g c-green">[</span></td><td>cloak</td><td>cloak</td><td>+1 defense</td><td class="num">30</td></tr>
+    <tr><td><span class="g c-magenta">[</span></td><td>mage robe</td><td>body (instead of armor)</td><td>+1 defense, wands +25% damage, no accuracy penalty</td><td class="num">60</td></tr>
+    <tr><td><span class="g c-cyan">"</span></td><td>amulet</td><td>neck</td><td>see <a href="#magic">Magic</a></td><td class="num">80–100</td></tr>
+  </table></div>
+  <p>You can wear two rings at once (one on each hand); a third replaces the first. A diadem and a mage robe each make wands 25% stronger, on top of the mage's own bonus.</p>
+
+  <h3>Throwing weapons</h3>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Weapon</th><th>Damage</th><th>Range</th><th class="num">Price per piece</th></tr>
+    <tr><td><span class="g c-red">)</span></td><td>throwing axe</td><td>3–6</td><td>3 squares</td><td class="num">4</td></tr>
+    <tr><td><span class="g c-white">)</span></td><td>shuriken</td><td>2–4</td><td>3 squares</td><td class="num">3</td></tr>
+  </table></div>
+  <p>Throwing weapons come in stacks (one backpack slot for all pieces). Choose <span class="btn">Throw</span> in the backpack, then a direction on the d-pad. Hitting works like a bow shot – the rogue gets the same bonus – and damage grows with your character level. A thrown piece lands by the target or in front of an obstacle, and you can pick it up again. The armorer sells packs of 10.</p>
+
+  <p>Weapons and armor found in the dungeon may have a <strong>bonus</strong>: +1 or +2 (to both ends of the damage range, or to defense), and deeper down another +1 for every 50 levels. Holy items get an extra +2. Each bonus point raises the price by 15 gold. Cursed items have a negative bonus – see <a href="#curses">Curses</a>.</p>
 </section>
 
 <section id="magic">
@@ -323,6 +411,28 @@
     <tr><td>sustenance</td><td>you get hungry half as fast</td><td class="num">100</td></tr>
   </table></div>
 
+  <h3>Item classes</h3>
+  <p>Your backpack groups items into <strong>normal</strong>, <strong>magic</strong> (unidentified, with an effect or with a bonus), <strong>holy</strong>, <strong>cursed</strong> (once the curse is known) and <strong>special</strong>.</p>
+
+  <h3>Holy and special items</h3>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Item</th><th>Effect</th><th class="num">From lvl</th></tr>
+    <tr><td><span class="g c-white">!</span></td><td>holy water</td><td>heals you fully, fills your stomach and cures poison</td><td class="num">5</td></tr>
+    <tr><td><span class="g c-yellow">*</span></td><td>Holy Hand Grenade</td><td>thrown (<span class="btn">Throw</span> in the Magic menu, then a direction) it flies up to 5 squares and explodes: every monster within 2 squares takes 100 damage (more deeper down); the blast spares you</td><td class="num">10</td></tr>
+    <tr><td><span class="g">)</span> <span class="g">[</span></td><td>holy weapons and armor</td><td>always identified, never cursed, bonus 2 higher</td><td class="num">5</td></tr>
+    <tr><td><span class="g c-brown">(</span></td><td>extra backpack</td><td>once used, your backpack holds 20 more items</td><td class="num">3</td></tr>
+  </table></div>
+  <p>All of them are rare, and the Holy Hand Grenade very rare. Every boss you defeat leaves holy water or – one in four – a Holy Hand Grenade.</p>
+
+  <h3>Amulets <span class="g c-cyan">"</span></h3>
+  <div class="table-wrap"><table>
+    <tr><th>Amulet</th><th>Effect</th><th class="num">Price</th></tr>
+    <tr><td>vitality</td><td>+10 maximum health</td><td class="num">100</td></tr>
+    <tr><td>warding</td><td>+2 defense</td><td class="num">90</td></tr>
+    <tr><td>vigilance</td><td>+10 to spotting traps and hidden doors</td><td class="num">80</td></tr>
+  </table></div>
+  <p class="dim">Like rings, amulets can be cursed: a cursed one doesn't work and takes away defense.</p>
+
   <h3>Wands <span class="g c-magenta">/</span></h3>
   <p>The <strong>wand of magic missile</strong> fires a magic missile up to 5 squares (4–8 damage, always hits the first monster in line). Choose <span class="btn">Fire</span> in the Magic menu, then a direction on the d-pad. A wand has a limited number of charges; in the shop it costs 30 gold plus 20 gold per charge.</p>
 </section>
@@ -349,15 +459,75 @@
   <div class="table-wrap"><table>
     <tr><th></th><th>Shop</th><th>Sells and buys</th></tr>
     <tr><td><span class="g c-brown">1</span></td><td>Armorer</td><td>weapons, armor and shields</td></tr>
-    <tr><td><span class="g c-blue">2</span></td><td>Alchemist</td><td>potions, scrolls and food rations; also buys meat (2 gold each)</td></tr>
+    <tr><td><span class="g c-blue">2</span></td><td>Alchemist</td><td>potions, scrolls and food (rations, bread, cheese, apples); also buys raw meat and fish</td></tr>
     <tr><td><span class="g c-magenta">3</span></td><td>Magic shop</td><td>rings and wands</td></tr>
   </table></div>
   <ul>
     <li>Each shop only buys its own kinds of goods and pays <strong>half the price</strong>.</li>
     <li>Items you sell go on the shelf and can be bought back later. Stock stays in the shop between visits.</li>
     <li>There is always at least a potion of healing, a scroll of identify and a scroll of remove curse for sale – the rest of the stock is chosen at random at the start of the game.</li>
-    <li>A food ration costs 10 gold; meat is worth 4 gold.</li>
+    <li>A food ration costs 10 gold; other food prices are in the table under <a href="#hunger">Hunger</a>.</li>
   </ul>
+</section>
+
+<section id="traps">
+  <h2>Traps and hidden doors</h2>
+  <p>From level 2 the dungeon hides traps and hidden doors. An unspotted trap looks like floor, and a hidden door looks like wall.</p>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Trap</th><th>Effect</th><th class="num">From lvl</th></tr>
+    <tr><td><span class="g c-cyan">^</span></td><td>poison dart</td><td>2–4 damage; 25% chance of poison per difficulty level</td><td class="num">2</td></tr>
+    <tr><td><span class="g c-brown">^</span></td><td>hidden pit</td><td>3–6 damage</td><td class="num">2</td></tr>
+    <tr><td><span class="g c-yellow">^</span></td><td>alarm</td><td>every monster on the level comes for you</td><td class="num">3</td></tr>
+    <tr><td><span class="g c-magenta">^</span></td><td>teleportation circle</td><td>moves you to a random spot on the level</td><td class="num">5</td></tr>
+  </table></div>
+  <ul>
+    <li><strong>Difficulty levels.</strong> Traps and hidden doors come in 3 levels: simple, clever and masterful. The higher the level, the harder they are to spot, and the more a trap hurts (×1; ×1.5; ×2). Harder ones are more common deeper down. Damage also grows with depth, like monster strength.</li>
+    <li><strong>Spotting.</strong> Every turn you have a chance to notice each trap and hidden door next to you: a base 10%, plus the rogue (+10) and dwarf (+5) bonuses, plus 1 for every 5 character levels. Difficulty 2 cuts the chance to 2/3, and difficulty 3 to 1/3.</li>
+    <li><strong>Searching.</strong> Waiting (centre of the d-pad) searches twice as carefully.</li>
+    <li>You step around a spotted trap (<span class="g">^</span>) – walking onto it does no harm. A found hidden door becomes an ordinary door.</li>
+    <li>Hidden doors never block the way to the stairs down, but they can hide side rooms with loot.</li>
+  </ul>
+</section>
+
+<section id="chests">
+  <h2>Chests</h2>
+  <p>Every dungeon level has a 35% chance of a chest <span class="g c-brown">~</span>. It stands in one of the rooms, never in the one you arrive in. Open a chest by stepping onto it; inside are 1 to 3 items like those lying on that level, and you pick them up like any other items.</p>
+  <ul>
+    <li><strong>Trapped chest (10%).</strong> Opening it springs a trap of that depth (on level 1 a poison dart or a pit). The trap can kill you, but if you survive, the contents are yours. From the outside it looks like an ordinary chest.</li>
+    <li><strong>Mimic (1%).</strong> It looks exactly like a chest. When you try to step onto it, it opens a mouth full of teeth and turns into a monster <span class="g c-brown">m</span>, while you stay where you are. Its strength grows with depth like other monsters'. A slain mimic leaves loot as from a chest. Mimics appear in no other way and don't count towards the achievement for killing every kind of monster.</li>
+  </ul>
+</section>
+
+<section id="merchant">
+  <h2>Wandering merchant</h2>
+  <p>Every 3–5 dungeon levels (the first one on level 3, 4 or 5) a merchant <span class="g c-yellow">@</span> wanders the depths. When you arrive on his level you hear his packs jingle. He walks around the level but stops while you are next to him. Monsters don't attack him, and your attacks and missiles don't affect him.</p>
+  <ul>
+    <li><strong>Trading.</strong> Walk into the merchant to see his goods; talking and trading use no turn. While he stands next to you, the <strong>Merchant</strong> button reopens trading.</li>
+    <li><strong>Always in stock:</strong> 3–5 food rations and 2 healing potions, plus a potion of greater healing from level 10.</li>
+    <li><strong>Better goods deeper down.</strong> On top of that, 4–6 random items: weapons, armour, jewellery, wands, scrolls. Everything is identified and free of curses, and weapons and armour carry a higher bonus than those found in the dungeon (it grows every 50 levels). From level 10 he may have an extra backpack and holy water, from level 25 a Holy Hand Grenade.</li>
+    <li><strong>Prices.</strong> The merchant charges the town shop price plus 1% per dungeon level, but never more than double (reached at level 100). He buys any item except gold for half the shop price.</li>
+  </ul>
+  <p>Soon the merchant will also hand out quests.</p>
+</section>
+
+<section id="regions">
+  <h2>Dungeon regions</h2>
+  <p>The dungeon has 500 levels split into 10 regions of 50. Each region has its own monsters and its own boss, who guards the stairs down on every third level (and at the very bottom). When you enter a new region, the game shows its name.</p>
+  <p>Every 10 levels the monsters get stronger: their health and damage grow by 20% of the base values per 10 levels (on levels 491–500 they are almost 11 times as strong as on 1–10), and their accuracy by 1 percentage point.</p>
+  <div class="table-wrap"><table>
+    <tr><th class="num">#</th><th>Region</th><th>Levels</th><th>Inhabitants</th><th>Boss</th></tr>
+    <tr><td class="num">1</td><td>The Dungeons</td><td>1–50</td><td>rats, goblins, orcs, ogres</td><td><span class="g c-red">T</span> Troll King</td></tr>
+    <tr><td class="num">2</td><td>The Flooded Grottoes</td><td>51–100</td><td>crabs, leeches, eels, frogmen</td><td><span class="g c-green">H</span> Hydra</td></tr>
+    <tr><td class="num">3</td><td>The Crypts</td><td>101–150</td><td>skeletons, zombies, ghouls, mummies</td><td><span class="g c-magenta">L</span> Lich</td></tr>
+    <tr><td class="num">4</td><td>The Fungal Depths</td><td>151–200</td><td>beetles, myconids, centipedes</td><td><span class="g c-red">F</span> Spore Mother</td></tr>
+    <tr><td class="num">5</td><td>The Forges</td><td>201–250</td><td>dwarves, salamanders, golems</td><td><span class="g c-red">H</span> Fire Giant</td></tr>
+    <tr><td class="num">6</td><td>The Frozen Halls</td><td>251–300</td><td>ice wolves, trolls, yetis</td><td><span class="g c-cyan">Q</span> Ice Queen</td></tr>
+    <tr><td class="num">7</td><td>The Spider City</td><td>301–350</td><td>spiders, dark elves, shadows</td><td><span class="g c-magenta">S</span> Spider Queen</td></tr>
+    <tr><td class="num">8</td><td>The Infernal Ruins</td><td>351–400</td><td>imps, hellhounds, fiends</td><td><span class="g c-magenta">&amp;</span> Archdemon</td></tr>
+    <tr><td class="num">9</td><td>The Dragon's Lair</td><td>401–450</td><td>dragonkin, basilisks, wyverns</td><td><span class="g c-red">D</span> Red Dragon</td></tr>
+    <tr><td class="num">10</td><td>The Abyss</td><td>451–500</td><td>void spawn, nightmares, shades</td><td><span class="g c-magenta">A</span> Abyss Lord</td></tr>
+  </table></div>
+  <p>Level 500 has no stairs down – it is the bottom of the dungeon.</p>
 </section>
 
 <section id="monsters">
@@ -379,14 +549,16 @@
     <tr><td><span class="g c-cyan">p</span></td><td>bandit</td><td class="num">12</td><td>2–5</td><td class="num">3</td><td class="num">5</td><td>humanoid</td></tr>
     <tr><td><span class="g c-red">T</span></td><td>Troll King</td><td class="num">40</td><td>4–10</td><td class="num">3</td><td class="num">5</td><td>boss: guards the stairs down on every third level</td></tr>
   </table></div>
-  <p class="dim">Hit points and damage are given for Normal difficulty; the difficulty level scales them (see <a href="#difficulty">Difficulty</a>).</p>
+  <p class="dim">The table shows the inhabitants of the first region (levels 1–50). Hit points and damage are base values: depth multiplies them as described in <a href="#regions">Dungeon regions</a>, and the difficulty level scales them further (see <a href="#difficulty">Difficulty</a>).</p>
 </section>
 
 <section id="loot">
   <h2>Loot</h2>
   <ul>
-    <li><strong>Animals</strong> leave meat 7 times out of 10.</li>
-    <li><strong>Humanoids</strong> sometimes leave an item: an ordinary one (a weapon, armor, a ration or gold – roughly one in four), a potion of healing (rarely) or a magic scroll, ring or wand (very rarely). The deeper you go, the more gold.</li>
+    <li><strong>Animals</strong> leave food 8 times out of 10: mostly raw meat, sometimes fish, rotten meat or mushrooms.</li>
+    <li><strong>Humanoids</strong> with no other loot leave provisions 4 times out of 10: bread, an apple, cheese, a ration, mushrooms, and rarely a chocolate cake.</li>
+    <li>Besides that, <strong>humanoids</strong> sometimes leave an item: an ordinary one (a weapon, armor, a ration or gold – roughly one in four), a potion of healing (rarely) or a magic scroll, ring or wand (very rarely). The deeper you go, the more gold.</li>
+    <li><strong>Bosses</strong> always leave something holy: holy water or a Holy Hand Grenade.</li>
     <li>Every dungeon level also has a few items lying around; better armor only shows up deeper down.</li>
   </ul>
   <p>Loot is unidentified, like everything else you find in the dungeon.</p>
