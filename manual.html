@@ -129,6 +129,7 @@
     <a href="#shrines">Shrines and chains</a>
     <a href="#recall">Returning to town</a>
     <a href="#surroundings">Surroundings</a>
+    <a href="#darkness">Darkness and light</a>
     <a href="#regions">Regions</a>
     <a href="#monsters">Monsters</a>
     <a href="#loot">Loot</a>
@@ -160,7 +161,7 @@
   <div class="table-wrap"><table>
     <tr><th>Class</th><th>Bonuses</th><th>Starts with</th></tr>
     <tr><td><span class="g c-cyan">)</span> Warrior</td><td>+2 defense, +4 HP</td><td>shield, 8 throwing axes</td></tr>
-    <tr><td><span class="g c-magenta">/</span> Mage</td><td>mana and 15 spells (see <a href="#spells">Spells</a>), wands deal 50% more damage; −2 HP</td><td>wand of magic missile (4 charges), healing potion, mage robe</td></tr>
+    <tr><td><span class="g c-magenta">/</span> Mage</td><td>mana and 16 spells (see <a href="#spells">Spells</a>), wands deal 50% more damage; −2 HP</td><td>wand of magic missile (4 charges), healing potion, mage robe</td></tr>
     <tr><td><span class="g c-yellow">)</span> Rogue</td><td>bow and throwing weapons: +2 damage and +10% accuracy; +10 to spotting traps and hidden doors</td><td>bow, 8 shuriken</td></tr>
   </table></div>
   <div class="table-wrap"><table>
@@ -270,6 +271,7 @@
     <li><span class="g c-white">!</span> holy water</li>
     <li><span class="g c-yellow">*</span> Holy Hand Grenade</li>
     <li><span class="g c-brown">(</span> extra backpack</li>
+    <li><span class="g c-yellow">(</span> torch</li>
     <li><span class="g c-brown">&amp;</span> quest parcel, <span class="g c-cyan">&amp;</span> ghost's relic</li>
     <li><span class="g c-brown">~</span> chest</li>
     <li><span class="g c-yellow">@</span> wandering merchant (yellow; you are white)</li>
@@ -459,7 +461,7 @@
 
 <section id="spells">
   <h2>Spells and spell scrolls</h2>
-  <p>The <strong>mage</strong> has mana (MP, the blue bar under health) and a spellbook: the <span class="btn">Spells</span> button next to the Magic menu. There are 15 spells, unlocked as your character levels up (the game tells you when a new one appears in the book). Casting a spell uses a turn and mana; without enough mana the spell fails and no turn passes. Aim directional spells with the d-pad; the centre cancels.</p>
+  <p>The <strong>mage</strong> has mana (MP, the blue bar under health) and a spellbook: the <span class="btn">Spells</span> button next to the Magic menu. There are 16 spells, unlocked as your character levels up (the game tells you when a new one appears in the book). Casting a spell uses a turn and mana; without enough mana the spell fails and no turn passes. Aim directional spells with the d-pad; the centre cancels.</p>
   <ul>
     <li>Mana: 8 to start, +3 per level and +5 for each mage robe or diadem you wear.</li>
     <li>Mana returns every 3 turns by 1/20 of the maximum (at least 1 point), but not while you are starving. A <strong>potion of mana</strong> restores half.</li>
@@ -483,6 +485,7 @@
     <tr><td>Mage Armor</td><td>warding</td><td class="num">5</td><td class="num">2</td><td>+3 defense for 30 turns</td><td class="num">47</td></tr>
     <tr><td>Stoneskin</td><td>warding</td><td class="num">10</td><td class="num">10</td><td>+6 defense for 25 turns</td><td class="num">110</td></tr>
     <tr><td>Blink</td><td>warding</td><td class="num">6</td><td class="num">6</td><td>teleports you to a random free spot on the level</td><td class="num">74</td></tr>
+    <tr><td>Torchlight</td><td>knowledge</td><td class="num">2</td><td class="num">1</td><td>light in magical darkness (4 squares) for 10 turns</td><td class="num">32</td></tr>
   </table></div>
   <p>Combat spell damage grows with your character level (+1 per 2 levels) and spell power; bolts always hit. Wards do not stack: a weaker one does not replace a stronger one.</p>
 
@@ -624,6 +627,15 @@
     <li>A <strong>fountain</strong> <span class="g c-blue">{</span>: walk into it to drink (once, then it runs dry). The water may be refreshing (+30% health), filling, plain, hide coins, be poisoned (a ring of poison ward protects you) or show you the surroundings.</li>
   </ul>
   <p class="dim">Decorations never cut off the way to the stairs down.</p>
+</section>
+
+<section id="darkness">
+  <h2>Darkness and light</h2>
+  <p>From level 3 some rooms are shrouded in <strong>magical darkness</strong> (about one room in six or seven on shallow levels, up to one in two or three deep down; the room you arrive in is always lit). Without light you only see the squares right next to you – monsters included.</p>
+  <ul>
+    <li>A <strong>torch</strong> <span class="g c-yellow">(</span> lights the darkness up to 4 squares around you. It costs <strong>1 gold</strong> at the Armorer and at every wandering merchant and is always for sale. You hold it in the shield hand, so you can't use it together with a shield or a bow.</li>
+    <li>The <strong>Torchlight</strong> spell (2 MP, known to the mage from the start; other classes use a scroll) gives the same light for 10 turns.</li>
+  </ul>
 </section>
 
 <section id="regions">

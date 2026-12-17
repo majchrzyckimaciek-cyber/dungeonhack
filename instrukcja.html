@@ -129,6 +129,7 @@
     <a href="#kapliczki">Kapliczki i łańcuchy</a>
     <a href="#powrot">Powrót do miasta</a>
     <a href="#otoczenie">Otoczenie</a>
+    <a href="#ciemnosc">Ciemność i światło</a>
     <a href="#obszary">Obszary</a>
     <a href="#potwory">Potwory</a>
     <a href="#lupy">Łupy</a>
@@ -160,7 +161,7 @@
   <div class="table-wrap"><table>
     <tr><th>Profesja</th><th>Premie</th><th>Na start</th></tr>
     <tr><td><span class="g c-cyan">)</span> Wojownik</td><td>+2 obrony, +4 PŻ</td><td>tarcza, 8 toporków do rzucania</td></tr>
-    <tr><td><span class="g c-magenta">/</span> Mag</td><td>mana i 15 czarów (patrz <a href="#czary">Czary</a>), różdżki zadają 50% więcej obrażeń; −2 PŻ</td><td>różdżka pocisku (4 ładunki), mikstura leczenia, szata maga</td></tr>
+    <tr><td><span class="g c-magenta">/</span> Mag</td><td>mana i 16 czarów (patrz <a href="#czary">Czary</a>), różdżki zadają 50% więcej obrażeń; −2 PŻ</td><td>różdżka pocisku (4 ładunki), mikstura leczenia, szata maga</td></tr>
     <tr><td><span class="g c-yellow">)</span> Łotrzyk</td><td>łuk i broń do rzucania: +2 obrażeń i +10% celności; +10 do wykrywania pułapek i ukrytych drzwi</td><td>łuk, 8 shurikenów</td></tr>
   </table></div>
   <div class="table-wrap"><table>
@@ -270,6 +271,7 @@
     <li><span class="g c-white">!</span> woda święcona</li>
     <li><span class="g c-yellow">*</span> Święty Granat</li>
     <li><span class="g c-brown">(</span> dodatkowy plecak</li>
+    <li><span class="g c-yellow">(</span> pochodnia</li>
     <li><span class="g c-brown">&amp;</span> przesyłka zadania, <span class="g c-cyan">&amp;</span> relikwia ducha</li>
     <li><span class="g c-brown">~</span> skrzynia</li>
     <li><span class="g c-yellow">@</span> wędrowny handlarz (żółty; ty jesteś biały)</li>
@@ -459,7 +461,7 @@
 
 <section id="czary">
   <h2>Czary i zwoje czarów</h2>
-  <p><strong>Mag</strong> ma manę (PM, niebieski pasek pod życiem) i księgę czarów: przycisk <span class="btn">Czary</span> obok menu Magia. Zna 15 czarów, a nowe odblokowuje z poziomem postaci (gra mówi, gdy w księdze pojawi się nowy). Rzucenie czaru zużywa turę i manę; bez many czar się nie udaje, a tura nie mija. Czary kierunkowe celujesz krzyżakiem, środek anuluje.</p>
+  <p><strong>Mag</strong> ma manę (PM, niebieski pasek pod życiem) i księgę czarów: przycisk <span class="btn">Czary</span> obok menu Magia. Zna 16 czarów, a nowe odblokowuje z poziomem postaci (gra mówi, gdy w księdze pojawi się nowy). Rzucenie czaru zużywa turę i manę; bez many czar się nie udaje, a tura nie mija. Czary kierunkowe celujesz krzyżakiem, środek anuluje.</p>
   <ul>
     <li>Mana: 8 na początek, +3 z każdym poziomem i +5 za każdą założoną szatę maga albo diadem.</li>
     <li>Mana wraca co 3 tury o 1/20 maksimum (co najmniej 1 punkt), ale nie wtedy, gdy głodujesz. <strong>Mikstura many</strong> przywraca połowę.</li>
@@ -483,6 +485,7 @@
     <tr><td>Tarcza maga</td><td>ochronny</td><td class="num">5</td><td class="num">2</td><td>+3 obrony na 30 tur</td><td class="num">47</td></tr>
     <tr><td>Kamienna skóra</td><td>ochronny</td><td class="num">10</td><td class="num">10</td><td>+6 obrony na 25 tur</td><td class="num">110</td></tr>
     <tr><td>Mrugnięcie</td><td>ochronny</td><td class="num">6</td><td class="num">6</td><td>przenosi cię w losowe wolne miejsce poziomu</td><td class="num">74</td></tr>
+    <tr><td>Pochodnia</td><td>poznania</td><td class="num">2</td><td class="num">1</td><td>światło w magicznej ciemności (4 pola) na 10 tur</td><td class="num">32</td></tr>
   </table></div>
   <p>Obrażenia czarów bojowych rosną z poziomem postaci (+1 co 2 poziomy) i z siłą czarów; pociski zawsze trafiają. Osłony się nie sumują: słabsza nie zastępuje silniejszej.</p>
 
@@ -624,6 +627,15 @@
     <li><strong>Fontanna</strong> <span class="g c-blue">{</span>: wejdź w nią, by się napić (raz, potem wysycha). Woda bywa orzeźwiająca (+30% życia), sycąca, zwykła, kryje monety, bywa zatruta (chroni pierścień antidotum) albo pokazuje okolicę.</li>
   </ul>
   <p class="dim">Wystrój nigdy nie odcina drogi do schodów w dół.</p>
+</section>
+
+<section id="ciemnosc">
+  <h2>Ciemność i światło</h2>
+  <p>Od poziomu 3 niektóre pokoje spowija <strong>magiczna ciemność</strong> (na płytszych poziomach co szósty–siódmy pokój, głęboko nawet co drugi–trzeci; pokój, do którego schodzisz, zawsze jest jasny). Bez światła widzisz w niej tylko pola tuż obok siebie – także potwory.</p>
+  <ul>
+    <li><strong>Pochodnia</strong> <span class="g c-yellow">(</span> rozjaśnia ciemność do 4 pól wokół ciebie. Kosztuje <strong>1 zł</strong> u Zbrojmistrza i u każdego wędrownego handlarza i zawsze jest w sprzedaży. Trzymasz ją w ręce tarczy, więc nie użyjesz jej razem z tarczą ani z łukiem.</li>
+    <li>Czar <strong>Pochodnia</strong> (2 PM, mag zna go od początku; inne klasy – ze zwoju) daje takie samo światło na 10 tur.</li>
+  </ul>
 </section>
 
 <section id="obszary">
