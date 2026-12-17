@@ -26,3 +26,8 @@ w repozytorium gry `rogalik` (ADR-0007 tam); to repozytorium dostaje kopię.
 
 - Skopiowano `instrukcja.html` i `manual.html` z `rogalik/docs` po scaleniu rogalik PR #7 (zadania, etap 2):
   sekcja „Postacie w lochu” / „People in the dungeon”, legenda (`@` postaci, relikwia `&`).
+
+## 17-12-2026 ; 01:46 – Instrukcja: kapliczki i łańcuchy obszarów
+
+- Skopiowano `instrukcja.html` i `manual.html` z `rogalik/docs` po scaleniu rogalik PR #8 (zadania, etap 3):
+  sekcja „Kapliczki i łańcuchy” / „Shrines and chains”, legenda `_`, ślub bez złota, 57 osiągnięć.
