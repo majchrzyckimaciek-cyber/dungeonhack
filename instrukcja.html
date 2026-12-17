@@ -118,6 +118,7 @@
     <a href="#trucizna">Trucizna</a>
     <a href="#ekwipunek">Broń i pancerz</a>
     <a href="#magia">Magia</a>
+    <a href="#czary">Czary</a>
     <a href="#klatwy">Klątwy</a>
     <a href="#sklepy">Sklepy</a>
     <a href="#pulapki">Pułapki</a>
@@ -157,7 +158,7 @@
   <div class="table-wrap"><table>
     <tr><th>Profesja</th><th>Premie</th><th>Na start</th></tr>
     <tr><td><span class="g c-cyan">)</span> Wojownik</td><td>+2 obrony, +4 PŻ</td><td>tarcza, 8 toporków do rzucania</td></tr>
-    <tr><td><span class="g c-magenta">/</span> Mag</td><td>różdżki zadają 50% więcej obrażeń; −2 PŻ</td><td>różdżka pocisku (4 ładunki), mikstura leczenia, szata maga</td></tr>
+    <tr><td><span class="g c-magenta">/</span> Mag</td><td>mana i 15 czarów (patrz <a href="#czary">Czary</a>), różdżki zadają 50% więcej obrażeń; −2 PŻ</td><td>różdżka pocisku (4 ładunki), mikstura leczenia, szata maga</td></tr>
     <tr><td><span class="g c-yellow">)</span> Łotrzyk</td><td>łuk i broń do rzucania: +2 obrażeń i +10% celności; +10 do wykrywania pułapek i ukrytych drzwi</td><td>łuk, 8 shurikenów</td></tr>
   </table></div>
   <div class="table-wrap"><table>
@@ -250,6 +251,7 @@
     <li><span class="g c-white">)</span> shuriken</li>
     <li><span class="g c-blue">!</span> mikstura</li>
     <li><span class="g c-white">?</span> zwój</li>
+    <li><span class="g c-cyan">?</span> zwój czaru</li>
     <li><span class="g c-yellow">=</span> pierścień</li>
     <li><span class="g c-magenta">/</span> różdżka</li>
     <li><span class="g c-red">%</span> mięso</li>
@@ -394,6 +396,7 @@
     <tr><td>pełnego leczenia</td><td>leczy do pełna</td><td class="num">40</td></tr>
     <tr><td>antidotum</td><td>usuwa zatrucie</td><td class="num">20</td></tr>
     <tr><td>sytości</td><td>pełny żołądek, jak po uczcie</td><td class="num">15</td></tr>
+    <tr><td>many</td><td>przywraca połowę many maga (innym nic nie daje)</td><td class="num">25</td></tr>
   </table></div>
 
   <h3>Zwoje <span class="g c-white">?</span></h3>
@@ -441,6 +444,39 @@
 
   <h3>Różdżki <span class="g c-magenta">/</span></h3>
   <p><strong>Różdżka pocisku</strong> wystrzeliwuje magiczny pocisk na 5 pól (4–8 obrażeń, zawsze trafia pierwszego potwora na linii). Wybierz <span class="btn">Strzel</span> w menu Magia, a potem kierunek na krzyżaku. Różdżka ma ograniczoną liczbę ładunków; w sklepie kosztuje 30 zł plus 20 zł za każdy ładunek.</p>
+</section>
+
+<section id="czary">
+  <h2>Czary i zwoje czarów</h2>
+  <p><strong>Mag</strong> ma manę (PM, niebieski pasek pod życiem) i księgę czarów: przycisk <span class="btn">Czary</span> obok menu Magia. Zna 15 czarów, a nowe odblokowuje z poziomem postaci (gra mówi, gdy w księdze pojawi się nowy). Rzucenie czaru zużywa turę i manę; bez many czar się nie udaje, a tura nie mija. Czary kierunkowe celujesz krzyżakiem, środek anuluje.</p>
+  <ul>
+    <li>Mana: 8 na początek, +3 z każdym poziomem i +5 za każdą założoną szatę maga albo diadem.</li>
+    <li>Mana wraca co 3 tury o 1/20 maksimum (co najmniej 1 punkt), ale nie wtedy, gdy głodujesz. <strong>Mikstura many</strong> przywraca połowę.</li>
+    <li>Siła czarów: szata maga i diadem wzmacniają je o 25% każde. Premia profesji maga (+50%) dotyczy tylko różdżek.</li>
+    <li><strong>Iskra</strong> nic nie kosztuje, ale jest słaba – to awaryjny pocisk, nie zamiennik broni.</li>
+  </ul>
+  <div class="table-wrap"><table>
+    <tr><th>Czar</th><th>Szkoła</th><th class="num">PM</th><th class="num">Poz.</th><th>Działanie</th><th class="num">Zwój</th></tr>
+    <tr><td>Iskra</td><td>bojowy</td><td class="num">0</td><td class="num">1</td><td>pocisk na 5 pól, 1–3 obrażeń (+1 co 3 poziomy)</td><td class="num">—</td></tr>
+    <tr><td>Pocisk mocy</td><td>bojowy</td><td class="num">3</td><td class="num">3</td><td>pocisk na 5 pól, 5–9 obrażeń</td><td class="num">47</td></tr>
+    <tr><td>Promień mrozu</td><td>bojowy</td><td class="num">5</td><td class="num">5</td><td>4–7 obrażeń i zamrożenie na 3 tury</td><td class="num">65</td></tr>
+    <tr><td>Kula ognia</td><td>bojowy</td><td class="num">8</td><td class="num">8</td><td>wybuch na pierwszym potworze: 7–12 obrażeń w promieniu 1</td><td class="num">92</td></tr>
+    <tr><td>Błyskawica</td><td>bojowy</td><td class="num">7</td><td class="num">11</td><td>6–11 obrażeń każdemu potworowi na linii do 6 pól</td><td class="num">107</td></tr>
+    <tr><td>Wyssanie życia</td><td>bojowy</td><td class="num">6</td><td class="num">14</td><td>5–9 obrażeń, leczy cię o połowę</td><td class="num">122</td></tr>
+    <tr><td>Fala uderzeniowa</td><td>bojowy</td><td class="num">10</td><td class="num">18</td><td>8–13 obrażeń wszystkim sąsiadom i ogłuszenie na turę</td><td class="num">158</td></tr>
+    <tr><td>Leczenie ran</td><td>leczniczy</td><td class="num">4</td><td class="num">2</td><td>leczy 30% życia (co najmniej 6)</td><td class="num">44</td></tr>
+    <tr><td>Oczyszczenie</td><td>leczniczy</td><td class="num">3</td><td class="num">4</td><td>usuwa zatrucie</td><td class="num">53</td></tr>
+    <tr><td>Uzdrowienie</td><td>leczniczy</td><td class="num">12</td><td class="num">12</td><td>leczy do pełna i usuwa zatrucie</td><td class="num">128</td></tr>
+    <tr><td>Identyfikacja</td><td>poznania</td><td class="num">5</td><td class="num">3</td><td>rozpoznaje cały plecak razem z klątwami</td><td class="num">53</td></tr>
+    <tr><td>Jasnowidzenie</td><td>poznania</td><td class="num">6</td><td class="num">7</td><td>w promieniu 10 pól odkrywa mapę, pułapki, ukryte drzwi i skrytki</td><td class="num">80</td></tr>
+    <tr><td>Tarcza maga</td><td>ochronny</td><td class="num">5</td><td class="num">2</td><td>+3 obrony na 30 tur</td><td class="num">47</td></tr>
+    <tr><td>Kamienna skóra</td><td>ochronny</td><td class="num">10</td><td class="num">10</td><td>+6 obrony na 25 tur</td><td class="num">110</td></tr>
+    <tr><td>Mrugnięcie</td><td>ochronny</td><td class="num">6</td><td class="num">6</td><td>przenosi cię w losowe wolne miejsce poziomu</td><td class="num">74</td></tr>
+  </table></div>
+  <p>Obrażenia czarów bojowych rosną z poziomem postaci (+1 co 2 poziomy) i z siłą czarów; pociski zawsze trafiają. Osłony się nie sumują: słabsza nie zastępuje silniejszej.</p>
+
+  <h3>Zwoje czarów <span class="g c-cyan">?</span></h3>
+  <p>Turkusowy zwój czaru zawiera jeden czar (każdy oprócz Iskry) i jest zawsze rozpoznany. Przeczytać go może <strong>każda klasa</strong>: czar działa raz, bez many, a zwój znika. Wojownik i łotrzyk mogą więc w potrzebie rzucić kulę ognia albo uleczyć rany. Zwoje leżą w lochu (na głębokości g trafiają się czary do poziomu g + 2), wypadają z humanoidów, sprzedaje je sklep magiczny (2 sztuki) i wędrowni handlarze. Cena w kolumnie „Zwój”.</p>
 </section>
 
 <section id="klatwy">
