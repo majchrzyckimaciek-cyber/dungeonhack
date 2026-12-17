@@ -56,3 +56,8 @@ w repozytorium gry `rogalik` (ADR-0007 tam); to repozytorium dostaje kopię.
 
 - Skopiowano `docs/instrukcja.html` i `docs/manual.html` z rogalik (PR #14, ADR-0019): tabela pancerzy z ciężarem,
   kto co nosi, pancerze magiczne i przeklęte, zestawy z premiami, nowe znaki w legendzie, 58 osiągnięć.
+
+## 17-12-2026 ; 15:35 – Instrukcja: pierścienie, amulety i przedmioty obosieczne
+
+- Skopiowano `docs/instrukcja.html` i `docs/manual.html` z rogalik (PR #15, ADR-0020): tabele pierścieni i amuletów
+  (nowe działania, premie, obosieczne), kategoria „obosieczne”, Klejnoty Królów; poprawione dopiski profesji.

@@ -161,7 +161,7 @@
   <div class="table-wrap"><table>
     <tr><th>Profesja</th><th>Premie</th><th>Na start</th></tr>
     <tr><td><span class="g c-cyan">)</span> Wojownik</td><td>+2 obrony, +4 PŻ; mistrz broni: żadna broń nie obniża mu celności; nosi każdy pancerz</td><td>tarcza, 8 toporków do rzucania</td></tr>
-    <tr><td><span class="g c-magenta">/</span> Mag</td><td>mana i 16 czarów (patrz <a href="#czary">Czary</a>), różdżki zadają 50% więcej obrażeń; −2 PŻ</td><td>różdżka pocisku (4 ładunki), mikstura leczenia, szata maga; nosi tylko szaty</td></tr>
+    <tr><td><span class="g c-magenta">/</span> Mag</td><td>mana i 16 czarów (patrz <a href="#czary">Czary</a>), różdżki zadają 50% więcej obrażeń; −2 PŻ; nosi tylko szaty</td><td>różdżka pocisku (4 ładunki), mikstura leczenia, szata maga</td></tr>
     <tr><td><span class="g c-yellow">)</span> Łotrzyk</td><td>łuk i broń do rzucania: +2 obrażeń i +10% celności; +10 do wykrywania pułapek i ukrytych drzwi; nosi szaty i pancerze lekkie</td><td>łuk, 8 shurikenów</td></tr>
   </table></div>
   <div class="table-wrap"><table>
@@ -475,17 +475,23 @@
   <p class="dim">Antidotum i zwój oczyszczenia użyte bez zatrucia przepadają bez efektu.</p>
 
   <h3>Pierścienie <span class="g c-yellow">=</span></h3>
-  <p>Pierścień działa, dopóki jest założony. Przeklęty pierścień nie działa, a do tego odbiera punkty obrony.</p>
+  <p>Pierścień działa, dopóki jest założony. Przeklęty pierścień nie działa, a do tego odbiera punkty obrony. Pierścienie i amulety z premią (+1, +2; głębiej częściej) działają mocniej. <strong>Obosieczne</strong> („pozytywne klątwy”) dają dużą premię i karę naraz, ale nie są przeklęte i da się je zdjąć; w plecaku mają własną grupę. Obosieczne bywają też pancerze: szału (+3 obrażeń, −2 obrony), tytana (+3 obrony, −10% celności), obżarstwa i krwawej magii (+15 many, −10 PŻ). Biżuteria wchodzi w zestawy: Regalia Arcymaga i Bastion z amuletem, Strój Cienia z pierścieniem, a <strong>Klejnoty Królów</strong> to dwa pierścienie i amulet (2 części: +1 obrony i +5% celności; 3: +15 PŻ i regeneracja).</p>
   <div class="table-wrap"><table>
     <tr><th>Pierścień</th><th>Działanie</th><th class="num">Cena</th></tr>
-    <tr><td>ochrony</td><td>+1 do obrony</td><td class="num">90</td></tr>
+    <tr><td>ochrony</td><td>+1 do obrony (+1 za każdy punkt premii)</td><td class="num">90</td></tr>
     <tr><td>antidotum</td><td>od razu leczy zatrucie i chroni przed nowym</td><td class="num">80</td></tr>
     <tr><td>regeneracji</td><td>punkt życia co 3 tury zamiast co 8</td><td class="num">120</td></tr>
     <tr><td>sytości</td><td>głodniejesz dwa razy wolniej</td><td class="num">100</td></tr>
+    <tr><td>celności</td><td>+10% celności (+5% za punkt premii)</td><td class="num">100</td></tr>
+    <tr><td>siły</td><td>+2 obrażeń wręcz (+1 za punkt premii)</td><td class="num">120</td></tr>
+    <tr><td>energii</td><td>+10 many, tylko dla maga (+5 za punkt premii)</td><td class="num">90</td></tr>
+    <tr><td>szału (obosieczny)</td><td>+4 obrażeń wręcz, −2 obrony</td><td class="num">70</td></tr>
+    <tr><td>tytana (obosieczny)</td><td>+4 obrony, −10% celności</td><td class="num">70</td></tr>
+    <tr><td>zuchwałości (obosieczny)</td><td>+15% celności, −10 PŻ</td><td class="num">70</td></tr>
   </table></div>
 
   <h3>Kategorie przedmiotów</h3>
-  <p>W plecaku przedmioty są pogrupowane: <strong>zwykłe</strong>, <strong>magiczne</strong> (nierozpoznane, z działaniem albo z premią), <strong>święte</strong>, <strong>przeklęte</strong> (gdy klątwa jest już znana) i <strong>specjalne</strong>.</p>
+  <p>W plecaku przedmioty są pogrupowane: <strong>zwykłe</strong>, <strong>magiczne</strong> (nierozpoznane, z działaniem albo z premią), <strong>obosieczne</strong>, <strong>święte</strong>, <strong>przeklęte</strong> (gdy klątwa jest już znana) i <strong>specjalne</strong>.</p>
 
   <h3>Rzeczy święte i specjalne</h3>
   <div class="table-wrap"><table>
@@ -500,9 +506,14 @@
   <h3>Amulety <span class="g c-cyan">"</span></h3>
   <div class="table-wrap"><table>
     <tr><th>Amulet</th><th>Działanie</th><th class="num">Cena</th></tr>
-    <tr><td>witalności</td><td>+10 do maksymalnego życia</td><td class="num">100</td></tr>
-    <tr><td>osłony</td><td>+2 do obrony</td><td class="num">90</td></tr>
-    <tr><td>czujności</td><td>+10 do wykrywania pułapek i ukrytych drzwi; nosi szaty i pancerze lekkie</td><td class="num">80</td></tr>
+    <tr><td>witalności</td><td>+10 do maksymalnego życia (+5 za punkt premii)</td><td class="num">100</td></tr>
+    <tr><td>osłony</td><td>+2 do obrony (+1 za punkt premii)</td><td class="num">90</td></tr>
+    <tr><td>czujności</td><td>+10 do wykrywania pułapek i ukrytych drzwi (+5 za punkt premii)</td><td class="num">80</td></tr>
+    <tr><td>mocy</td><td>czary i różdżki +25% (+10% za punkt premii)</td><td class="num">130</td></tr>
+    <tr><td>bitewny</td><td>+1 obrażeń wręcz (+1 za punkt premii) i +5% celności</td><td class="num">110</td></tr>
+    <tr><td>szklanej armaty (obosieczny)</td><td>czary i różdżki +50%, −15 PŻ</td><td class="num">70</td></tr>
+    <tr><td>krwawej magii (obosieczny)</td><td>+20 many, −10 PŻ</td><td class="num">70</td></tr>
+    <tr><td>obżarstwa (obosieczny)</td><td>regeneracja jak z pierścienia, ale głodniejesz dwa razy szybciej</td><td class="num">70</td></tr>
   </table></div>
   <p class="dim">Amulety, jak pierścienie, bywają przeklęte: przeklęty nie działa i odbiera obronę.</p>
 
