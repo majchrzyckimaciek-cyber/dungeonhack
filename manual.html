@@ -161,7 +161,7 @@
   <div class="table-wrap"><table>
     <tr><th>Class</th><th>Bonuses</th><th>Starts with</th></tr>
     <tr><td><span class="g c-cyan">)</span> Warrior</td><td>+2 defense, +4 HP; weapon master: no weapon lowers their accuracy; wears any armor</td><td>shield, 8 throwing axes</td></tr>
-    <tr><td><span class="g c-magenta">/</span> Mage</td><td>mana and 16 spells (see <a href="#spells">Spells</a>), wands deal 50% more damage; −2 HP</td><td>wand of magic missile (4 charges), healing potion, mage robe; wears robes only</td></tr>
+    <tr><td><span class="g c-magenta">/</span> Mage</td><td>mana and 16 spells (see <a href="#spells">Spells</a>), wands deal 50% more damage; −2 HP; wears robes only</td><td>wand of magic missile (4 charges), healing potion, mage robe</td></tr>
     <tr><td><span class="g c-yellow">)</span> Rogue</td><td>bow and throwing weapons: +2 damage and +10% accuracy; +10 to spotting traps and hidden doors; wears robes and light armor</td><td>bow, 8 shuriken</td></tr>
   </table></div>
   <div class="table-wrap"><table>
@@ -475,17 +475,23 @@
   <p class="dim">An antidote or a scroll of purification used when you are not poisoned is wasted.</p>
 
   <h3>Rings <span class="g c-yellow">=</span></h3>
-  <p>A ring works while you wear it. A cursed ring doesn't work and takes away defense points on top of that.</p>
+  <p>A ring works while you wear it. A cursed ring doesn't work and takes away defense points on top of that. Rings and amulets with a bonus (+1, +2; more often deeper down) work stronger. <strong>Double-edged</strong> items ("positive curses") give a big bonus and a penalty at once, but they are not cursed and you can take them off; they have their own group in the backpack. Armor can be double-edged too: fury (+3 damage, −2 defense), the titan (+3 defense, −10% accuracy), gluttony and blood magic (+15 mana, −10 HP). Jewelry belongs to sets: Archmage's Regalia and Bastion with an amulet, Shadow Garb with a ring, and <strong>Kings' Jewels</strong> are two rings and an amulet (2 pieces: +1 defense and +5% accuracy; 3: +15 HP and regeneration).</p>
   <div class="table-wrap"><table>
     <tr><th>Ring</th><th>Effect</th><th class="num">Price</th></tr>
-    <tr><td>protection</td><td>+1 defense</td><td class="num">90</td></tr>
-    <tr><td>antidote</td><td>cures poison at once and protects you from new poison</td><td class="num">80</td></tr>
-    <tr><td>regeneration</td><td>a hit point every 3 turns instead of every 8</td><td class="num">120</td></tr>
+    <tr><td>protection</td><td>+1 defense (+1 per bonus point)</td><td class="num">90</td></tr>
+    <tr><td>antidote</td><td>cures poison at once and protects from new poisoning</td><td class="num">80</td></tr>
+    <tr><td>regeneration</td><td>a health point every 3 turns instead of 8</td><td class="num">120</td></tr>
     <tr><td>sustenance</td><td>you get hungry half as fast</td><td class="num">100</td></tr>
+    <tr><td>accuracy</td><td>+10% accuracy (+5% per bonus point)</td><td class="num">100</td></tr>
+    <tr><td>strength</td><td>+2 melee damage (+1 per bonus point)</td><td class="num">120</td></tr>
+    <tr><td>energy</td><td>+10 mana, mage only (+5 per bonus point)</td><td class="num">90</td></tr>
+    <tr><td>fury (double-edged)</td><td>+4 melee damage, −2 defense</td><td class="num">70</td></tr>
+    <tr><td>the titan (double-edged)</td><td>+4 defense, −10% accuracy</td><td class="num">70</td></tr>
+    <tr><td>recklessness (double-edged)</td><td>+15% accuracy, −10 HP</td><td class="num">70</td></tr>
   </table></div>
 
   <h3>Item classes</h3>
-  <p>Your backpack groups items into <strong>normal</strong>, <strong>magic</strong> (unidentified, with an effect or with a bonus), <strong>holy</strong>, <strong>cursed</strong> (once the curse is known) and <strong>special</strong>.</p>
+  <p>Your backpack groups items into <strong>normal</strong>, <strong>magic</strong> (unidentified, with an effect or with a bonus), <strong>double-edged</strong>, <strong>holy</strong>, <strong>cursed</strong> (once the curse is known) and <strong>special</strong>.</p>
 
   <h3>Holy and special items</h3>
   <div class="table-wrap"><table>
@@ -500,9 +506,14 @@
   <h3>Amulets <span class="g c-cyan">"</span></h3>
   <div class="table-wrap"><table>
     <tr><th>Amulet</th><th>Effect</th><th class="num">Price</th></tr>
-    <tr><td>vitality</td><td>+10 maximum health</td><td class="num">100</td></tr>
-    <tr><td>warding</td><td>+2 defense</td><td class="num">90</td></tr>
-    <tr><td>vigilance</td><td>+10 to spotting traps and hidden doors; wears robes and light armor</td><td class="num">80</td></tr>
+    <tr><td>vitality</td><td>+10 maximum health (+5 per bonus point)</td><td class="num">100</td></tr>
+    <tr><td>warding</td><td>+2 defense (+1 per bonus point)</td><td class="num">90</td></tr>
+    <tr><td>vigilance</td><td>+10 to spotting traps and hidden doors (+5 per bonus point)</td><td class="num">80</td></tr>
+    <tr><td>power</td><td>spells and wands +25% (+10% per bonus point)</td><td class="num">130</td></tr>
+    <tr><td>battle</td><td>+1 melee damage (+1 per bonus point) and +5% accuracy</td><td class="num">110</td></tr>
+    <tr><td>the glass cannon (double-edged)</td><td>spells and wands +50%, −15 HP</td><td class="num">70</td></tr>
+    <tr><td>blood magic (double-edged)</td><td>+20 mana, −10 HP</td><td class="num">70</td></tr>
+    <tr><td>gluttony (double-edged)</td><td>regeneration like the ring, but you get hungry twice as fast</td><td class="num">70</td></tr>
   </table></div>
   <p class="dim">Like rings, amulets can be cursed: a cursed one doesn't work and takes away defense.</p>
 
