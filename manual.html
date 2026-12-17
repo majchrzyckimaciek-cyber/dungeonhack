@@ -124,6 +124,7 @@
     <a href="#chests">Chests</a>
     <a href="#merchant">Merchant</a>
     <a href="#quests">Quests</a>
+    <a href="#npcs">People in the dungeon</a>
     <a href="#regions">Regions</a>
     <a href="#monsters">Monsters</a>
     <a href="#loot">Loot</a>
@@ -256,9 +257,10 @@
     <li><span class="g c-white">!</span> holy water</li>
     <li><span class="g c-yellow">*</span> Holy Hand Grenade</li>
     <li><span class="g c-brown">(</span> extra backpack</li>
-    <li><span class="g c-brown">&amp;</span> quest parcel</li>
+    <li><span class="g c-brown">&amp;</span> quest parcel, <span class="g c-cyan">&amp;</span> ghost's relic</li>
     <li><span class="g c-brown">~</span> chest</li>
     <li><span class="g c-yellow">@</span> wandering merchant (yellow; you are white)</li>
+    <li><span class="g c-red">@</span> <span class="g c-cyan">@</span> <span class="g c-gray">@</span> <span class="g c-magenta">@</span> people in the dungeon: wounded, prisoner, ghost, shady figure</li>
     <li><span class="g c-cyan">^</span> trap (once spotted)</li>
   </ul>
   <p>Pick items up by walking over them. Your backpack holds 25 items, including the ones you wear; when it is full, items stay on the ground and you can't buy anything in shops. Gold takes no space and goes straight into your purse. Letters are monsters – the full list is in <a href="#monsters">Monsters</a>.</p>
@@ -531,6 +533,19 @@
     <li><strong>Alignment.</strong> Lawful heroes get more deliveries and vows, chaotic ones more races and champions, neutral ones more acquisitions and caches. Evil heroes earn half as much gold again, good ones one extra reputation point.</li>
     <li><strong>Failure</strong> (broken or spoiled parcel, lateness, broken vow) and abandoning cost nothing but the parcel.</li>
   </ul>
+</section>
+
+<section id="npcs">
+  <h2>People in the dungeon</h2>
+  <p>On about one level in five (from level 2) that has no merchant, someone is waiting: an <span class="g c-white">@</span> in a colour other than the merchant's. Walk into them to talk (or press <span class="btn">Talk</span> while they stand next to you) – talking uses no turn and opens the quest sheet with their request. Their quests count towards the limit of 3.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Person</th><th>Request</th><th>Variants</th></tr>
+    <tr><td><span class="g c-red">@</span> Wounded adventurer</td><td>hand them the right thing (standing next to them); in thanks you get gold, an item, reputation and all the level's traps revealed</td><td>potion of healing or holy water; antidote, purification or holy water; food (not rotten meat)</td></tr>
+    <tr><td><span class="g c-cyan">@</span> Prisoner</td><td>guarded by two monsters; once accepted he follows you – lead him off by the stairs (up or down) while he is within 2 squares; walking into him swaps places; the reward waits with a guild merchant</td><td>hungry (hand him food first), frail (half the hit points). Monsters next to the prisoner can kill him</td></tr>
+    <tr><td><span class="g c-gray">@</span> Ghost – riddle</td><td>sets out three chests <span class="g c-brown">~</span>: the treasure, a mimic and a trap; open the one the clue points to. A wrong chest ends the riddle</td><td>treasure closest to the ghost, farthest from it, farthest north, farthest south</td></tr>
+    <tr><td><span class="g c-gray">@</span> Ghost – relic</td><td>recover the relic <span class="g c-cyan">&amp;</span>; return it to the ghost (gold, item, reputation) or sell it to a guild merchant for double gold and no reputation</td><td>guarded by monsters or lying on a trap</td></tr>
+    <tr><td><span class="g c-magenta">@</span> Shady figure</td><td>evil characters only: a delivery, acquisition or champion for double gold but no reputation; vanishes once you take the job</td><td>as with merchants</td></tr>
+  </table></div>
 </section>
 
 <section id="regions">
