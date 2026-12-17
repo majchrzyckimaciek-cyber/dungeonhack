@@ -15,3 +15,9 @@ w repozytorium gry `rogalik` (ADR-0007 tam); to repozytorium dostaje kopię.
 
 - Zadanie: synchronizacja strony z `rogalik/docs` po dodaniu wędrownego handlarza (rogalik PR 4, ADR-0010 w rogalik).
 - Wykonane: skopiowane `instrukcja.html` i `manual.html` z `rogalik/docs` (sekcja „Wędrowny handlarz” / „Wandering merchant”, `@` w legendzie).
+
+## 17-12-2026 ; 01:55 – Instrukcja: zadania
+
+- Zadanie: synchronizacja strony z `rogalik/docs` po dodaniu zadań, etap 1 (rogalik PR 6, ADR-0011 w rogalik).
+- Wykonane: skopiowane `instrukcja.html` i `manual.html` z `rogalik/docs` (sekcja „Zadania” / „Quests”, `&` w legendzie,
+  55 osiągnięć w 7 grupach). `index.html` i `privacy.html` bez zmian.

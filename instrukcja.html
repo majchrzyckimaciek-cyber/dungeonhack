@@ -123,6 +123,7 @@
     <a href="#pulapki">Pułapki</a>
     <a href="#skrzynie">Skrzynie</a>
     <a href="#handlarz">Handlarz</a>
+    <a href="#zadania">Zadania</a>
     <a href="#obszary">Obszary</a>
     <a href="#potwory">Potwory</a>
     <a href="#lupy">Łupy</a>
@@ -255,6 +256,7 @@
     <li><span class="g c-white">!</span> woda święcona</li>
     <li><span class="g c-yellow">*</span> Święty Granat</li>
     <li><span class="g c-brown">(</span> dodatkowy plecak</li>
+    <li><span class="g c-brown">&amp;</span> przesyłka zadania</li>
     <li><span class="g c-brown">~</span> skrzynia</li>
     <li><span class="g c-yellow">@</span> wędrowny handlarz (żółty; ty jesteś biały)</li>
     <li><span class="g c-cyan">^</span> pułapka (gdy wykryta)</li>
@@ -507,7 +509,28 @@
     <li><strong>Lepszy towar głębiej.</strong> Do tego 4–6 losowych rzeczy: broń, pancerze, biżuteria, różdżki, zwoje. Wszystko jest rozpoznane i bez klątwy, a broń i pancerz mają premię wyższą niż te w lochu (rośnie co 50 poziomów). Od poziomu 10 bywa dodatkowy plecak i woda święcona, od 25 Święty Granat.</li>
     <li><strong>Ceny.</strong> Handlarz liczy cenę sklepu z miasta plus 1% za każdy poziom głębokości, ale najwyżej dwa razy tyle (od poziomu 100). Skupuje każdy przedmiot oprócz złota za połowę ceny sklepu.</li>
   </ul>
-  <p>Wkrótce handlarz będzie też dawał zadania.</p>
+  <p>Handlarz zleca też <a href="#zadania">zadania</a>, a dzięki reputacji w gildii sprzedaje taniej.</p>
+</section>
+
+<section id="zadania">
+  <h2>Zadania</h2>
+  <p>Wędrowni handlarze należą do <strong>gildii kupców</strong> i zlecają zadania: w arkuszu handlarza naciśnij <span class="btn">Zadania</span>. Każdy z trzech sklepów w mieście ma też jeden <strong>kontrakt</strong> na całą wyprawę (przycisk <span class="btn">Zadania</span> w arkuszu sklepu). Możesz mieć najwyżej <strong>3 zadania naraz</strong>; wszystkie widać w <span class="btn">Opcje</span> → <span class="btn">Dziennik zadań</span>, gdzie można je też porzucić. Przyjęcie, rozliczenie i porzucenie nie zużywają tury.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Rodzaj</th><th>Co zrobić</th><th>Utrudnienia</th></tr>
+    <tr><td>Dostawa</td><td>zanieś przesyłkę <span class="g c-brown">&amp;</span> do handlarza na wskazanym poziomie lub głębiej</td><td>krucha (pęka w pułapce ze strzałką i w dole), psująca się (termin), zapieczętowana (nie da się jej upuścić)</td></tr>
+    <tr><td>Zdobycie</td><td>przynieś przedmiot danego rodzaju</td><td>nierozpoznany (nie identyfikuj go!) albo przeklęty ze znaną klątwą (zwój identyfikacji, nie zakładaj)</td></tr>
+    <tr><td>Wyróżniony potwór</td><td>pokonaj jednego potwora na wskazanym poziomie; po zejściu usłyszysz ostrzeżenie, a po śmierci zawsze zostawia łup</td><td>opancerzony (2× życie), wściekły (1,5× obrażenia), jadowity (zatruwa co 4. trafieniem)</td></tr>
+    <tr><td>Skrytka</td><td>znajdź ukrytą skrzynię; po zejściu mapa skarbu odsłania jej okolicę, a skrytkę wykrywasz jak ukryte drzwi (albo zwojem mapy)</td><td>strzeżona, z pułapką, ukryta bez mapy</td></tr>
+    <tr><td>Wyścig</td><td>dotrzyj na poziom przed terminem (300 tur na poziom)</td><td>ostry termin (150 tur na poziom), bez odwrotu (schody w górę przerywają zadanie)</td></tr>
+    <tr><td>Ślubowanie</td><td>dotrzymaj ślubu aż do wskazanego poziomu</td><td>bez mięsa i ryb, bez mikstur, bez uruchomionej pułapki</td></tr>
+  </table></div>
+  <ul>
+    <li><strong>Rozliczenie.</strong> Nagrodę odbierasz u <strong>dowolnego</strong> handlarza gildii, nie tylko u zleceniodawcy; kontrakt także w jego sklepie. Dostawę rozlicza tylko handlarz na poziomie celu lub głębszym. Skrytka rozlicza się sama, gdy ją otworzysz.</li>
+    <li><strong>Nagrody.</strong> Złoto, przedmiot lepszy niż u handlarza (rozpoznany, bez klątwy) i reputacja w gildii. Kontrakty z miasta płacą podwójnie.</li>
+    <li><strong>Reputacja.</strong> Daje rabat u wędrownych handlarzy: 5% od 3 punktów, 10% od 6, 15% od 10.</li>
+    <li><strong>Charakter.</strong> Praworządni częściej dostają dostawy i śluby, chaotyczni wyścigi i potwory, neutralni zdobycie i skrytki. Zły charakter dostaje półtora raza więcej złota, dobry punkt reputacji więcej.</li>
+    <li><strong>Porażka</strong> (rozbita lub zepsuta przesyłka, spóźnienie, złamany ślub) i porzucenie nie kosztują nic poza przesyłką.</li>
+  </ul>
 </section>
 
 <section id="obszary">
@@ -586,7 +609,7 @@
 
 <section id="osiagniecia">
   <h2>Osiągnięcia</h2>
-  <p>W grze jest 50 osiągnięć w sześciu grupach: zejście, walka, przetrwanie, przedmioty i magia, handel oraz wyprawy. Część zdobywasz od razu (pierwsza krew, pierwszy zakup), część wymaga wielu wypraw (500 zabitych potworów), a kilka – nietypowej gry (zejść na poziom 3, nikogo nie zabijając). Za zdobyte osiągnięcie na górze ekranu pojawia się baner.</p>
+  <p>W grze jest 55 osiągnięć w siedmiu grupach: zejście, walka, przetrwanie, przedmioty i magia, handel, wyprawy oraz zadania. Część zdobywasz od razu (pierwsza krew, pierwszy zakup), część wymaga wielu wypraw (500 zabitych potworów), a kilka – nietypowej gry (zejść na poziom 3, nikogo nie zabijając). Za zdobyte osiągnięcie na górze ekranu pojawia się baner.</p>
   <p>Postęp liczy się przez wszystkie wyprawy i nie przepada po śmierci. Pełną listę, razem z licznikami („37/50”), znajdziesz na ekranie startowym pod przyciskiem <span class="btn">Osiągnięcia</span>.</p>
 </section>
 
