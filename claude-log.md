@@ -46,3 +46,8 @@ w repozytorium gry `rogalik` (ADR-0007 tam); to repozytorium dostaje kopię.
 
 - Skopiowano `docs/instrukcja.html` i `docs/manual.html` z rogalik (PR #12, ADR-0017): sekcja Ciemność i światło,
   pochodnia w legendzie, czar Pochodnia w tabeli czarów, 16 czarów maga.
+
+## 17-12-2026 ; 13:35 – Instrukcja: broń wojownika
+
+- Skopiowano `docs/instrukcja.html` i `docs/manual.html` z rogalik (PR #13, ADR-0018): 7 nowych broni w legendzie
+  i tabeli broni, broń dwuręczna i ciężka broń, wojownik jako mistrz broni.
