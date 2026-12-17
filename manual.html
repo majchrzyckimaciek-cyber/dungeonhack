@@ -160,9 +160,9 @@
   <p>Every new expedition starts with choosing a class and a race. The differences are small, but they change how you play. The character creation screen shows your starting stats.</p>
   <div class="table-wrap"><table>
     <tr><th>Class</th><th>Bonuses</th><th>Starts with</th></tr>
-    <tr><td><span class="g c-cyan">)</span> Warrior</td><td>+2 defense, +4 HP; weapon master: no weapon lowers their accuracy</td><td>shield, 8 throwing axes</td></tr>
-    <tr><td><span class="g c-magenta">/</span> Mage</td><td>mana and 16 spells (see <a href="#spells">Spells</a>), wands deal 50% more damage; −2 HP</td><td>wand of magic missile (4 charges), healing potion, mage robe</td></tr>
-    <tr><td><span class="g c-yellow">)</span> Rogue</td><td>bow and throwing weapons: +2 damage and +10% accuracy; +10 to spotting traps and hidden doors</td><td>bow, 8 shuriken</td></tr>
+    <tr><td><span class="g c-cyan">)</span> Warrior</td><td>+2 defense, +4 HP; weapon master: no weapon lowers their accuracy; wears any armor</td><td>shield, 8 throwing axes</td></tr>
+    <tr><td><span class="g c-magenta">/</span> Mage</td><td>mana and 16 spells (see <a href="#spells">Spells</a>), wands deal 50% more damage; −2 HP</td><td>wand of magic missile (4 charges), healing potion, mage robe; wears robes only</td></tr>
+    <tr><td><span class="g c-yellow">)</span> Rogue</td><td>bow and throwing weapons: +2 damage and +10% accuracy; +10 to spotting traps and hidden doors; wears robes and light armor</td><td>bow, 8 shuriken</td></tr>
   </table></div>
   <div class="table-wrap"><table>
     <tr><th>Race</th><th>Bonuses</th></tr>
@@ -264,6 +264,17 @@
     <li><span class="g c-dgray">[</span> boots</li>
     <li><span class="g c-green">[</span> cloak</li>
     <li><span class="g c-magenta">[</span> mage robe</li>
+    <li><span class="g c-red">[</span> battle robe</li>
+    <li><span class="g c-blue">[</span> archmage robe</li>
+    <li><span class="g c-yellow">[</span> runic robe</li>
+    <li><span class="g c-brown">[</span> studded leather</li>
+    <li><span class="g c-green">[</span> elven mail</li>
+    <li><span class="g c-red">[</span> dragonhide armor</li>
+    <li><span class="g c-green">[</span> scale mail</li>
+    <li><span class="g c-white">[</span> full plate</li>
+    <li><span class="g c-magenta">[</span> dragon plate</li>
+    <li><span class="g c-dgray">[</span> tower shield</li>
+    <li><span class="g c-white">[</span> great helm</li>
     <li><span class="g c-cyan">"</span> amulet</li>
     <li><span class="g c-red">)</span> throwing axe</li>
     <li><span class="g c-white">)</span> shuriken</li>
@@ -381,11 +392,38 @@
     <tr><td><span class="g c-brown">)</span></td><td>maul</td><td>7–15</td><td>two-handed; accuracy −10; from level 15</td><td class="num">220</td></tr>
   </table></div>
   <div class="table-wrap"><table>
-    <tr><th></th><th>Armor</th><th>Defense</th><th>Notes</th><th class="num">Price</th></tr>
-    <tr><td><span class="g c-gray">[</span></td><td>leather armor</td><td>2</td><td></td><td class="num">50</td></tr>
-    <tr><td><span class="g c-white">[</span></td><td>chain mail</td><td>4</td><td>accuracy −5; in the dungeon from level 2</td><td class="num">100</td></tr>
-    <tr><td><span class="g c-cyan">[</span></td><td>plate armor</td><td>6</td><td>accuracy −10; in the dungeon from level 4</td><td class="num">180</td></tr>
-    <tr><td><span class="g c-brown">[</span></td><td>shield</td><td>1</td><td>not together with a bow</td><td class="num">30</td></tr>
+    <tr><th></th><th>Armor</th><th>Weight</th><th>Defense</th><th>Notes</th><th class="num">Price</th></tr>
+    <tr><td><span class="g c-magenta">[</span></td><td>mage robe</td><td>robe</td><td>1</td><td>wands and spells +25%; from level 2</td><td class="num">60</td></tr>
+    <tr><td><span class="g c-red">[</span></td><td>battle robe</td><td>robe</td><td>2</td><td>from level 4</td><td class="num">50</td></tr>
+    <tr><td><span class="g c-blue">[</span></td><td>archmage robe</td><td>robe</td><td>2</td><td>wands and spells +40%; from level 10</td><td class="num">160</td></tr>
+    <tr><td><span class="g c-yellow">[</span></td><td>runic robe</td><td>robe</td><td>4</td><td>wands and spells +25%; from level 25</td><td class="num">300</td></tr>
+    <tr><td><span class="g c-gray">[</span></td><td>leather armor</td><td>light</td><td>2</td><td></td><td class="num">50</td></tr>
+    <tr><td><span class="g c-brown">[</span></td><td>studded leather</td><td>light</td><td>3</td><td>from level 3</td><td class="num">80</td></tr>
+    <tr><td><span class="g c-green">[</span></td><td>elven mail</td><td>light</td><td>4</td><td>no accuracy penalty; from level 10</td><td class="num">220</td></tr>
+    <tr><td><span class="g c-red">[</span></td><td>dragonhide armor</td><td>light</td><td>6</td><td>from level 30</td><td class="num">450</td></tr>
+    <tr><td><span class="g c-white">[</span></td><td>chain mail</td><td>heavy</td><td>4</td><td>accuracy −5; from level 2</td><td class="num">100</td></tr>
+    <tr><td><span class="g c-green">[</span></td><td>scale mail</td><td>heavy</td><td>5</td><td>accuracy −5; from level 3</td><td class="num">140</td></tr>
+    <tr><td><span class="g c-cyan">[</span></td><td>plate mail</td><td>heavy</td><td>6</td><td>accuracy −10; from level 4</td><td class="num">180</td></tr>
+    <tr><td><span class="g c-white">[</span></td><td>full plate</td><td>heavy</td><td>8</td><td>accuracy −10; from level 12</td><td class="num">300</td></tr>
+    <tr><td><span class="g c-magenta">[</span></td><td>dragon plate</td><td>heavy</td><td>10</td><td>accuracy −10; from level 30</td><td class="num">550</td></tr>
+    <tr><td><span class="g c-brown">[</span></td><td>shield</td><td>light</td><td>1</td><td>not with two-handed weapons</td><td class="num">30</td></tr>
+    <tr><td><span class="g c-dgray">[</span></td><td>tower shield</td><td>heavy</td><td>3</td><td>accuracy −5; not with two-handed weapons; from level 6</td><td class="num">70</td></tr>
+    <tr><td><span class="g c-blue">[</span></td><td>helmet</td><td>light</td><td>1</td><td></td><td class="num">25</td></tr>
+    <tr><td><span class="g c-white">[</span></td><td>great helm</td><td>heavy</td><td>2</td><td>from level 5</td><td class="num">55</td></tr>
+  </table></div>
+  <h3>Who wears what</h3>
+  <p>The mage wears only robes and clothing (robes, diadem, gloves, boots, cloak). The rogue also wears light armor, and the warrior wears everything, heavy armor included. Anyone can wear gloves, boots, a cloak and a diadem. Armor that is too heavy can't be put on (this takes no turn), and the backpack marks it "too heavy for your profession".</p>
+  <h3>Magical and cursed armor</h3>
+  <p>Armor you find may be enchanted (one in five, holy armor more often). The enchantment works as soon as you put it on, even before identification, which reveals its name, e.g. "chain mail of vitality": vitality (+10 HP), arcana (+5 mana and spells +15%), precision (+5%), regeneration, poison resistance, vigilance (+10 to detection), sustenance, warding (+1 defense). Besides its negative bonus, cursed armor carries a curse half the time: frailty (−10 HP), clumsiness (−10% accuracy), hunger (you get hungry twice as fast), vulnerability (−2 defense) or draining (−10 mana, spells −20%). A scroll of remove curse lifts it together with the curse. Enchanted armor costs 60 gold more; merchants sell enchanted pieces too.</p>
+  <h3>Sets</h3>
+  <p>From level 5 a piece of armor may belong to a set (its name in «quotes», never cursed). Bonuses start at 2 worn pieces and add up; the backpack shows your progress ("Bastion 2/4").</p>
+  <div class="table-wrap"><table>
+    <tr><th>Set</th><th>Pieces</th><th>Bonuses</th></tr>
+    <tr><td>Archmage's Regalia (mage)</td><td>archmage robe, diadem, cloak, boots</td><td>2: +10 mana; 3: spells and wands +25%; 4: +2 defense and regeneration</td></tr>
+    <tr><td>Shadow Garb (rogue)</td><td>studded leather, gloves, boots, cloak</td><td>2: +5% accuracy; 3: +10 to detection; 4: +10% accuracy and poison resistance</td></tr>
+    <tr><td>Bastion (warrior)</td><td>full plate, great helm, tower shield, gloves</td><td>2: +2 defense; 3: +15 HP; 4: +2 defense and regeneration</td></tr>
+    <tr><td>Dragonscale (rogue, warrior)</td><td>dragonhide armor or dragon plate, helmet, shield</td><td>2: +20 HP; 3: +3 defense and poison resistance</td></tr>
+    <tr><td>Wanderer's Gear (anyone)</td><td>cloak, boots, gloves</td><td>2: sustenance; 3: +10 HP and +5 to detection</td></tr>
   </table></div>
   <h3>More equipment</h3>
   <div class="table-wrap"><table>
@@ -395,7 +433,6 @@
     <tr><td><span class="g c-red">[</span></td><td>gloves</td><td>hands</td><td>+1 defense, +5% accuracy</td><td class="num">25</td></tr>
     <tr><td><span class="g c-dgray">[</span></td><td>boots</td><td>feet</td><td>+1 defense</td><td class="num">25</td></tr>
     <tr><td><span class="g c-green">[</span></td><td>cloak</td><td>cloak</td><td>+1 defense</td><td class="num">30</td></tr>
-    <tr><td><span class="g c-magenta">[</span></td><td>mage robe</td><td>body (instead of armor)</td><td>+1 defense, wands +25% damage, no accuracy penalty</td><td class="num">60</td></tr>
     <tr><td><span class="g c-cyan">"</span></td><td>amulet</td><td>neck</td><td>see <a href="#magic">Magic</a></td><td class="num">80–100</td></tr>
   </table></div>
   <p>You can wear two rings at once (one on each hand); a third replaces the first. A diadem and a mage robe each make wands 25% stronger, on top of the mage's own bonus.</p>
@@ -465,7 +502,7 @@
     <tr><th>Amulet</th><th>Effect</th><th class="num">Price</th></tr>
     <tr><td>vitality</td><td>+10 maximum health</td><td class="num">100</td></tr>
     <tr><td>warding</td><td>+2 defense</td><td class="num">90</td></tr>
-    <tr><td>vigilance</td><td>+10 to spotting traps and hidden doors</td><td class="num">80</td></tr>
+    <tr><td>vigilance</td><td>+10 to spotting traps and hidden doors; wears robes and light armor</td><td class="num">80</td></tr>
   </table></div>
   <p class="dim">Like rings, amulets can be cursed: a cursed one doesn't work and takes away defense.</p>
 
@@ -728,7 +765,7 @@
 
 <section id="achievements">
   <h2>Achievements</h2>
-  <p>There are 57 achievements in seven groups: descent, combat, survival, items and magic, trade, expeditions, and quests. Some come right away (first blood, first purchase), some take many expeditions (500 monsters slain), and a few need an unusual playstyle (reaching level 3 without killing anyone). A banner appears at the top of the screen when you unlock one.</p>
+  <p>There are 58 achievements in seven groups: descent, combat, survival, items and magic, trade, expeditions, and quests. Some come right away (first blood, first purchase), some take many expeditions (500 monsters slain), and a few need an unusual playstyle (reaching level 3 without killing anyone). A banner appears at the top of the screen when you unlock one.</p>
   <p>Progress counts across all your expeditions and is kept when you die. The full list, with counters ("37/50"), is on the start screen under <span class="btn">Achievements</span>.</p>
 </section>
 
