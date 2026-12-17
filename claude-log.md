@@ -36,3 +36,8 @@ w repozytorium gry `rogalik` (ADR-0007 tam); to repozytorium dostaje kopię.
 
 - Skopiowano `docs/instrukcja.html` i `docs/manual.html` z rogalik (PR #9, ADR-0014): sekcja Czary i zwoje czarów,
   mikstura many, legenda zwoju czaru, opis maga.
+
+## 17-12-2026 ; 13:10 – Instrukcja: powrót do miasta i otoczenie
+
+- Skopiowano `docs/instrukcja.html` i `docs/manual.html` z rogalik (PR #11, ADR-0015, ADR-0016): sekcje Powrót do
+  miasta i Otoczenie, zwój powrotu w tabeli zwojów, nowe znaki w legendzie terenu.

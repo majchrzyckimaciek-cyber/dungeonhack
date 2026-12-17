@@ -127,6 +127,8 @@
     <a href="#zadania">Zadania</a>
     <a href="#postacie">Postacie w lochu</a>
     <a href="#kapliczki">Kapliczki i łańcuchy</a>
+    <a href="#powrot">Powrót do miasta</a>
+    <a href="#otoczenie">Otoczenie</a>
     <a href="#obszary">Obszary</a>
     <a href="#potwory">Potwory</a>
     <a href="#lupy">Łupy</a>
@@ -225,6 +227,14 @@
     <li><span class="g c-white">&gt;</span> schody w dół</li>
     <li><span class="g c-white">&lt;</span> schody w górę</li>
     <li><span class="g c-green">#</span> drzewo (w mieście)</li>
+    <li><span class="g c-cyan">◊</span> kapliczka przeniesienia</li>
+    <li><span class="g c-green">"</span> mech, <span class="g c-magenta">"</span> grzybnia</li>
+    <li><span class="g c-blue">~</span> płytka woda</li>
+    <li><span class="g c-cyan">.</span> lód</li>
+    <li><span class="g c-gray">`</span> gruz</li>
+    <li><span class="g c-white">,</span> kości, <span class="g c-dgray">,</span> popiół</li>
+    <li><span class="g c-white">"</span> pajęczyna</li>
+    <li><span class="g c-blue">{</span> fontanna</li>
     <li><span class="g c-brown">1</span> zbrojmistrz</li>
     <li><span class="g c-blue">2</span> alchemik</li>
     <li><span class="g c-magenta">3</span> sklep magiczny</li>
@@ -407,6 +417,7 @@
     <tr><td>oczyszczenia</td><td>usuwa zatrucie</td><td class="num">20</td></tr>
     <tr><td>mapowania</td><td>odkrywa plan całego poziomu</td><td class="num">35</td></tr>
     <tr><td>zdjęcia klątwy</td><td>zdejmuje klątwy ze wszystkich rzeczy w plecaku</td><td class="num">40</td></tr>
+    <tr><td>powrotu</td><td>w lochu po 5 turach zabiera do miasta, w mieście od razu z powrotem (patrz <a href="#powrot">Powrót do miasta</a>)</td><td class="num">60</td></tr>
   </table></div>
   <p class="dim">Antidotum i zwój oczyszczenia użyte bez zatrucia przepadają bez efektu.</p>
 
@@ -507,7 +518,7 @@
   <ul>
     <li>Każdy sklep skupuje tylko swoje rodzaje towarów i płaci <strong>połowę ceny</strong>.</li>
     <li>Sprzedane rzeczy trafiają na półkę i można je potem odkupić. Towar zostaje w sklepie między wizytami.</li>
-    <li>W sprzedaży jest zawsze co najmniej mikstura leczenia, zwój identyfikacji i zwój zdjęcia klątwy – resztę towaru sklep losuje na początku gry.</li>
+    <li>W sprzedaży jest zawsze co najmniej mikstura leczenia, zwój identyfikacji, zwój zdjęcia klątwy i zwój powrotu – resztę towaru sklep losuje na początku gry.</li>
     <li>Racja żywności kosztuje 10 zł; ceny reszty jedzenia są w tabeli w części <a href="#glod">Głód</a>.</li>
   </ul>
 </section>
@@ -596,6 +607,23 @@
     <li><strong>Boss obszaru</strong> – pokonaj go na dowolnym poziomie i odbierz u handlarza podwójną nagrodę z <strong>unikatowym łupem</strong> (przedmiot z premią +3).</li>
   </ol>
   <p>Ukończony łańcuch i dotrzymany ślub z kapliczki dają po osiągnięciu.</p>
+</section>
+
+<section id="powrot">
+  <h2>Powrót do miasta</h2>
+  <p><strong>Zwój powrotu</strong> (alchemik ma go zawsze, 60 zł; w lochu bywa wśród nierozpoznanych zwojów) przeczytany w lochu zaczyna odliczanie: po 5 turach magia zabiera cię do miasta, obok schodów. Poziom, z którego wróciłeś, staje się <strong>punktem powrotu</strong>. Przeczytany w mieście zwój od razu zabiera cię z powrotem na ten poziom (bez punktu powrotu – na najgłębszy odwiedzony). Drugi zwój przeczytany w trakcie odliczania przerywa powrót.</p>
+  <p>Na poziomach 15, 30, 45… blisko schodów w górę stoi <strong>kapliczka przeniesienia</strong> <span class="g c-cyan">◊</span>; druga stoi w mieście obok schodów. Wejdź na kapliczkę w lochu, by ją obudzić. Stojąc na kapliczce, naciśnij <strong>PRZENIEŚ</strong> i wybierz cel: miasto albo dowolną obudzoną kapliczkę. Przeniesienie kosztuje <strong>1 zł</strong> i turę.</p>
+  <p class="dim">Opuszczenie poziomu magią liczy się jak odwrót (łamie wyścig „bez odwrotu”), a jeniec nie przenosi się razem z tobą.</p>
+</section>
+
+<section id="otoczenie">
+  <h2>Otoczenie</h2>
+  <p>Każdy obszar lochu ma własny wystrój: w Zalanych grotach rozlewa się woda, w Kryptach leżą kości i stoją kolumny, w Grzybowych głębinach rośnie grzybnia, w Kuźniach zalega popiół, Lodowe korytarze skuwa lód, a Pajęcze miasto oplatają pajęczyny. Mech, grzybnia, płytka woda, lód, gruz, kości i popiół to zwykłe podłoże – chodzi się po nich jak po podłodze.</p>
+  <ul>
+    <li><strong>Pajęczyna</strong> <span class="g c-white">"</span> zagradza przejście; wejdź w nią, by ją rozerwać (zajmuje turę). Potwory jej nie przejdą.</li>
+    <li><strong>Fontanna</strong> <span class="g c-blue">{</span>: wejdź w nią, by się napić (raz, potem wysycha). Woda bywa orzeźwiająca (+30% życia), sycąca, zwykła, kryje monety, bywa zatruta (chroni pierścień antidotum) albo pokazuje okolicę.</li>
+  </ul>
+  <p class="dim">Wystrój nigdy nie odcina drogi do schodów w dół.</p>
 </section>
 
 <section id="obszary">
