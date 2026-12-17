@@ -21,3 +21,8 @@ w repozytorium gry `rogalik` (ADR-0007 tam); to repozytorium dostaje kopię.
 - Zadanie: synchronizacja strony z `rogalik/docs` po dodaniu zadań, etap 1 (rogalik PR 6, ADR-0011 w rogalik).
 - Wykonane: skopiowane `instrukcja.html` i `manual.html` z `rogalik/docs` (sekcja „Zadania” / „Quests”, `&` w legendzie,
   55 osiągnięć w 7 grupach). `index.html` i `privacy.html` bez zmian.
+
+## 17-12-2026 ; 01:35 – Instrukcja: postacie w lochu
+
+- Skopiowano `instrukcja.html` i `manual.html` z `rogalik/docs` po scaleniu rogalik PR #7 (zadania, etap 2):
+  sekcja „Postacie w lochu” / „People in the dungeon”, legenda (`@` postaci, relikwia `&`).
