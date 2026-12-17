@@ -123,6 +123,7 @@
     <a href="#traps">Traps</a>
     <a href="#chests">Chests</a>
     <a href="#merchant">Merchant</a>
+    <a href="#quests">Quests</a>
     <a href="#regions">Regions</a>
     <a href="#monsters">Monsters</a>
     <a href="#loot">Loot</a>
@@ -255,6 +256,7 @@
     <li><span class="g c-white">!</span> holy water</li>
     <li><span class="g c-yellow">*</span> Holy Hand Grenade</li>
     <li><span class="g c-brown">(</span> extra backpack</li>
+    <li><span class="g c-brown">&amp;</span> quest parcel</li>
     <li><span class="g c-brown">~</span> chest</li>
     <li><span class="g c-yellow">@</span> wandering merchant (yellow; you are white)</li>
     <li><span class="g c-cyan">^</span> trap (once spotted)</li>
@@ -507,7 +509,28 @@
     <li><strong>Better goods deeper down.</strong> On top of that, 4–6 random items: weapons, armour, jewellery, wands, scrolls. Everything is identified and free of curses, and weapons and armour carry a higher bonus than those found in the dungeon (it grows every 50 levels). From level 10 he may have an extra backpack and holy water, from level 25 a Holy Hand Grenade.</li>
     <li><strong>Prices.</strong> The merchant charges the town shop price plus 1% per dungeon level, but never more than double (reached at level 100). He buys any item except gold for half the shop price.</li>
   </ul>
-  <p>Soon the merchant will also hand out quests.</p>
+  <p>The merchant also hands out <a href="#quests">quests</a>, and guild reputation makes him cheaper.</p>
+</section>
+
+<section id="quests">
+  <h2>Quests</h2>
+  <p>Wandering merchants belong to a <strong>merchants' guild</strong> and hand out quests: press <span class="btn">Quests</span> on the merchant sheet. Each of the three town shops also has one <strong>contract</strong> for the whole expedition (the <span class="btn">Quests</span> button on the shop sheet). You can hold at most <strong>3 quests at once</strong>; all of them are in <span class="btn">Options</span> → <span class="btn">Quest log</span>, where you can also abandon them. Accepting, collecting and abandoning use no turn.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Kind</th><th>What to do</th><th>Twists</th></tr>
+    <tr><td>Delivery</td><td>take the parcel <span class="g c-brown">&amp;</span> to a merchant on the given level or deeper</td><td>fragile (breaks in a dart trap or a pit), perishable (deadline), sealed (can't be dropped)</td></tr>
+    <tr><td>Acquisition</td><td>bring an item of the given kind</td><td>unidentified (don't identify it!) or cursed with the curse known (scroll of identify, don't wear it)</td></tr>
+    <tr><td>Champion</td><td>defeat one monster on the given level; you hear a warning when you arrive, and it always drops loot</td><td>armoured (2× hit points), fierce (1.5× damage), venomous (poisons one hit in four)</td></tr>
+    <tr><td>Cache</td><td>find a hidden chest; on arrival the treasure map reveals the area around it, and you spot the cache like a secret door (or with a scroll of mapping)</td><td>guarded, trapped, hidden with no map</td></tr>
+    <tr><td>Race</td><td>reach the level before the deadline (300 turns per level)</td><td>tight deadline (150 turns per level), no retreat (stairs up end the quest)</td></tr>
+    <tr><td>Vow</td><td>keep a vow until you reach the given level</td><td>no meat or fish, no potions, no trap set off</td></tr>
+  </table></div>
+  <ul>
+    <li><strong>Collecting.</strong> Collect the reward from <strong>any</strong> guild merchant, not just the one who gave the quest; a contract also at its shop. A delivery is collected only by a merchant on the target level or deeper. A cache pays out as soon as you open it.</li>
+    <li><strong>Rewards.</strong> Gold, an item better than the merchant's (identified, never cursed) and guild reputation. Town contracts pay double.</li>
+    <li><strong>Reputation.</strong> Gives a discount at wandering merchants: 5% from 3 points, 10% from 6, 15% from 10.</li>
+    <li><strong>Alignment.</strong> Lawful heroes get more deliveries and vows, chaotic ones more races and champions, neutral ones more acquisitions and caches. Evil heroes earn half as much gold again, good ones one extra reputation point.</li>
+    <li><strong>Failure</strong> (broken or spoiled parcel, lateness, broken vow) and abandoning cost nothing but the parcel.</li>
+  </ul>
 </section>
 
 <section id="regions">
@@ -586,7 +609,7 @@
 
 <section id="achievements">
   <h2>Achievements</h2>
-  <p>There are 50 achievements in six groups: descent, combat, survival, items and magic, trade, and expeditions. Some come right away (first blood, first purchase), some take many expeditions (500 monsters slain), and a few need an unusual playstyle (reaching level 3 without killing anyone). A banner appears at the top of the screen when you unlock one.</p>
+  <p>There are 55 achievements in seven groups: descent, combat, survival, items and magic, trade, expeditions, and quests. Some come right away (first blood, first purchase), some take many expeditions (500 monsters slain), and a few need an unusual playstyle (reaching level 3 without killing anyone). A banner appears at the top of the screen when you unlock one.</p>
   <p>Progress counts across all your expeditions and is kept when you die. The full list, with counters ("37/50"), is on the start screen under <span class="btn">Achievements</span>.</p>
 </section>
 
