@@ -160,9 +160,9 @@
   <p>Każdą nową wyprawę zaczynasz od wyboru profesji i rasy. Różnice są niewielkie, ale zmieniają styl gry. Ekran tworzenia postaci pokazuje statystyki na start.</p>
   <div class="table-wrap"><table>
     <tr><th>Profesja</th><th>Premie</th><th>Na start</th></tr>
-    <tr><td><span class="g c-cyan">)</span> Wojownik</td><td>+2 obrony, +4 PŻ; mistrz broni: żadna broń nie obniża mu celności</td><td>tarcza, 8 toporków do rzucania</td></tr>
-    <tr><td><span class="g c-magenta">/</span> Mag</td><td>mana i 16 czarów (patrz <a href="#czary">Czary</a>), różdżki zadają 50% więcej obrażeń; −2 PŻ</td><td>różdżka pocisku (4 ładunki), mikstura leczenia, szata maga</td></tr>
-    <tr><td><span class="g c-yellow">)</span> Łotrzyk</td><td>łuk i broń do rzucania: +2 obrażeń i +10% celności; +10 do wykrywania pułapek i ukrytych drzwi</td><td>łuk, 8 shurikenów</td></tr>
+    <tr><td><span class="g c-cyan">)</span> Wojownik</td><td>+2 obrony, +4 PŻ; mistrz broni: żadna broń nie obniża mu celności; nosi każdy pancerz</td><td>tarcza, 8 toporków do rzucania</td></tr>
+    <tr><td><span class="g c-magenta">/</span> Mag</td><td>mana i 16 czarów (patrz <a href="#czary">Czary</a>), różdżki zadają 50% więcej obrażeń; −2 PŻ</td><td>różdżka pocisku (4 ładunki), mikstura leczenia, szata maga; nosi tylko szaty</td></tr>
+    <tr><td><span class="g c-yellow">)</span> Łotrzyk</td><td>łuk i broń do rzucania: +2 obrażeń i +10% celności; +10 do wykrywania pułapek i ukrytych drzwi; nosi szaty i pancerze lekkie</td><td>łuk, 8 shurikenów</td></tr>
   </table></div>
   <div class="table-wrap"><table>
     <tr><th>Rasa</th><th>Premie</th></tr>
@@ -264,6 +264,17 @@
     <li><span class="g c-dgray">[</span> buty</li>
     <li><span class="g c-green">[</span> płaszcz</li>
     <li><span class="g c-magenta">[</span> szata maga</li>
+    <li><span class="g c-red">[</span> szata bojowa</li>
+    <li><span class="g c-blue">[</span> szata arcymaga</li>
+    <li><span class="g c-yellow">[</span> szata runiczna</li>
+    <li><span class="g c-brown">[</span> ćwiekowana skóra</li>
+    <li><span class="g c-green">[</span> elfia kolczuga</li>
+    <li><span class="g c-red">[</span> smocza skóra</li>
+    <li><span class="g c-green">[</span> zbroja łuskowa</li>
+    <li><span class="g c-white">[</span> pełna zbroja płytowa</li>
+    <li><span class="g c-magenta">[</span> smocza zbroja</li>
+    <li><span class="g c-dgray">[</span> pawęż</li>
+    <li><span class="g c-white">[</span> hełm garnczkowy</li>
     <li><span class="g c-cyan">"</span> amulet</li>
     <li><span class="g c-red">)</span> toporek do rzucania</li>
     <li><span class="g c-white">)</span> shuriken</li>
@@ -381,11 +392,38 @@
     <tr><td><span class="g c-brown">)</span></td><td>wielki młot</td><td>7–15</td><td>dwuręczny; celność −10; od poziomu 15</td><td class="num">220</td></tr>
   </table></div>
   <div class="table-wrap"><table>
-    <tr><th></th><th>Pancerz</th><th>Obrona</th><th>Uwagi</th><th class="num">Cena</th></tr>
-    <tr><td><span class="g c-gray">[</span></td><td>skórzana zbroja</td><td>2</td><td></td><td class="num">50</td></tr>
-    <tr><td><span class="g c-white">[</span></td><td>kolczuga</td><td>4</td><td>celność −5; w lochu od poziomu 2</td><td class="num">100</td></tr>
-    <tr><td><span class="g c-cyan">[</span></td><td>zbroja płytowa</td><td>6</td><td>celność −10; w lochu od poziomu 4</td><td class="num">180</td></tr>
-    <tr><td><span class="g c-brown">[</span></td><td>tarcza</td><td>1</td><td>nie razem z łukiem</td><td class="num">30</td></tr>
+    <tr><th></th><th>Pancerz</th><th>Ciężar</th><th>Obrona</th><th>Uwagi</th><th class="num">Cena</th></tr>
+    <tr><td><span class="g c-magenta">[</span></td><td>szata maga</td><td>szata</td><td>1</td><td>różdżki i czary +25%; od poziomu 2</td><td class="num">60</td></tr>
+    <tr><td><span class="g c-red">[</span></td><td>szata bojowa</td><td>szata</td><td>2</td><td>od poziomu 4</td><td class="num">50</td></tr>
+    <tr><td><span class="g c-blue">[</span></td><td>szata arcymaga</td><td>szata</td><td>2</td><td>różdżki i czary +40%; od poziomu 10</td><td class="num">160</td></tr>
+    <tr><td><span class="g c-yellow">[</span></td><td>szata runiczna</td><td>szata</td><td>4</td><td>różdżki i czary +25%; od poziomu 25</td><td class="num">300</td></tr>
+    <tr><td><span class="g c-gray">[</span></td><td>skórzana zbroja</td><td>lekki</td><td>2</td><td></td><td class="num">50</td></tr>
+    <tr><td><span class="g c-brown">[</span></td><td>ćwiekowana skóra</td><td>lekki</td><td>3</td><td>od poziomu 3</td><td class="num">80</td></tr>
+    <tr><td><span class="g c-green">[</span></td><td>elfia kolczuga</td><td>lekki</td><td>4</td><td>bez kary do celności; od poziomu 10</td><td class="num">220</td></tr>
+    <tr><td><span class="g c-red">[</span></td><td>smocza skóra</td><td>lekki</td><td>6</td><td>od poziomu 30</td><td class="num">450</td></tr>
+    <tr><td><span class="g c-white">[</span></td><td>kolczuga</td><td>ciężki</td><td>4</td><td>celność −5; od poziomu 2</td><td class="num">100</td></tr>
+    <tr><td><span class="g c-green">[</span></td><td>zbroja łuskowa</td><td>ciężki</td><td>5</td><td>celność −5; od poziomu 3</td><td class="num">140</td></tr>
+    <tr><td><span class="g c-cyan">[</span></td><td>zbroja płytowa</td><td>ciężki</td><td>6</td><td>celność −10; od poziomu 4</td><td class="num">180</td></tr>
+    <tr><td><span class="g c-white">[</span></td><td>pełna zbroja płytowa</td><td>ciężki</td><td>8</td><td>celność −10; od poziomu 12</td><td class="num">300</td></tr>
+    <tr><td><span class="g c-magenta">[</span></td><td>smocza zbroja</td><td>ciężki</td><td>10</td><td>celność −10; od poziomu 30</td><td class="num">550</td></tr>
+    <tr><td><span class="g c-brown">[</span></td><td>tarcza</td><td>lekki</td><td>1</td><td>nie razem z bronią dwuręczną</td><td class="num">30</td></tr>
+    <tr><td><span class="g c-dgray">[</span></td><td>pawęż</td><td>ciężki</td><td>3</td><td>celność −5; nie razem z bronią dwuręczną; od poziomu 6</td><td class="num">70</td></tr>
+    <tr><td><span class="g c-blue">[</span></td><td>hełm</td><td>lekki</td><td>1</td><td></td><td class="num">25</td></tr>
+    <tr><td><span class="g c-white">[</span></td><td>hełm garnczkowy</td><td>ciężki</td><td>2</td><td>od poziomu 5</td><td class="num">55</td></tr>
+  </table></div>
+  <h3>Kto co nosi</h3>
+  <p>Mag nosi tylko szaty i odzież (szaty, diadem, rękawice, buty, płaszcz). Łotrzyk także pancerze lekkie, a wojownik wszystko, również ciężkie. Rękawice, buty, płaszcz i diadem nosi każdy. Za ciężkiego pancerza nie da się założyć (nie kosztuje to tury), a w plecaku ma dopisek „za ciężkie dla twojej profesji”.</p>
+  <h3>Pancerze magiczne i przeklęte</h3>
+  <p>Znaleziony pancerz bywa zaklęty (co piąty, święty częściej). Zaklęcie działa od założenia, także przed rozpoznaniem, a jego nazwę zdradza identyfikacja, np. „kolczuga witalności”: witalności (+10 PŻ), mocy tajemnej (+5 many i czary +15%), celności (+5%), regeneracji, odporności na truciznę, czujności (+10 do wykrywania), sytości, ochrony (+1 obrony). Przeklęty pancerz (poza ujemną premią) w połowie przypadków ma też klątwę: słabości (−10 PŻ), niezdarności (−10% celności), głodu (dwa razy szybszy głód), bezbronności (−2 obrony) albo wyssania (−10 many, czary −20%). Zwój zdjęcia klątwy usuwa ją razem z klątwą. Zaklęty pancerz jest droższy o 60 zł; handlarze też sprzedają zaklęte.</p>
+  <h3>Zestawy</h3>
+  <p>Od poziomu 5 pancerz bywa częścią zestawu (nazwa w «cudzysłowie», nigdy przeklęty). Premie działają od 2 założonych części i się sumują; postęp widać w plecaku („Bastion 2/4”).</p>
+  <div class="table-wrap"><table>
+    <tr><th>Zestaw</th><th>Części</th><th>Premie</th></tr>
+    <tr><td>Regalia Arcymaga (mag)</td><td>szata arcymaga, diadem, płaszcz, buty</td><td>2: +10 many; 3: czary i różdżki +25%; 4: +2 obrony i regeneracja</td></tr>
+    <tr><td>Strój Cienia (łotrzyk)</td><td>ćwiekowana skóra, rękawice, buty, płaszcz</td><td>2: +5% celności; 3: +10 do wykrywania; 4: +10% celności i odporność na truciznę</td></tr>
+    <tr><td>Bastion (wojownik)</td><td>pełna zbroja płytowa, hełm garnczkowy, pawęż, rękawice</td><td>2: +2 obrony; 3: +15 PŻ; 4: +2 obrony i regeneracja</td></tr>
+    <tr><td>Smocza Łuska (łotrzyk, wojownik)</td><td>smocza skóra albo smocza zbroja, hełm, tarcza</td><td>2: +20 PŻ; 3: +3 obrony i odporność na truciznę</td></tr>
+    <tr><td>Ekwipunek Wędrowca (każdy)</td><td>płaszcz, buty, rękawice</td><td>2: sytość; 3: +10 PŻ i +5 do wykrywania</td></tr>
   </table></div>
   <h3>Pozostały ekwipunek</h3>
   <div class="table-wrap"><table>
@@ -395,7 +433,6 @@
     <tr><td><span class="g c-red">[</span></td><td>rękawice</td><td>dłonie</td><td>+1 obrony, +5% celności</td><td class="num">25</td></tr>
     <tr><td><span class="g c-dgray">[</span></td><td>buty</td><td>stopy</td><td>+1 obrony</td><td class="num">25</td></tr>
     <tr><td><span class="g c-green">[</span></td><td>płaszcz</td><td>płaszcz</td><td>+1 obrony</td><td class="num">30</td></tr>
-    <tr><td><span class="g c-magenta">[</span></td><td>szata maga</td><td>ciało (zamiast zbroi)</td><td>+1 obrony, różdżki +25% obrażeń, bez kary do celności</td><td class="num">60</td></tr>
     <tr><td><span class="g c-cyan">"</span></td><td>amulet</td><td>szyja</td><td>patrz <a href="#magia">Magia</a></td><td class="num">80–100</td></tr>
   </table></div>
   <p>Pierścienie możesz nosić dwa naraz (na obu dłoniach); trzeci zastępuje pierwszy. Diadem z szatą maga wzmacniają różdżki o 25% każde, a u maga dodatkowo działa jego premia.</p>
@@ -465,7 +502,7 @@
     <tr><th>Amulet</th><th>Działanie</th><th class="num">Cena</th></tr>
     <tr><td>witalności</td><td>+10 do maksymalnego życia</td><td class="num">100</td></tr>
     <tr><td>osłony</td><td>+2 do obrony</td><td class="num">90</td></tr>
-    <tr><td>czujności</td><td>+10 do wykrywania pułapek i ukrytych drzwi</td><td class="num">80</td></tr>
+    <tr><td>czujności</td><td>+10 do wykrywania pułapek i ukrytych drzwi; nosi szaty i pancerze lekkie</td><td class="num">80</td></tr>
   </table></div>
   <p class="dim">Amulety, jak pierścienie, bywają przeklęte: przeklęty nie działa i odbiera obronę.</p>
 
@@ -728,7 +765,7 @@
 
 <section id="osiagniecia">
   <h2>Osiągnięcia</h2>
-  <p>W grze jest 57 osiągnięć w siedmiu grupach: zejście, walka, przetrwanie, przedmioty i magia, handel, wyprawy oraz zadania. Część zdobywasz od razu (pierwsza krew, pierwszy zakup), część wymaga wielu wypraw (500 zabitych potworów), a kilka – nietypowej gry (zejść na poziom 3, nikogo nie zabijając). Za zdobyte osiągnięcie na górze ekranu pojawia się baner.</p>
+  <p>W grze jest 58 osiągnięć w siedmiu grupach: zejście, walka, przetrwanie, przedmioty i magia, handel, wyprawy oraz zadania. Część zdobywasz od razu (pierwsza krew, pierwszy zakup), część wymaga wielu wypraw (500 zabitych potworów), a kilka – nietypowej gry (zejść na poziom 3, nikogo nie zabijając). Za zdobyte osiągnięcie na górze ekranu pojawia się baner.</p>
   <p>Postęp liczy się przez wszystkie wyprawy i nie przepada po śmierci. Pełną listę, razem z licznikami („37/50”), znajdziesz na ekranie startowym pod przyciskiem <span class="btn">Osiągnięcia</span>.</p>
 </section>
 

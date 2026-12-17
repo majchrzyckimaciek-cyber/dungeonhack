@@ -51,3 +51,8 @@ w repozytorium gry `rogalik` (ADR-0007 tam); to repozytorium dostaje kopię.
 
 - Skopiowano `docs/instrukcja.html` i `docs/manual.html` z rogalik (PR #13, ADR-0018): 7 nowych broni w legendzie
   i tabeli broni, broń dwuręczna i ciężka broń, wojownik jako mistrz broni.
+
+## 17-12-2026 ; 14:50 – Instrukcja: pancerze i zestawy
+
+- Skopiowano `docs/instrukcja.html` i `docs/manual.html` z rogalik (PR #14, ADR-0019): tabela pancerzy z ciężarem,
+  kto co nosi, pancerze magiczne i przeklęte, zestawy z premiami, nowe znaki w legendzie, 58 osiągnięć.
