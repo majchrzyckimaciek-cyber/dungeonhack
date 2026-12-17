@@ -127,6 +127,8 @@
     <a href="#quests">Quests</a>
     <a href="#npcs">People in the dungeon</a>
     <a href="#shrines">Shrines and chains</a>
+    <a href="#recall">Returning to town</a>
+    <a href="#surroundings">Surroundings</a>
     <a href="#regions">Regions</a>
     <a href="#monsters">Monsters</a>
     <a href="#loot">Loot</a>
@@ -225,6 +227,14 @@
     <li><span class="g c-white">&gt;</span> stairs down</li>
     <li><span class="g c-white">&lt;</span> stairs up</li>
     <li><span class="g c-green">#</span> tree (in town)</li>
+    <li><span class="g c-cyan">◊</span> wayshrine</li>
+    <li><span class="g c-green">"</span> moss, <span class="g c-magenta">"</span> fungus</li>
+    <li><span class="g c-blue">~</span> shallow water</li>
+    <li><span class="g c-cyan">.</span> ice</li>
+    <li><span class="g c-gray">`</span> rubble</li>
+    <li><span class="g c-white">,</span> bones, <span class="g c-dgray">,</span> ash</li>
+    <li><span class="g c-white">"</span> web</li>
+    <li><span class="g c-blue">{</span> fountain</li>
     <li><span class="g c-brown">1</span> armorer</li>
     <li><span class="g c-blue">2</span> alchemist</li>
     <li><span class="g c-magenta">3</span> magic shop</li>
@@ -407,6 +417,7 @@
     <tr><td>purification</td><td>cures poison</td><td class="num">20</td></tr>
     <tr><td>magic mapping</td><td>reveals the layout of the whole level</td><td class="num">35</td></tr>
     <tr><td>remove curse</td><td>lifts the curses from everything in your backpack</td><td class="num">40</td></tr>
+    <tr><td>recall</td><td>in the dungeon takes you to town after 5 turns, in town straight back (see <a href="#recall">Returning to town</a>)</td><td class="num">60</td></tr>
   </table></div>
   <p class="dim">An antidote or a scroll of purification used when you are not poisoned is wasted.</p>
 
@@ -507,7 +518,7 @@
   <ul>
     <li>Each shop only buys its own kinds of goods and pays <strong>half the price</strong>.</li>
     <li>Items you sell go on the shelf and can be bought back later. Stock stays in the shop between visits.</li>
-    <li>There is always at least a potion of healing, a scroll of identify and a scroll of remove curse for sale – the rest of the stock is chosen at random at the start of the game.</li>
+    <li>There is always at least a potion of healing, a scroll of identify, a scroll of remove curse and a scroll of recall for sale – the rest of the stock is chosen at random at the start of the game.</li>
     <li>A food ration costs 10 gold; other food prices are in the table under <a href="#hunger">Hunger</a>.</li>
   </ul>
 </section>
@@ -596,6 +607,23 @@
     <li><strong>Region boss</strong> – defeat him on any level and collect a double reward with <strong>unique loot</strong> (an item with a +3 bonus) from a merchant.</li>
   </ol>
   <p>A completed chain and a kept shrine vow each earn an achievement.</p>
+</section>
+
+<section id="recall">
+  <h2>Returning to town</h2>
+  <p>A <strong>scroll of recall</strong> (always sold by the alchemist, 60 gold; sometimes found among unidentified scrolls) read in the dungeon starts a countdown: after 5 turns magic carries you to town, next to the stairs. The level you left becomes your <strong>recall point</strong>. Read in town, the scroll takes you straight back to that level (without a recall point – to the deepest level you have visited). Reading a second scroll during the countdown cancels it.</p>
+  <p>On levels 15, 30, 45… near the stairs up stands a <strong>wayshrine</strong> <span class="g c-cyan">◊</span>; another one stands in town next to the stairs. Step on a wayshrine in the dungeon to awaken it. Standing on a wayshrine, press <strong>TRAVEL</strong> and choose a destination: town or any awakened wayshrine. Travel costs <strong>1 gold</strong> and a turn.</p>
+  <p class="dim">Leaving a level by magic counts as retreating (it breaks a "no retreat" race), and a prisoner does not travel with you.</p>
+</section>
+
+<section id="surroundings">
+  <h2>Surroundings</h2>
+  <p>Every region of the dungeon has its own look: water spreads through the Flooded Grottoes, bones and pillars fill the Crypts, fungus grows in the Fungal Depths, ash lies in the Forges, ice covers the Frozen Halls and webs criss-cross the Spider City. Moss, fungus, shallow water, ice, rubble, bones and ash are ordinary ground – you walk on them like on floor.</p>
+  <ul>
+    <li>A <strong>web</strong> <span class="g c-white">"</span> blocks the way; walk into it to tear it (takes a turn). Monsters cannot pass it.</li>
+    <li>A <strong>fountain</strong> <span class="g c-blue">{</span>: walk into it to drink (once, then it runs dry). The water may be refreshing (+30% health), filling, plain, hide coins, be poisoned (a ring of poison ward protects you) or show you the surroundings.</li>
+  </ul>
+  <p class="dim">Decorations never cut off the way to the stairs down.</p>
 </section>
 
 <section id="regions">
