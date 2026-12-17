@@ -41,3 +41,8 @@ w repozytorium gry `rogalik` (ADR-0007 tam); to repozytorium dostaje kopię.
 
 - Skopiowano `docs/instrukcja.html` i `docs/manual.html` z rogalik (PR #11, ADR-0015, ADR-0016): sekcje Powrót do
   miasta i Otoczenie, zwój powrotu w tabeli zwojów, nowe znaki w legendzie terenu.
+
+## 17-12-2026 ; 13:50 – Instrukcja: ciemność i światło
+
+- Skopiowano `docs/instrukcja.html` i `docs/manual.html` z rogalik (PR #12, ADR-0017): sekcja Ciemność i światło,
+  pochodnia w legendzie, czar Pochodnia w tabeli czarów, 16 czarów maga.
