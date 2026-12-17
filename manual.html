@@ -118,6 +118,7 @@
     <a href="#poison">Poison</a>
     <a href="#equipment">Weapons &amp; armor</a>
     <a href="#magic">Magic</a>
+    <a href="#spells">Spells</a>
     <a href="#curses">Curses</a>
     <a href="#shops">Shops</a>
     <a href="#traps">Traps</a>
@@ -157,7 +158,7 @@
   <div class="table-wrap"><table>
     <tr><th>Class</th><th>Bonuses</th><th>Starts with</th></tr>
     <tr><td><span class="g c-cyan">)</span> Warrior</td><td>+2 defense, +4 HP</td><td>shield, 8 throwing axes</td></tr>
-    <tr><td><span class="g c-magenta">/</span> Mage</td><td>wands deal 50% more damage; −2 HP</td><td>wand of magic missile (4 charges), healing potion, mage robe</td></tr>
+    <tr><td><span class="g c-magenta">/</span> Mage</td><td>mana and 15 spells (see <a href="#spells">Spells</a>), wands deal 50% more damage; −2 HP</td><td>wand of magic missile (4 charges), healing potion, mage robe</td></tr>
     <tr><td><span class="g c-yellow">)</span> Rogue</td><td>bow and throwing weapons: +2 damage and +10% accuracy; +10 to spotting traps and hidden doors</td><td>bow, 8 shuriken</td></tr>
   </table></div>
   <div class="table-wrap"><table>
@@ -250,6 +251,7 @@
     <li><span class="g c-white">)</span> shuriken</li>
     <li><span class="g c-blue">!</span> potion</li>
     <li><span class="g c-white">?</span> scroll</li>
+    <li><span class="g c-cyan">?</span> spell scroll</li>
     <li><span class="g c-yellow">=</span> ring</li>
     <li><span class="g c-magenta">/</span> wand</li>
     <li><span class="g c-red">%</span> meat</li>
@@ -394,6 +396,7 @@
     <tr><td>full healing</td><td>heals you completely</td><td class="num">40</td></tr>
     <tr><td>antidote</td><td>cures poison</td><td class="num">20</td></tr>
     <tr><td>satiety</td><td>a full stomach, as if after a feast</td><td class="num">15</td></tr>
+    <tr><td>mana</td><td>restores half of a mage's mana (does nothing for others)</td><td class="num">25</td></tr>
   </table></div>
 
   <h3>Scrolls <span class="g c-white">?</span></h3>
@@ -441,6 +444,39 @@
 
   <h3>Wands <span class="g c-magenta">/</span></h3>
   <p>The <strong>wand of magic missile</strong> fires a magic missile up to 5 squares (4–8 damage, always hits the first monster in line). Choose <span class="btn">Fire</span> in the Magic menu, then a direction on the d-pad. A wand has a limited number of charges; in the shop it costs 30 gold plus 20 gold per charge.</p>
+</section>
+
+<section id="spells">
+  <h2>Spells and spell scrolls</h2>
+  <p>The <strong>mage</strong> has mana (MP, the blue bar under health) and a spellbook: the <span class="btn">Spells</span> button next to the Magic menu. There are 15 spells, unlocked as your character levels up (the game tells you when a new one appears in the book). Casting a spell uses a turn and mana; without enough mana the spell fails and no turn passes. Aim directional spells with the d-pad; the centre cancels.</p>
+  <ul>
+    <li>Mana: 8 to start, +3 per level and +5 for each mage robe or diadem you wear.</li>
+    <li>Mana returns every 3 turns by 1/20 of the maximum (at least 1 point), but not while you are starving. A <strong>potion of mana</strong> restores half.</li>
+    <li>Spell power: the mage robe and the diadem each strengthen spells by 25%. The mage's +50% bonus applies to wands only.</li>
+    <li><strong>Spark</strong> costs nothing but is weak – an emergency bolt, not a replacement for a weapon.</li>
+  </ul>
+  <div class="table-wrap"><table>
+    <tr><th>Spell</th><th>School</th><th class="num">MP</th><th class="num">Lvl</th><th>Effect</th><th class="num">Scroll</th></tr>
+    <tr><td>Spark</td><td>combat</td><td class="num">0</td><td class="num">1</td><td>bolt up to 5 squares, 1–3 damage (+1 per 3 levels)</td><td class="num">—</td></tr>
+    <tr><td>Arcane Bolt</td><td>combat</td><td class="num">3</td><td class="num">3</td><td>bolt up to 5 squares, 5–9 damage</td><td class="num">47</td></tr>
+    <tr><td>Frost Ray</td><td>combat</td><td class="num">5</td><td class="num">5</td><td>4–7 damage and freezes for 3 turns</td><td class="num">65</td></tr>
+    <tr><td>Fireball</td><td>combat</td><td class="num">8</td><td class="num">8</td><td>explodes on the first monster: 7–12 damage within 1 square</td><td class="num">92</td></tr>
+    <tr><td>Lightning</td><td>combat</td><td class="num">7</td><td class="num">11</td><td>6–11 damage to every monster in a line up to 6 squares</td><td class="num">107</td></tr>
+    <tr><td>Drain Life</td><td>combat</td><td class="num">6</td><td class="num">14</td><td>5–9 damage, heals you by half</td><td class="num">122</td></tr>
+    <tr><td>Shockwave</td><td>combat</td><td class="num">10</td><td class="num">18</td><td>8–13 damage to all neighbours and stuns them for a turn</td><td class="num">158</td></tr>
+    <tr><td>Mending</td><td>healing</td><td class="num">4</td><td class="num">2</td><td>heals 30% of your health (at least 6)</td><td class="num">44</td></tr>
+    <tr><td>Purify</td><td>healing</td><td class="num">3</td><td class="num">4</td><td>cures poison</td><td class="num">53</td></tr>
+    <tr><td>Restoration</td><td>healing</td><td class="num">12</td><td class="num">12</td><td>heals fully and cures poison</td><td class="num">128</td></tr>
+    <tr><td>Identify</td><td>knowledge</td><td class="num">5</td><td class="num">3</td><td>identifies your whole backpack, curses included</td><td class="num">53</td></tr>
+    <tr><td>Clairvoyance</td><td>knowledge</td><td class="num">6</td><td class="num">7</td><td>reveals the map, traps, secret doors and caches within 10 squares</td><td class="num">80</td></tr>
+    <tr><td>Mage Armor</td><td>warding</td><td class="num">5</td><td class="num">2</td><td>+3 defense for 30 turns</td><td class="num">47</td></tr>
+    <tr><td>Stoneskin</td><td>warding</td><td class="num">10</td><td class="num">10</td><td>+6 defense for 25 turns</td><td class="num">110</td></tr>
+    <tr><td>Blink</td><td>warding</td><td class="num">6</td><td class="num">6</td><td>teleports you to a random free spot on the level</td><td class="num">74</td></tr>
+  </table></div>
+  <p>Combat spell damage grows with your character level (+1 per 2 levels) and spell power; bolts always hit. Wards do not stack: a weaker one does not replace a stronger one.</p>
+
+  <h3>Spell scrolls <span class="g c-cyan">?</span></h3>
+  <p>A cyan spell scroll holds one spell (any except Spark) and is always identified. <strong>Any class</strong> can read it: the spell works once, without mana, and the scroll is gone. So a warrior or a rogue can throw a fireball or heal their wounds in a pinch. Scrolls lie in the dungeon (at depth d you find spells up to level d + 2), drop from humanoids, and are sold by the magic shop (2 at a time) and wandering merchants. The price is in the "Scroll" column.</p>
 </section>
 
 <section id="curses">

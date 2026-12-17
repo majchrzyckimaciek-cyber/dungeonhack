@@ -31,3 +31,8 @@ w repozytorium gry `rogalik` (ADR-0007 tam); to repozytorium dostaje kopię.
 
 - Skopiowano `instrukcja.html` i `manual.html` z `rogalik/docs` po scaleniu rogalik PR #8 (zadania, etap 3):
   sekcja „Kapliczki i łańcuchy” / „Shrines and chains”, legenda `_`, ślub bez złota, 57 osiągnięć.
+
+## 17-12-2026 ; 09:32 – Instrukcja: czary i zwoje czarów
+
+- Skopiowano `docs/instrukcja.html` i `docs/manual.html` z rogalik (PR #9, ADR-0014): sekcja Czary i zwoje czarów,
+  mikstura many, legenda zwoju czaru, opis maga.
