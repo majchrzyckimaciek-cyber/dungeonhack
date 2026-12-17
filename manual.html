@@ -160,7 +160,7 @@
   <p>Every new expedition starts with choosing a class and a race. The differences are small, but they change how you play. The character creation screen shows your starting stats.</p>
   <div class="table-wrap"><table>
     <tr><th>Class</th><th>Bonuses</th><th>Starts with</th></tr>
-    <tr><td><span class="g c-cyan">)</span> Warrior</td><td>+2 defense, +4 HP</td><td>shield, 8 throwing axes</td></tr>
+    <tr><td><span class="g c-cyan">)</span> Warrior</td><td>+2 defense, +4 HP; weapon master: no weapon lowers their accuracy</td><td>shield, 8 throwing axes</td></tr>
     <tr><td><span class="g c-magenta">/</span> Mage</td><td>mana and 16 spells (see <a href="#spells">Spells</a>), wands deal 50% more damage; −2 HP</td><td>wand of magic missile (4 charges), healing potion, mage robe</td></tr>
     <tr><td><span class="g c-yellow">)</span> Rogue</td><td>bow and throwing weapons: +2 damage and +10% accuracy; +10 to spotting traps and hidden doors</td><td>bow, 8 shuriken</td></tr>
   </table></div>
@@ -247,6 +247,13 @@
     <li><span class="g c-cyan">)</span> sword</li>
     <li><span class="g c-brown">)</span> mace</li>
     <li><span class="g c-yellow">)</span> bow</li>
+    <li><span class="g c-red">)</span> axe</li>
+    <li><span class="g c-dgray">)</span> flail</li>
+    <li><span class="g c-white">)</span> war hammer</li>
+    <li><span class="g c-blue">)</span> greatsword</li>
+    <li><span class="g c-magenta">)</span> greataxe</li>
+    <li><span class="g c-green">)</span> halberd</li>
+    <li><span class="g c-brown">)</span> maul (same colour as the mace)</li>
     <li><span class="g c-gray">[</span> leather armor</li>
     <li><span class="g c-white">[</span> chain mail</li>
     <li><span class="g c-cyan">[</span> plate armor</li>
@@ -358,13 +365,20 @@
 
 <section id="equipment">
   <h2>Weapons and armor</h2>
-  <p>You can wear at the same time: a weapon, armor (or a mage robe), a shield, a helmet (or a diadem), gloves, boots, a cloak, two rings and an amulet. Equipping something in an occupied slot takes off the previous item. The bow is two-handed: equipping a bow removes your shield, and equipping a shield removes your bow.</p>
+  <p>You can wear at the same time: a weapon, armor (or a mage robe), a shield, a helmet (or a diadem), gloves, boots, a cloak, two rings and an amulet. Equipping something in an occupied slot takes off the previous item. The bow and two-handed weapons take both hands: equipping one removes your shield (or torch), and equipping a shield removes it. Heavy weapons hit less often, and a two-handed melee weapon costs another 10% accuracy to everyone except the warrior, who as a weapon master has no penalty.</p>
   <div class="table-wrap"><table>
     <tr><th></th><th>Weapon</th><th>Damage</th><th>Notes</th><th class="num">Price</th></tr>
     <tr><td><span class="g c-gray">)</span></td><td>dagger</td><td>2–4</td><td></td><td class="num">20</td></tr>
     <tr><td><span class="g c-cyan">)</span></td><td>sword</td><td>3–5</td><td></td><td class="num">40</td></tr>
     <tr><td><span class="g c-brown">)</span></td><td>mace</td><td>2–6</td><td>uneven blows</td><td class="num">35</td></tr>
     <tr><td><span class="g c-yellow">)</span></td><td>bow</td><td>2–5</td><td>shoots 5 squares; two-handed; punches in melee</td><td class="num">45</td></tr>
+    <tr><td><span class="g c-red">)</span></td><td>axe</td><td>2–7</td><td>in the dungeon from level 2</td><td class="num">45</td></tr>
+    <tr><td><span class="g c-dgray">)</span></td><td>flail</td><td>3–7</td><td>from level 4</td><td class="num">60</td></tr>
+    <tr><td><span class="g c-white">)</span></td><td>war hammer</td><td>4–8</td><td>accuracy −5; from level 8</td><td class="num">90</td></tr>
+    <tr><td><span class="g c-blue">)</span></td><td>greatsword</td><td>5–10</td><td>two-handed; from level 4</td><td class="num">90</td></tr>
+    <tr><td><span class="g c-magenta">)</span></td><td>greataxe</td><td>4–13</td><td>two-handed; accuracy −5; from level 6</td><td class="num">120</td></tr>
+    <tr><td><span class="g c-green">)</span></td><td>halberd</td><td>6–12</td><td>two-handed; accuracy −5; from level 10</td><td class="num">160</td></tr>
+    <tr><td><span class="g c-brown">)</span></td><td>maul</td><td>7–15</td><td>two-handed; accuracy −10; from level 15</td><td class="num">220</td></tr>
   </table></div>
   <div class="table-wrap"><table>
     <tr><th></th><th>Armor</th><th>Defense</th><th>Notes</th><th class="num">Price</th></tr>

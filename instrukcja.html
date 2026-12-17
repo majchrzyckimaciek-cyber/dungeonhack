@@ -160,7 +160,7 @@
   <p>Każdą nową wyprawę zaczynasz od wyboru profesji i rasy. Różnice są niewielkie, ale zmieniają styl gry. Ekran tworzenia postaci pokazuje statystyki na start.</p>
   <div class="table-wrap"><table>
     <tr><th>Profesja</th><th>Premie</th><th>Na start</th></tr>
-    <tr><td><span class="g c-cyan">)</span> Wojownik</td><td>+2 obrony, +4 PŻ</td><td>tarcza, 8 toporków do rzucania</td></tr>
+    <tr><td><span class="g c-cyan">)</span> Wojownik</td><td>+2 obrony, +4 PŻ; mistrz broni: żadna broń nie obniża mu celności</td><td>tarcza, 8 toporków do rzucania</td></tr>
     <tr><td><span class="g c-magenta">/</span> Mag</td><td>mana i 16 czarów (patrz <a href="#czary">Czary</a>), różdżki zadają 50% więcej obrażeń; −2 PŻ</td><td>różdżka pocisku (4 ładunki), mikstura leczenia, szata maga</td></tr>
     <tr><td><span class="g c-yellow">)</span> Łotrzyk</td><td>łuk i broń do rzucania: +2 obrażeń i +10% celności; +10 do wykrywania pułapek i ukrytych drzwi</td><td>łuk, 8 shurikenów</td></tr>
   </table></div>
@@ -247,6 +247,13 @@
     <li><span class="g c-cyan">)</span> miecz</li>
     <li><span class="g c-brown">)</span> maczuga</li>
     <li><span class="g c-yellow">)</span> łuk</li>
+    <li><span class="g c-red">)</span> topór</li>
+    <li><span class="g c-dgray">)</span> korbacz</li>
+    <li><span class="g c-white">)</span> młot bojowy</li>
+    <li><span class="g c-blue">)</span> miecz dwuręczny</li>
+    <li><span class="g c-magenta">)</span> topór dwuręczny</li>
+    <li><span class="g c-green">)</span> halabarda</li>
+    <li><span class="g c-brown">)</span> wielki młot (ten sam kolor co maczuga)</li>
     <li><span class="g c-gray">[</span> skórzana zbroja</li>
     <li><span class="g c-white">[</span> kolczuga</li>
     <li><span class="g c-cyan">[</span> zbroja płytowa</li>
@@ -358,13 +365,20 @@
 
 <section id="ekwipunek">
   <h2>Broń i pancerz</h2>
-  <p>Możesz mieć założone naraz: broń, zbroję (albo szatę maga), tarczę, hełm (albo diadem), rękawice, buty, płaszcz, dwa pierścienie i amulet. Założenie rzeczy na zajęte miejsce zdejmuje poprzednią. Łuk jest dwuręczny: założenie łuku zdejmuje tarczę, a założenie tarczy zdejmuje łuk.</p>
+  <p>Możesz mieć założone naraz: broń, zbroję (albo szatę maga), tarczę, hełm (albo diadem), rękawice, buty, płaszcz, dwa pierścienie i amulet. Założenie rzeczy na zajęte miejsce zdejmuje poprzednią. Łuk i broń dwuręczna zajmują obie ręce: ich założenie zdejmuje tarczę (albo pochodnię), a założenie tarczy zdejmuje je. Ciężka broń trafia rzadziej, a broń dwuręczna do walki wręcz odbiera dodatkowo 10% celności każdemu poza wojownikiem, który jako mistrz broni nie ma żadnej kary.</p>
   <div class="table-wrap"><table>
     <tr><th></th><th>Broń</th><th>Obrażenia</th><th>Uwagi</th><th class="num">Cena</th></tr>
     <tr><td><span class="g c-gray">)</span></td><td>sztylet</td><td>2–4</td><td></td><td class="num">20</td></tr>
     <tr><td><span class="g c-cyan">)</span></td><td>miecz</td><td>3–5</td><td></td><td class="num">40</td></tr>
     <tr><td><span class="g c-brown">)</span></td><td>maczuga</td><td>2–6</td><td>nierówne ciosy</td><td class="num">35</td></tr>
     <tr><td><span class="g c-yellow">)</span></td><td>łuk</td><td>2–5</td><td>strzela na 5 pól; dwuręczny; wręcz jak pięści</td><td class="num">45</td></tr>
+    <tr><td><span class="g c-red">)</span></td><td>topór</td><td>2–7</td><td>w lochu od poziomu 2</td><td class="num">45</td></tr>
+    <tr><td><span class="g c-dgray">)</span></td><td>korbacz</td><td>3–7</td><td>od poziomu 4</td><td class="num">60</td></tr>
+    <tr><td><span class="g c-white">)</span></td><td>młot bojowy</td><td>4–8</td><td>celność −5; od poziomu 8</td><td class="num">90</td></tr>
+    <tr><td><span class="g c-blue">)</span></td><td>miecz dwuręczny</td><td>5–10</td><td>dwuręczny; od poziomu 4</td><td class="num">90</td></tr>
+    <tr><td><span class="g c-magenta">)</span></td><td>topór dwuręczny</td><td>4–13</td><td>dwuręczny; celność −5; od poziomu 6</td><td class="num">120</td></tr>
+    <tr><td><span class="g c-green">)</span></td><td>halabarda</td><td>6–12</td><td>dwuręczna; celność −5; od poziomu 10</td><td class="num">160</td></tr>
+    <tr><td><span class="g c-brown">)</span></td><td>wielki młot</td><td>7–15</td><td>dwuręczny; celność −10; od poziomu 15</td><td class="num">220</td></tr>
   </table></div>
   <div class="table-wrap"><table>
     <tr><th></th><th>Pancerz</th><th>Obrona</th><th>Uwagi</th><th class="num">Cena</th></tr>
